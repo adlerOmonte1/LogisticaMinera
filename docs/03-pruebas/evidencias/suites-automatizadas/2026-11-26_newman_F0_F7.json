@@ -1,0 +1,5956 @@
+{
+ "nota": "Extracto de la exportación JSON de Newman 6.2.1: sin cabeceras, cuerpos ni respuestas, para no guardar tokens ni claves.",
+ "stats": {
+  "iterations": {
+   "total": 1,
+   "pending": 0,
+   "failed": 0
+  },
+  "items": {
+   "total": 261,
+   "pending": 0,
+   "failed": 0
+  },
+  "scripts": {
+   "total": 539,
+   "pending": 0,
+   "failed": 0
+  },
+  "prerequests": {
+   "total": 261,
+   "pending": 0,
+   "failed": 0
+  },
+  "requests": {
+   "total": 265,
+   "pending": 0,
+   "failed": 0
+  },
+  "tests": {
+   "total": 261,
+   "pending": 0,
+   "failed": 0
+  },
+  "assertions": {
+   "total": 858,
+   "pending": 0,
+   "failed": 1
+  },
+  "testScripts": {
+   "total": 522,
+   "pending": 0,
+   "failed": 0
+  },
+  "prerequestScripts": {
+   "total": 17,
+   "pending": 0,
+   "failed": 0
+  }
+ },
+ "timings": {
+  "responseAverage": 65.75849056603768,
+  "responseMin": 2,
+  "responseMax": 11567,
+  "responseSd": 708.3344337070464,
+  "dnsAverage": 0,
+  "dnsMin": 0,
+  "dnsMax": 0,
+  "dnsSd": 0,
+  "firstByteAverage": 0,
+  "firstByteMin": 0,
+  "firstByteMax": 0,
+  "firstByteSd": 0,
+  "started": 1795745529987,
+  "completed": 1795745569024
+ },
+ "fallos": [
+  {
+   "peticion": "HU-M04-01 · CA01 · Borrador con el ticket legible -> 200",
+   "asercion": "Responde dentro del umbral",
+   "mensaje": "expected 11567 to be below 2000"
+  }
+ ],
+ "ejecuciones": [
+  {
+   "nombre": "Sesión · ADMINISTRADOR -> 200",
+   "metodo": "POST",
+   "ruta": "/auth/login/",
+   "codigo": 200,
+   "ms": 136,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Entrega access y refresh",
+     "falla": null
+    },
+    {
+     "nombre": "Rol ADMINISTRADOR",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Sesión · ADMINISTRATIVO -> 200",
+   "metodo": "POST",
+   "ruta": "/auth/login/",
+   "codigo": 200,
+   "ms": 86,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Entrega access y refresh",
+     "falla": null
+    },
+    {
+     "nombre": "Rol ADMINISTRATIVO",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Sesión · SUPERVISOR -> 200",
+   "metodo": "POST",
+   "ruta": "/auth/login/",
+   "codigo": 200,
+   "ms": 85,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Entrega access y refresh",
+     "falla": null
+    },
+    {
+     "nombre": "Rol SUPERVISOR",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "F0 · Esquema OpenAPI -> 200",
+   "metodo": "GET",
+   "ruta": "/esquema/?format=json",
+   "codigo": 200,
+   "ms": 180,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Documento OpenAPI 3",
+     "falla": null
+    },
+    {
+     "nombre": "Título de la línea base 2.1",
+     "falla": null
+    },
+    {
+     "nombre": "Publica la ruta de tipos de mineral",
+     "falla": null
+    },
+    {
+     "nombre": "No publica rutas de productos",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "F0 · Documentación de la API -> 200",
+   "metodo": "GET",
+   "ruta": "/docs/",
+   "codigo": 200,
+   "ms": 8,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Interfaz de documentación",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "F0 · Tipos de mineral con sesión -> 200",
+   "metodo": "GET",
+   "ruta": "/catalogo/tipos-mineral/",
+   "codigo": 200,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Listado paginado",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "F0 · Tipos de mineral sin sesión -> 401",
+   "metodo": "GET",
+   "ruta": "/catalogo/tipos-mineral/",
+   "codigo": 401,
+   "ms": 14,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 401",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme (D-23)",
+     "falla": null
+    },
+    {
+     "nombre": "Código NO_AUTENTICADO",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "F0 · Ruta anterior de productos -> 404",
+   "metodo": "GET",
+   "ruta": "/catalogo/productos/",
+   "codigo": 404,
+   "ms": 7,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 404: la ruta del diseño anterior ya no existe",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "F0 · Ruta de salidas del alcance anterior retirada -> 404",
+   "metodo": "GET",
+   "ruta": "/salidas/",
+   "codigo": 404,
+   "ms": 5,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 404: las salidas del alcance anterior se retiraron",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Crea el usuario desechable -> 201",
+   "metodo": "POST",
+   "ruta": "/usuarios/",
+   "codigo": 201,
+   "ms": 94,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Crea el usuario para el bloqueo -> 201",
+   "metodo": "POST",
+   "ruta": "/usuarios/",
+   "codigo": 201,
+   "ms": 87,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M01-01 · CA01 · Credenciales válidas -> 200",
+   "metodo": "POST",
+   "ruta": "/auth/login/",
+   "codigo": 200,
+   "ms": 85,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Rol y marca de clave",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M01-01 · CA02 · Credenciales inválidas -> 401",
+   "metodo": "POST",
+   "ruta": "/auth/login/",
+   "codigo": 401,
+   "ms": 82,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 401",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M01-01 · CA03 · Quinto intento fallido bloquea -> 423",
+   "metodo": "POST",
+   "ruta": "/auth/login/",
+   "codigo": 423,
+   "ms": 126,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 423",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M01-01 · CA03 · Quinto intento fallido bloquea -> 423",
+   "metodo": "POST",
+   "ruta": "/auth/login/",
+   "codigo": 423,
+   "ms": 126,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 423",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M01-01 · CA03 · Quinto intento fallido bloquea -> 423",
+   "metodo": "POST",
+   "ruta": "/auth/login/",
+   "codigo": 423,
+   "ms": 126,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 423",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M01-01 · CA03 · Quinto intento fallido bloquea -> 423",
+   "metodo": "POST",
+   "ruta": "/auth/login/",
+   "codigo": 423,
+   "ms": 126,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 423",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M01-01 · CA03 · Quinto intento fallido bloquea -> 423",
+   "metodo": "POST",
+   "ruta": "/auth/login/",
+   "codigo": 423,
+   "ms": 126,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 423",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M01-01 · CA03 · Bloqueada aun con la clave correcta -> 423",
+   "metodo": "POST",
+   "ruta": "/auth/login/",
+   "codigo": 423,
+   "ms": 9,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 423",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M01-01 · CA06 · Token inválido -> 401",
+   "metodo": "GET",
+   "ruta": "/catalogo/tipos-mineral/",
+   "codigo": 401,
+   "ms": 2,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 401",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M01-02 · CA02 · Nombre de usuario duplicado -> 400",
+   "metodo": "POST",
+   "ruta": "/usuarios/",
+   "codigo": 400,
+   "ms": 10,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M01-02 · CA04 · Supervisor en la gestión de usuarios -> 403",
+   "metodo": "GET",
+   "ruta": "/usuarios/",
+   "codigo": 403,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 403",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M01-02 · CA04 · Administrativo en la gestión de usuarios -> 403",
+   "metodo": "GET",
+   "ruta": "/usuarios/",
+   "codigo": 403,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 403",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M01-03 · CA02 · Supervisor crea usuarios -> 403",
+   "metodo": "POST",
+   "ruta": "/usuarios/",
+   "codigo": 403,
+   "ms": 12,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 403",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M01-02 · CA06 · Contraseña actual incorrecta -> 400",
+   "metodo": "POST",
+   "ruta": "/usuarios/cambiar-clave/",
+   "codigo": 400,
+   "ms": 80,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M01-02 · CA07 · Contraseña nueva corta -> 400",
+   "metodo": "POST",
+   "ruta": "/usuarios/cambiar-clave/",
+   "codigo": 400,
+   "ms": 82,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M01-02 · CA11 · Las contraseñas no coinciden -> 400",
+   "metodo": "POST",
+   "ruta": "/usuarios/cambiar-clave/",
+   "codigo": 400,
+   "ms": 79,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M01-02 · CA08 · Restablecer contraseña -> 200",
+   "metodo": "POST",
+   "ruta": "/usuarios/{{id_desechable}}/restablecer-clave/",
+   "codigo": 200,
+   "ms": 83,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Contraseña temporal de al menos 8",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M01-01 · CA09 · Sesión con la contraseña temporal -> 200",
+   "metodo": "POST",
+   "ruta": "/auth/login/",
+   "codigo": 200,
+   "ms": 84,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Marca de cambio obligatorio",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M01-01 · CA09 · Otra operación con la temporal -> 403",
+   "metodo": "GET",
+   "ruta": "/catalogo/tipos-mineral/",
+   "codigo": 403,
+   "ms": 9,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 403",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M01-02 · CA05 · Cambio de la propia contraseña -> 200",
+   "metodo": "POST",
+   "ruta": "/usuarios/cambiar-clave/",
+   "codigo": 200,
+   "ms": 154,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M01-01 · CA09 · Tras el cambio, opera normalmente -> 200",
+   "metodo": "GET",
+   "ruta": "/catalogo/tipos-mineral/",
+   "codigo": 200,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M01-03 · CA03 · Antes del cambio de rol -> 403",
+   "metodo": "GET",
+   "ruta": "/usuarios/",
+   "codigo": 403,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 403",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M01-03 · CA03 · El administrador le da el rol Administrador -> 200",
+   "metodo": "PATCH",
+   "ruta": "/usuarios/{{id_desechable}}/",
+   "codigo": 200,
+   "ms": 15,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Rol nuevo",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M01-03 · CA03 · Siguiente acción con el mismo token -> 200",
+   "metodo": "GET",
+   "ruta": "/usuarios/",
+   "codigo": 200,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M01-02 · CA09 · Desactivar la propia cuenta -> 400",
+   "metodo": "PATCH",
+   "ruta": "/usuarios/{{id_admin}}/desactivar/",
+   "codigo": 400,
+   "ms": 9,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M01-02 · CA03 · Desactivar un usuario -> 200",
+   "metodo": "PATCH",
+   "ruta": "/usuarios/{{id_desechable}}/desactivar/",
+   "codigo": 200,
+   "ms": 13,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M01-01 · CA04 · Cuenta inactiva -> 401",
+   "metodo": "POST",
+   "ruta": "/auth/login/",
+   "codigo": 401,
+   "ms": 88,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 401",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M01-02 · CA10 · Reactivar un usuario -> 200",
+   "metodo": "PATCH",
+   "ruta": "/usuarios/{{id_desechable}}/reactivar/",
+   "codigo": 200,
+   "ms": 13,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje y rol",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M01-01 · CA05 · Cerrar sesión -> 204",
+   "metodo": "POST",
+   "ruta": "/auth/logout/",
+   "codigo": 204,
+   "ms": 14,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 204",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M01-01 · CA05 · El refresh cerrado ya no sirve -> 401",
+   "metodo": "POST",
+   "ruta": "/auth/refresh/",
+   "codigo": 401,
+   "ms": 9,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 401",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Datos de la corrida y vehículo con tara del catálogo provisional -> 200",
+   "metodo": "GET",
+   "ruta": "/catalogo/vehiculos/?placa=V2K-841",
+   "codigo": 200,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "El catálogo provisional está cargado",
+     "falla": null
+    },
+    {
+     "nombre": "V2K-841 con tara 11.80",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-01 · CA01 · Alta de vehículo propio -> 201",
+   "metodo": "POST",
+   "ruta": "/catalogo/vehiculos/",
+   "codigo": 201,
+   "ms": 14,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    },
+    {
+     "nombre": "Activo y propio, sin transportista (CA05)",
+     "falla": null
+    },
+    {
+     "nombre": "Sin tara, pendiente de destare (CA08)",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-01 · CA02 · Placa duplicada -> 400",
+   "metodo": "POST",
+   "ruta": "/catalogo/vehiculos/",
+   "codigo": 400,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-01 · CA03 · Placa con formato inválido -> 400",
+   "metodo": "POST",
+   "ruta": "/catalogo/vehiculos/",
+   "codigo": 400,
+   "ms": 9,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-01 · CA04 · Externo sin transportista -> 400",
+   "metodo": "POST",
+   "ruta": "/catalogo/vehiculos/",
+   "codigo": 400,
+   "ms": 10,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-03 · CA01 · Alta de transportista -> 201",
+   "metodo": "POST",
+   "ruta": "/catalogo/transportistas/",
+   "codigo": 201,
+   "ms": 14,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    },
+    {
+     "nombre": "Activo",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-03 · CA02 · RUC de diez dígitos -> 400",
+   "metodo": "POST",
+   "ruta": "/catalogo/transportistas/",
+   "codigo": 400,
+   "ms": 9,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-03 · CA04 · RUC duplicado -> 400",
+   "metodo": "POST",
+   "ruta": "/catalogo/transportistas/",
+   "codigo": 400,
+   "ms": 10,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-01 · CA12 · Supervisor da de alta un externo desde el registro -> 201",
+   "metodo": "POST",
+   "ruta": "/catalogo/vehiculos/",
+   "codigo": 201,
+   "ms": 14,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    },
+    {
+     "nombre": "Asociado al transportista",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-01 · CA14 · Supervisor edita un vehículo -> 403",
+   "metodo": "PATCH",
+   "ruta": "/catalogo/vehiculos/{{id_vehiculo_f2}}/",
+   "codigo": 403,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 403",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-01 · CA14 · Supervisor da de baja un vehículo -> 403",
+   "metodo": "PATCH",
+   "ruta": "/catalogo/vehiculos/{{id_vehiculo_f2}}/desactivar/",
+   "codigo": 403,
+   "ms": 10,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 403",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-01 · CA09 · Administrativo modifica la tara -> 403",
+   "metodo": "PATCH",
+   "ruta": "/catalogo/vehiculos/{{id_vehiculo_tara}}/tara/",
+   "codigo": 403,
+   "ms": 10,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 403",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-01 · CA09 · La edición genérica no cambia la tara -> 200",
+   "metodo": "PATCH",
+   "ruta": "/catalogo/vehiculos/{{id_vehiculo_f2}}/",
+   "codigo": 200,
+   "ms": 14,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Capacidad cambiada, tara intacta",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-01 · CA10 · Cambio de tara sin motivo -> 400",
+   "metodo": "PATCH",
+   "ruta": "/catalogo/vehiculos/{{id_vehiculo_tara}}/tara/",
+   "codigo": 400,
+   "ms": 10,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-01 · CA11 · Cambio de tara con motivo -> 200",
+   "metodo": "PATCH",
+   "ruta": "/catalogo/vehiculos/{{id_vehiculo_tara}}/tara/",
+   "codigo": 200,
+   "ms": 13,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Tara nueva",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-01 · CA11 · Devuelve la tara del catálogo provisional -> 200",
+   "metodo": "PATCH",
+   "ruta": "/catalogo/vehiculos/{{id_vehiculo_tara}}/tara/",
+   "codigo": 200,
+   "ms": 13,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Tara restablecida",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-01 · CA06 · Baja de vehículo sin ingresos -> 200",
+   "metodo": "PATCH",
+   "ruta": "/catalogo/vehiculos/{{id_vehiculo_f2}}/desactivar/",
+   "codigo": 200,
+   "ms": 15,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    },
+    {
+     "nombre": "Inactivo",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-01 · CA07 · El vehículo dado de baja no se ofrece -> 200",
+   "metodo": "GET",
+   "ruta": "/catalogo/vehiculos/?placa={{placa_f2}}",
+   "codigo": 200,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "No figura entre los vigentes",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-01 · CA14 · Supervisor reactiva un vehículo -> 403",
+   "metodo": "PATCH",
+   "ruta": "/catalogo/vehiculos/{{id_vehiculo_f2}}/reactivar/",
+   "codigo": 403,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 403",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-01 · CA13 · Reactivar vehículo -> 200",
+   "metodo": "PATCH",
+   "ruta": "/catalogo/vehiculos/{{id_vehiculo_f2}}/reactivar/",
+   "codigo": 200,
+   "ms": 13,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    },
+    {
+     "nombre": "Activo de nuevo",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-03 · CA03 · Baja de transportista con vehículos -> 200",
+   "metodo": "PATCH",
+   "ruta": "/catalogo/transportistas/{{id_transportista_f2}}/desactivar/",
+   "codigo": 200,
+   "ms": 13,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-03 · CA06 · Supervisor reactiva un transportista -> 403",
+   "metodo": "PATCH",
+   "ruta": "/catalogo/transportistas/{{id_transportista_f2}}/reactivar/",
+   "codigo": 403,
+   "ms": 10,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 403",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-03 · CA05 · Reactivar transportista -> 200",
+   "metodo": "PATCH",
+   "ruta": "/catalogo/transportistas/{{id_transportista_f2}}/reactivar/",
+   "codigo": 200,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Activo de nuevo",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-02 · CA01 · Alta de tipo de mineral -> 201",
+   "metodo": "POST",
+   "ruta": "/catalogo/tipos-mineral/",
+   "codigo": 201,
+   "ms": 13,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    },
+    {
+     "nombre": "Activo y en toneladas",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-02 · CA02 · Código duplicado -> 400",
+   "metodo": "POST",
+   "ruta": "/catalogo/tipos-mineral/",
+   "codigo": 400,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-02 · CA05 · Nombre duplicado en mayúsculas -> 400",
+   "metodo": "POST",
+   "ruta": "/catalogo/tipos-mineral/",
+   "codigo": 400,
+   "ms": 10,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-02 · CA06 · Código de siete caracteres -> 400",
+   "metodo": "POST",
+   "ruta": "/catalogo/tipos-mineral/",
+   "codigo": 400,
+   "ms": 10,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-02 · CA07 · Alta desde el registro sin código -> 201",
+   "metodo": "POST",
+   "ruta": "/catalogo/tipos-mineral/",
+   "codigo": 201,
+   "ms": 15,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    },
+    {
+     "nombre": "Código generado de 2 a 6 caracteres",
+     "falla": null
+    },
+    {
+     "nombre": "Activo",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-02 · CA08 · Alta desde el registro sin nombre -> 400",
+   "metodo": "POST",
+   "ruta": "/catalogo/tipos-mineral/",
+   "codigo": 400,
+   "ms": 10,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-02 · CA10 · Supervisor crea un tipo de mineral -> 403",
+   "metodo": "POST",
+   "ruta": "/catalogo/tipos-mineral/",
+   "codigo": 403,
+   "ms": 10,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 403",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-02 · CA03 · Baja de tipo de mineral -> 200",
+   "metodo": "PATCH",
+   "ruta": "/catalogo/tipos-mineral/{{id_tipo_f2}}/desactivar/",
+   "codigo": 200,
+   "ms": 14,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Inactivo",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-02 · CA04 · El tipo dado de baja no se ofrece -> 200",
+   "metodo": "GET",
+   "ruta": "/catalogo/tipos-mineral/?codigo={{codigo_f2}}",
+   "codigo": 200,
+   "ms": 10,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "No figura entre los vigentes",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-02 · CA10 · Supervisor reactiva un tipo de mineral -> 403",
+   "metodo": "PATCH",
+   "ruta": "/catalogo/tipos-mineral/{{id_tipo_f2}}/reactivar/",
+   "codigo": 403,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 403",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-02 · CA09 · Reactivar tipo de mineral -> 200",
+   "metodo": "PATCH",
+   "ruta": "/catalogo/tipos-mineral/{{id_tipo_f2}}/reactivar/",
+   "codigo": 200,
+   "ms": 13,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Activo de nuevo",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "RN-M02-08 · Ninguna ruta del catálogo elimina -> 405",
+   "metodo": "DELETE",
+   "ruta": "/catalogo/vehiculos/{{id_vehiculo_f2}}/",
+   "codigo": 405,
+   "ms": 8,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 405",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "RN-M02-09 · La consulta histórica muestra el desactivado -> 200",
+   "metodo": "GET",
+   "ruta": "/catalogo/vehiculos/?placa=D3P-552&incluir_inactivos=1",
+   "codigo": 200,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "D3P-552 figura inactivo",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Localiza D3P-552, dado de baja con tara -> 200",
+   "metodo": "GET",
+   "ruta": "/catalogo/vehiculos/?placa=D3P-552&incluir_inactivos=1",
+   "codigo": 200,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-01 · CA13 · Reactivar un vehículo con tara la conserva -> 200",
+   "metodo": "PATCH",
+   "ruta": "/catalogo/vehiculos/{{id_vehiculo_baja}}/reactivar/",
+   "codigo": 200,
+   "ms": 13,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    },
+    {
+     "nombre": "Misma tara (RN-M02-19)",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Limpieza · Devuelve D3P-552 a su baja del catálogo provisional -> 200",
+   "metodo": "PATCH",
+   "ruta": "/catalogo/vehiculos/{{id_vehiculo_baja}}/desactivar/",
+   "codigo": 200,
+   "ms": 14,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Datos de la corrida -> 200",
+   "metodo": "GET",
+   "ruta": "/catalogo/tipos-mineral/?codigo=MOA",
+   "codigo": 200,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M04-01 · CA01 · Borrador con el ticket legible -> 200",
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "codigo": 200,
+   "ms": 11567,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": "expected 11567 to be below 2000"
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Tres campos con su confianza entre 0 y 1",
+     "falla": null
+    },
+    {
+     "nombre": "Motor y versión (RN-M04-04)",
+     "falla": null
+    },
+    {
+     "nombre": "Hora del pesaje propuesta (HU-M03-01 CA10)",
+     "falla": null
+    },
+    {
+     "nombre": "Supervisor sin alta de mineral (HU-M03-01 CA15)",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M03-01 · CA07 · Archivo que no es JPG ni PNG -> 400",
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "codigo": 400,
+   "ms": 23,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M04-01 · CA04 · Ticket ilegible -> 200",
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "codigo": 200,
+   "ms": 112,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Permite continuar a mano",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M03-01 · CA02 · Confirmar sin borrador -> 400",
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "codigo": 400,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M03-01 · CA03 · Faltan la hora y el tipo de mineral -> 400",
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "codigo": 400,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    },
+    {
+     "nombre": "Indica cuáles faltan",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M03-01 · CA06 · Regla bloqueante V2 -> 400",
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "codigo": 400,
+   "ms": 12,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    },
+    {
+     "nombre": "Señala V2 (HU-M05-01 CA07)",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M05-01 · CA02 · Peso fuera de rango sin justificar -> 400",
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "codigo": 400,
+   "ms": 12,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M03-01 · CA01 · Registro con tara -> 201",
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "codigo": 201,
+   "ms": 26,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje con el código",
+     "falla": null
+    },
+    {
+     "nombre": "Neto = bruto − tara (CA08)",
+     "falla": null
+    },
+    {
+     "nombre": "Tres marcas distintas (CA09)",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "D-25 · El mismo borrador no registra dos ingresos -> 409",
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "codigo": 409,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 409",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Nombra el ingreso ya registrado",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M03-01 · CA09 · Detalle del ingreso -> 200",
+   "metodo": "GET",
+   "ruta": "/ingresos/{{id_ingreso_f3}}/",
+   "codigo": 200,
+   "ms": 15,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Con imagen protegida (CA11)",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M03-01 · CA11 · La imagen solo con sesión -> 401",
+   "metodo": "GET",
+   "ruta": "/ingresos/{{id_ingreso_f3}}/imagen/",
+   "codigo": 401,
+   "ms": 3,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 401",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M04-02 · CA04 y CA05 · Comparación para el Supervisor -> 200",
+   "metodo": "GET",
+   "ruta": "/reconocimientos/{{id_reconocimiento_f3}}/",
+   "codigo": 200,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Solo lectura",
+     "falla": null
+    },
+    {
+     "nombre": "Tres campos con reconocido y confirmado (CA01)",
+     "falla": null
+    },
+    {
+     "nombre": "Motor y versión",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M04-02 · CA06 · Sin sesión -> 401",
+   "metodo": "GET",
+   "ruta": "/reconocimientos/{{id_reconocimiento_f3}}/",
+   "codigo": 401,
+   "ms": 2,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 401",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M05-01 · CA08 · Resultado de las cinco reglas -> 200",
+   "metodo": "GET",
+   "ruta": "/ingresos/{{id_ingreso_f3}}/validaciones/",
+   "codigo": 200,
+   "ms": 12,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "V1 a V5",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M03-01 · CA16 · Borrador sin foto -> 200",
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "codigo": 200,
+   "ms": 9,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Sin reconocimiento",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M05-01 · CA10 · Posible duplicado sin justificar -> 400",
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "codigo": 400,
+   "ms": 13,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M05-01 · CA03 · Duplicado justificado, sin foto -> 201",
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "codigo": 201,
+   "ms": 19,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    },
+    {
+     "nombre": "Sin respaldo fotográfico con su motivo (CA17)",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M03-02 · CA06 · El Supervisor no corrige -> 403",
+   "metodo": "PATCH",
+   "ruta": "/ingresos/{{id_ingreso_f3}}/",
+   "codigo": 403,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 403",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M03-02 · CA02 · Corrección sin motivo -> 400",
+   "metodo": "PATCH",
+   "ruta": "/ingresos/{{id_ingreso_f3}}/",
+   "codigo": 400,
+   "ms": 13,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M03-02 · CA01 · Primera corrección -> 200",
+   "metodo": "PATCH",
+   "ruta": "/ingresos/{{id_ingreso_f3}}/",
+   "codigo": 200,
+   "ms": 21,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje",
+     "falla": null
+    },
+    {
+     "nombre": "Ignora tara y código (CA04)",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M03-02 · CA10 · Sin cambios -> 400",
+   "metodo": "PATCH",
+   "ruta": "/ingresos/{{id_ingreso_f3}}/",
+   "codigo": 400,
+   "ms": 12,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M03-02 · CA03 · Corrección que incumple V5 -> 400",
+   "metodo": "PATCH",
+   "ruta": "/ingresos/{{id_ingreso_f3}}/",
+   "codigo": 400,
+   "ms": 15,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M03-02 · CA01 · Segunda corrección -> 200",
+   "metodo": "PATCH",
+   "ruta": "/ingresos/{{id_ingreso_f3}}/",
+   "codigo": 200,
+   "ms": 20,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M03-02 · CA13 · Revertir una que no es la última -> 409",
+   "metodo": "POST",
+   "ruta": "/ingresos/{{id_ingreso_f3}}/revertir-correccion/",
+   "codigo": 409,
+   "ms": 13,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 409",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M03-02 · CA12 · Revertir la última -> 200",
+   "metodo": "POST",
+   "ruta": "/ingresos/{{id_ingreso_f3}}/revertir-correccion/",
+   "codigo": 200,
+   "ms": 20,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M03-02 · CA14 · La reversión se revalida -> 400",
+   "metodo": "POST",
+   "ruta": "/ingresos/{{id_ingreso_f3}}/revertir-correccion/",
+   "codigo": 400,
+   "ms": 14,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    },
+    {
+     "nombre": "El peso restaurado coincide con el ingreso sin foto (V1)",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M03-02 · CA12 · Revertir también la primera -> 200",
+   "metodo": "POST",
+   "ruta": "/ingresos/{{id_ingreso_f3}}/revertir-correccion/",
+   "codigo": 200,
+   "ms": 22,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Vuelve el bruto del ticket",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M03-03 · CA04 · El Administrativo no anula -> 403",
+   "metodo": "PATCH",
+   "ruta": "/ingresos/{{id_ingreso_dup_f3}}/anular/",
+   "codigo": 403,
+   "ms": 10,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 403",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M03-03 · CA02 · Anular sin motivo -> 400",
+   "metodo": "PATCH",
+   "ruta": "/ingresos/{{id_ingreso_dup_f3}}/anular/",
+   "codigo": 400,
+   "ms": 54,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M03-03 · CA01 · Anular con motivo -> 200",
+   "metodo": "PATCH",
+   "ruta": "/ingresos/{{id_ingreso_dup_f3}}/anular/",
+   "codigo": 200,
+   "ms": 18,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje",
+     "falla": null
+    },
+    {
+     "nombre": "Motivo y responsable (CA05)",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M03-03 · CA03 · Anular otra vez -> 409",
+   "metodo": "PATCH",
+   "ruta": "/ingresos/{{id_ingreso_dup_f3}}/anular/",
+   "codigo": 409,
+   "ms": 12,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 409",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M03-02 · CA05 · Corregir un anulado -> 409",
+   "metodo": "PATCH",
+   "ruta": "/ingresos/{{id_ingreso_dup_f3}}/",
+   "codigo": 409,
+   "ms": 12,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 409",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Borrador sin foto para la placa no registrada -> 200",
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "codigo": 200,
+   "ms": 10,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Sin reconocimiento",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M03-01 · CA04 · Placa no registrada -> 400",
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "codigo": 400,
+   "ms": 13,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M03-01 · CA13 · Vehículo dado de baja -> 400",
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "codigo": 400,
+   "ms": 14,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M02-01 · CA12 · Alta del vehículo desde el registro -> 201",
+   "metodo": "POST",
+   "ruta": "/catalogo/vehiculos/",
+   "codigo": 201,
+   "ms": 14,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M03-01 · CA05 · Primer viaje queda En proceso -> 201",
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "codigo": 201,
+   "ms": 20,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje",
+     "falla": null
+    },
+    {
+     "nombre": "Sin neto",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M03-04 · CA06 · Pendientes de destare -> 200",
+   "metodo": "GET",
+   "ruta": "/ingresos/?estado=EN_PROCESO",
+   "codigo": 200,
+   "ms": 12,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Lista el vehículo nuevo",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M03-04 · CA02 · Destare sin tara -> 400",
+   "metodo": "POST",
+   "ruta": "/ingresos/destares/",
+   "codigo": 400,
+   "ms": 10,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M03-04 · CA03 · Tara mayor que el bruto -> 400",
+   "metodo": "POST",
+   "ruta": "/ingresos/destares/",
+   "codigo": 400,
+   "ms": 13,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M03-04 · CA09 · Destare con fecha futura -> 400",
+   "metodo": "POST",
+   "ruta": "/ingresos/destares/",
+   "codigo": 400,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M03-04 · CA01 · Destare registrado -> 201",
+   "metodo": "POST",
+   "ruta": "/ingresos/destares/",
+   "codigo": 201,
+   "ms": 16,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    },
+    {
+     "nombre": "Completa el ingreso (CA07)",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M03-04 · CA05 · Destare repetido -> 409",
+   "metodo": "POST",
+   "ruta": "/ingresos/destares/",
+   "codigo": 409,
+   "ms": 10,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 409",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "RN-M03-14 · Ningún ingreso se elimina -> 405",
+   "metodo": "DELETE",
+   "ruta": "/ingresos/{{id_ingreso_f3}}/",
+   "codigo": 405,
+   "ms": 10,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 405",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M09-03 · CA05 · El Administrativo no consulta la auditoría -> 403",
+   "metodo": "GET",
+   "ruta": "/auditoria/",
+   "codigo": 403,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 403",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M09-03 · CA05 · El Supervisor no consulta la auditoría -> 403",
+   "metodo": "GET",
+   "ruta": "/auditoria/",
+   "codigo": 403,
+   "ms": 12,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 403",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M09-03 · CA01 · Del más reciente al más antiguo -> 200",
+   "metodo": "GET",
+   "ruta": "/auditoria/",
+   "codigo": 200,
+   "ms": 15,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Orden descendente",
+     "falla": null
+    },
+    {
+     "nombre": "Entidad, referencia y autor",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M09-01 · CA01 · Registro del ingreso de F3 -> 200",
+   "metodo": "GET",
+   "ruta": "/auditoria/?accion=CREAR&texto={{codigo_f3}}",
+   "codigo": 200,
+   "ms": 16,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Un evento CREAR del ingreso",
+     "falla": null
+    },
+    {
+     "nombre": "Lo registró el Supervisor",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M09-01 · CA05 · Reconocimiento del ticket -> 200",
+   "metodo": "GET",
+   "ruta": "/auditoria/?accion=RECONOCER&texto={{codigo_f3}}",
+   "codigo": 200,
+   "ms": 16,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Un evento RECONOCER con motor y versión",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M09-03 · CA02 · Correcciones del Administrativo sobre el ingreso -> 200",
+   "metodo": "GET",
+   "ruta": "/auditoria/?accion=MODIFICAR&usuario={{usuario_administrativo}}&texto={{codigo_f3}}",
+   "codigo": 200,
+   "ms": 17,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Dos correcciones y dos reversiones",
+     "falla": null
+    },
+    {
+     "nombre": "Corrección con anterior, nuevo y motivo (HU-M09-03 CA03)",
+     "falla": null
+    },
+    {
+     "nombre": "La reversión referencia la corrección (RN-M03-29)",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M09-01 · CA07 · Anulación con su motivo -> 200",
+   "metodo": "GET",
+   "ruta": "/auditoria/?accion=ANULAR&texto={{codigo_dup_f3}}",
+   "codigo": 200,
+   "ms": 14,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Motivo y responsable",
+     "falla": null
+    },
+    {
+     "nombre": "Solo valores anteriores",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M09-01 · CA02 · Destare del vehículo nuevo -> 200",
+   "metodo": "GET",
+   "ruta": "/auditoria/?texto={{placa_nueva_f3}}&accion=MODIFICAR",
+   "codigo": 200,
+   "ms": 16,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Tara de nula a su valor, con los ingresos afectados",
+     "falla": null
+    },
+    {
+     "nombre": "El ingreso pasa a Registrado",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "RS-M09-16 · Restablecimiento de contraseña sin la contraseña -> 200",
+   "metodo": "GET",
+   "ruta": "/auditoria/?texto={{usuario_desechable}}&accion=MODIFICAR",
+   "codigo": 200,
+   "ms": 16,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Queda el restablecimiento",
+     "falla": null
+    },
+    {
+     "nombre": "Ninguna contraseña en los eventos",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M09-01 · CA04 · Accesos rechazados de la corrida -> 200",
+   "metodo": "GET",
+   "ruta": "/auditoria/?accion=ACCESO_RECHAZADO&usuario={{usuario_supervisor}}",
+   "codigo": 200,
+   "ms": 12,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Con usuario y operación intentada",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M09-03 · CA04 · Filtros sin resultados -> 200",
+   "metodo": "GET",
+   "ruta": "/auditoria/?texto=NO-EXISTE-0000",
+   "codigo": 200,
+   "ms": 14,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M09-02 · CA01 · Historial del ingreso para el Supervisor -> 200",
+   "metodo": "GET",
+   "ruta": "/ingresos/{{id_ingreso_f3}}/historial/",
+   "codigo": 200,
+   "ms": 13,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Cronológico",
+     "falla": null
+    },
+    {
+     "nombre": "Desde el reconocimiento hasta las reversiones",
+     "falla": null
+    },
+    {
+     "nombre": "Sin acceso a la auditoría completa (CA05)",
+     "falla": null
+    },
+    {
+     "nombre": "Solo eventos del ingreso (RS-M09-15)",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M09-02 · CA04 · El mismo historial para el Administrativo -> 200",
+   "metodo": "GET",
+   "ruta": "/ingresos/{{id_ingreso_f3}}/historial/",
+   "codigo": 200,
+   "ms": 12,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Sin acceso a la auditoría completa",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M09-02 · CA05 · El Administrador sí la tiene -> 200",
+   "metodo": "GET",
+   "ruta": "/ingresos/{{id_ingreso_f3}}/historial/",
+   "codigo": 200,
+   "ms": 12,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Ofrece la auditoría",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "RN-M09-02 · Ningún evento se crea por la API -> 405",
+   "metodo": "POST",
+   "ruta": "/auditoria/",
+   "codigo": 405,
+   "ms": 9,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 405",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "RN-M09-02 · Ningún evento se elimina por la API -> 405",
+   "metodo": "DELETE",
+   "ruta": "/auditoria/",
+   "codigo": 405,
+   "ms": 9,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 405",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "F4 · La auditoría sin sesión -> 401",
+   "metodo": "GET",
+   "ruta": "/auditoria/",
+   "codigo": 401,
+   "ms": 2,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 401",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Datos de la corrida y minerales -> 200",
+   "metodo": "GET",
+   "ruta": "/catalogo/tipos-mineral/?codigo=MOB",
+   "codigo": 200,
+   "ms": 10,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Tipo de mineral MOA -> 200",
+   "metodo": "GET",
+   "ruta": "/catalogo/tipos-mineral/?codigo=MOA",
+   "codigo": 200,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Borrador sin foto del ingreso A -> 200",
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "codigo": 200,
+   "ms": 9,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Ingreso A registrado -> 201",
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "codigo": 201,
+   "ms": 19,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Borrador sin foto del ingreso B -> 200",
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "codigo": 200,
+   "ms": 9,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Ingreso B registrado -> 201",
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "codigo": 201,
+   "ms": 19,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Borrador sin foto del ingreso C -> 200",
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "codigo": 200,
+   "ms": 9,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Ingreso C registrado -> 201",
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "codigo": 201,
+   "ms": 20,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Borrador sin foto del ingreso D -> 200",
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "codigo": 200,
+   "ms": 10,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Ingreso D registrado -> 201",
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "codigo": 201,
+   "ms": 19,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Borrador sin foto del ingreso E -> 200",
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "codigo": 200,
+   "ms": 9,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Ingreso E registrado -> 201",
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "codigo": 201,
+   "ms": 19,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Borrador sin foto del ingreso F -> 200",
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "codigo": 200,
+   "ms": 10,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Ingreso F registrado -> 201",
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "codigo": 201,
+   "ms": 20,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Borrador sin foto del ingreso G -> 200",
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "codigo": 200,
+   "ms": 10,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Ingreso G registrado -> 201",
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "codigo": 201,
+   "ms": 20,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Borrador sin foto del ingreso H -> 200",
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "codigo": 200,
+   "ms": 10,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Ingreso H registrado -> 201",
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "codigo": 201,
+   "ms": 19,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-01 · CA15 · El Supervisor no abre lotes -> 403",
+   "metodo": "POST",
+   "ruta": "/lotes/",
+   "codigo": 403,
+   "ms": 10,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 403",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-01 · CA03 · Apertura futura -> 400",
+   "metodo": "POST",
+   "ruta": "/lotes/",
+   "codigo": 400,
+   "ms": 10,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "RN-M06-09 · Rutas cerradas -> 200",
+   "metodo": "GET",
+   "ruta": "/rutas/",
+   "codigo": 200,
+   "ms": 9,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Tres rutas",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-01 · CA01 · Abrir el lote 1 -> 201",
+   "metodo": "POST",
+   "ruta": "/lotes/",
+   "codigo": 201,
+   "ms": 25,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-01 · CA02 · Nombre repetido -> 400",
+   "metodo": "POST",
+   "ruta": "/lotes/",
+   "codigo": 400,
+   "ms": 12,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-02 · CA05 · Etapa con el lote abierto -> 409",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote1_f5}}/etapas/",
+   "codigo": 409,
+   "ms": 14,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 409",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-01 · CA11 · Iniciar sin ingresos -> 409",
+   "metodo": "PATCH",
+   "ruta": "/lotes/{{id_lote1_f5}}/iniciar-recorrido/",
+   "codigo": 409,
+   "ms": 16,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 409",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-01 · CA14 · Sin selección -> 400",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote1_f5}}/ingresos/",
+   "codigo": 400,
+   "ms": 10,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-01 · CA04 · Asignar un ingreso -> 200",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote1_f5}}/ingresos/",
+   "codigo": 200,
+   "ms": 27,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Total del lote",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-01 · CA10 · Iniciar el recorrido -> 200",
+   "metodo": "PATCH",
+   "ruta": "/lotes/{{id_lote1_f5}}/iniciar-recorrido/",
+   "codigo": 200,
+   "ms": 26,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-02 · CA03 · Zarandeo antes del secado -> 400",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote1_f5}}/etapas/",
+   "codigo": 400,
+   "ms": 15,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-02 · CA01 · Secado -> 201",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote1_f5}}/etapas/",
+   "codigo": 201,
+   "ms": 27,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-02 · CA04 · Secado repetido -> 409",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote1_f5}}/etapas/",
+   "codigo": 409,
+   "ms": 16,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 409",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-02 · CA02 · Etapa sin elegir la ruta -> 400",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote1_f5}}/etapas/",
+   "codigo": 400,
+   "ms": 16,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-02 · CA01 · Zarandeo eligiendo la ruta -> 201",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote1_f5}}/etapas/",
+   "codigo": 201,
+   "ms": 30,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-01 · CA23 · Retirar el único ingreso -> 409",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote1_f5}}/ingresos/{{ing_a_f5}}/retirar/",
+   "codigo": 409,
+   "ms": 17,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 409",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-02 · CA13 · Bigbags sin ensacado -> 400",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote1_f5}}/bigbags/",
+   "codigo": 400,
+   "ms": 15,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-02 · CA11 · Ensacado con bigbags -> 201",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote1_f5}}/etapas/",
+   "codigo": 201,
+   "ms": 30,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    },
+    {
+     "nombre": "Peso estimado",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-02 · CA12 · Más bigbags sin recalcular -> 400",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote1_f5}}/bigbags/",
+   "codigo": 400,
+   "ms": 19,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-05 · CA06 · Resumen sin pendientes -> 200",
+   "metodo": "GET",
+   "ruta": "/lotes/{{id_lote1_f5}}/resumen/",
+   "codigo": 200,
+   "ms": 19,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Sin pendientes y con estimación",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-05 · CA05 · El Administrativo no cierra -> 403",
+   "metodo": "PATCH",
+   "ruta": "/lotes/{{id_lote1_f5}}/cerrar/",
+   "codigo": 403,
+   "ms": 10,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 403",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-05 · CA03 · Cierre sin destino -> 400",
+   "metodo": "PATCH",
+   "ruta": "/lotes/{{id_lote1_f5}}/cerrar/",
+   "codigo": 400,
+   "ms": 17,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-05 · CA01 · Cierre con destino -> 200",
+   "metodo": "PATCH",
+   "ruta": "/lotes/{{id_lote1_f5}}/cerrar/",
+   "codigo": 200,
+   "ms": 28,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-05 · CA04 · Cerrar de nuevo -> 409",
+   "metodo": "PATCH",
+   "ruta": "/lotes/{{id_lote1_f5}}/cerrar/",
+   "codigo": 409,
+   "ms": 16,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 409",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-02 · CA15 · Etapa en un lote cerrado -> 409",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote1_f5}}/etapas/",
+   "codigo": 409,
+   "ms": 16,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 409",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-03 · CA08 · Trazabilidad con destino -> 200",
+   "metodo": "GET",
+   "ruta": "/ingresos/{{ing_a_f5}}/trazabilidad/",
+   "codigo": 200,
+   "ms": 17,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Completo, con destino",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-01 · CA01 · Abrir el lote 2 -> 201",
+   "metodo": "POST",
+   "ruta": "/lotes/",
+   "codigo": 201,
+   "ms": 22,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-01 · CA04 · Tres ingresos -> 200",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote2_f5}}/ingresos/",
+   "codigo": 200,
+   "ms": 26,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Recorrido · Iniciar el lote 2 -> 200",
+   "metodo": "PATCH",
+   "ruta": "/lotes/{{id_lote2_f5}}/iniciar-recorrido/",
+   "codigo": 200,
+   "ms": 26,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Recorrido · Secado del lote 2 -> 201",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote2_f5}}/etapas/",
+   "codigo": 201,
+   "ms": 29,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-01 · CA22 · Retiro tras el secado -> 200",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote2_f5}}/ingresos/{{ing_b_f5}}/retirar/",
+   "codigo": 200,
+   "ms": 29,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Recorrido · Zarandeo del lote 2 -> 201",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote2_f5}}/etapas/",
+   "codigo": 201,
+   "ms": 29,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-01 · CA09 · Retiro tras el zarandeo -> 409",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote2_f5}}/ingresos/{{ing_c_f5}}/retirar/",
+   "codigo": 409,
+   "ms": 18,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 409",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-01 · CA01 · Abrir el lote 3 -> 201",
+   "metodo": "POST",
+   "ruta": "/lotes/",
+   "codigo": 201,
+   "ms": 21,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Composición · Un ingreso de MOA -> 200",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote3_f5}}/ingresos/",
+   "codigo": 200,
+   "ms": 27,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-01 · CA17 · Agregar otro mineral -> 200",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote3_f5}}/minerales/",
+   "codigo": 200,
+   "ms": 26,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-01 · CA18 · Agregarlo de nuevo -> 409",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote3_f5}}/minerales/",
+   "codigo": 409,
+   "ms": 16,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 409",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "RN-M06-23 · Quitar el mineral sin ingresos -> 200",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote3_f5}}/minerales/{{id_mob_f5}}/quitar/",
+   "codigo": 200,
+   "ms": 29,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-01 · CA19 · Quitar un mineral con ingresos -> 409",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote3_f5}}/minerales/{{id_moa_f5}}/quitar/",
+   "codigo": 409,
+   "ms": 16,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 409",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-01 · CA05 · Otro mineral se ofrece aparte -> 200",
+   "metodo": "GET",
+   "ruta": "/lotes/{{id_lote3_f5}}/ingresos/",
+   "codigo": 200,
+   "ms": 14,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "En «Agregar de otro tipo de mineral»",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-01 · CA20 · Otro mineral sin autorización -> 400",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote3_f5}}/ingresos/",
+   "codigo": 400,
+   "ms": 17,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-01 · CA21 · Otro mineral con autorización -> 200",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote3_f5}}/ingresos/",
+   "codigo": 200,
+   "ms": 28,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Marcado Otro mineral",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-01 · CA01 · Abrir el lote 4 -> 201",
+   "metodo": "POST",
+   "ruta": "/lotes/",
+   "codigo": 201,
+   "ms": 23,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Composición · Ingreso del lote 4 -> 200",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote4_f5}}/ingresos/",
+   "codigo": 200,
+   "ms": 26,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Recorrido · Iniciar el lote 4 -> 200",
+   "metodo": "PATCH",
+   "ruta": "/lotes/{{id_lote4_f5}}/iniciar-recorrido/",
+   "codigo": 200,
+   "ms": 25,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Recorrido · Secado del lote 4 -> 201",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote4_f5}}/etapas/",
+   "codigo": 201,
+   "ms": 27,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-04 · CA04 · Fracciones que no suman -> 400",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote4_f5}}/division/",
+   "codigo": 400,
+   "ms": 17,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-04 · CA10 · El Supervisor no divide -> 403",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote4_f5}}/division/",
+   "codigo": 403,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 403",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-04 · CA01 · División en 1/3 y 2/3 -> 201",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote4_f5}}/division/",
+   "codigo": 201,
+   "ms": 28,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    },
+    {
+     "nombre": "Toneladas estimadas (CA08)",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-01 · CA13 · Tardío después del secado -> 200",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote4_f5}}/ingresos/",
+   "codigo": 200,
+   "ms": 28,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-04 · CA09 · Reparto que no suma -> 400",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote4_f5}}/ingresos/{{ing_h_f5}}/secado/",
+   "codigo": 400,
+   "ms": 16,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-02 · CA14 · Secado propio del tardío -> 201",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote4_f5}}/ingresos/{{ing_h_f5}}/secado/",
+   "codigo": 201,
+   "ms": 30,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Recorrido · Molienda de la parte Molino -> 201",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote4_f5}}/etapas/",
+   "codigo": 201,
+   "ms": 31,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Recorrido · Ensacado de Molino -> 201",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote4_f5}}/etapas/",
+   "codigo": 201,
+   "ms": 31,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Recorrido · Zarandeo de Zaranda -> 201",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote4_f5}}/etapas/",
+   "codigo": 201,
+   "ms": 33,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Recorrido · Ensacado de Zaranda -> 201",
+   "metodo": "POST",
+   "ruta": "/lotes/{{id_lote4_f5}}/etapas/",
+   "codigo": 201,
+   "ms": 30,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-03 · CA06 · CP07: cuatro etapas de cuatro -> 200",
+   "metodo": "GET",
+   "ruta": "/ingresos/{{ing_g_f5}}/trazabilidad/",
+   "codigo": 200,
+   "ms": 18,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Unión de las rutas de las partes",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M06-05 · CA02 · Pendientes del tardío -> 409",
+   "metodo": "PATCH",
+   "ruta": "/lotes/{{id_lote4_f5}}/cerrar/",
+   "codigo": 409,
+   "ms": 18,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 409",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Lista las porciones del tardío",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M09-02 · CA03 · El historial del ingreso muestra su lote -> 200",
+   "metodo": "GET",
+   "ruta": "/ingresos/{{ing_g_f5}}/historial/",
+   "codigo": 200,
+   "ms": 14,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Asignación, inicio, etapas y división",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Datos de la corrida -> 200",
+   "metodo": "GET",
+   "ruta": "/catalogo/tipos-mineral/?codigo=MOA",
+   "codigo": 200,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Vehículo nuevo sin tara -> 201",
+   "metodo": "POST",
+   "ruta": "/catalogo/vehiculos/",
+   "codigo": 201,
+   "ms": 14,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Borrador sin foto a -> 200",
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "codigo": 200,
+   "ms": 9,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Ingreso a -> 201",
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "codigo": 201,
+   "ms": 19,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Borrador sin foto b -> 200",
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "codigo": 200,
+   "ms": 10,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Ingreso b -> 201",
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "codigo": 201,
+   "ms": 18,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Borrador sin foto c -> 200",
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "codigo": 200,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Ingreso c -> 201",
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "codigo": 201,
+   "ms": 20,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Anular el ingreso C -> 200",
+   "metodo": "PATCH",
+   "ruta": "/ingresos/{{id_c_f6}}/anular/",
+   "codigo": 200,
+   "ms": 65,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M07-01 · CA06 · Búsqueda sin criterios -> 400",
+   "metodo": "GET",
+   "ruta": "/consulta/ingresos/?placa=&fecha=",
+   "codigo": 400,
+   "ms": 10,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M07-01 · CA12 · Rango inverso -> 400",
+   "metodo": "GET",
+   "ruta": "/consulta/ingresos/?placa=V2K&fecha_desde=2026-12-31&fecha_hasta=2026-01-01",
+   "codigo": 400,
+   "ms": 9,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M07-01 · CA02 y CA08 · Placa parcial con un ingreso En proceso -> 200",
+   "metodo": "GET",
+   "ruta": "/consulta/ingresos/?placa={{placa_f6}}&fecha={{fecha_f6}}",
+   "codigo": 200,
+   "ms": 16,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "El ingreso En proceso, sin neto",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M07-01 · CA05 · El anulado aparece con su motivo -> 200",
+   "metodo": "GET",
+   "ruta": "/consulta/ingresos/?placa={{placa_f6}}&fecha={{fecha_f6}}",
+   "codigo": 200,
+   "ms": 16,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Anulado con motivo",
+     "falla": null
+    },
+    {
+     "nombre": "Del más reciente al más antiguo (CA01)",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M07-01 · CA04 · Sin resultados -> 200",
+   "metodo": "GET",
+   "ruta": "/consulta/ingresos/?placa=ZZZ999&fecha={{fecha_f6}}",
+   "codigo": 200,
+   "ms": 13,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M07-02 · CA03 · El anulado no suma -> 200",
+   "metodo": "GET",
+   "ruta": "/consulta/ingresos/?q={{codigo_c_f6}}",
+   "codigo": 200,
+   "ms": 14,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Cuenta, no suma",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M07-02 · CA10 · Búsqueda por código -> 200",
+   "metodo": "GET",
+   "ruta": "/consulta/ingresos/?q={{codigo_a_f6}}",
+   "codigo": 200,
+   "ms": 14,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Encuentra el ingreso y suma su neto",
+     "falla": null
+    },
+    {
+     "nombre": "Sin respaldo, señalado en la lista (CA09)",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M07-02 · CA11 · Listado sin resultados -> 200",
+   "metodo": "GET",
+   "ruta": "/consulta/ingresos/?q=NO-EXISTE-0000",
+   "codigo": 200,
+   "ms": 13,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M07-02 · CA04 a CA06 · Detalle completo -> 200",
+   "metodo": "GET",
+   "ruta": "/consulta/ingresos/{{id_a_f6}}/",
+   "codigo": 200,
+   "ms": 17,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Tres marcas distintas",
+     "falla": null
+    },
+    {
+     "nombre": "Sin foto con su motivo (HU-M07-01 CA09)",
+     "falla": null
+    },
+    {
+     "nombre": "Bloques presentes o ausentes, nunca omitidos",
+     "falla": null
+    },
+    {
+     "nombre": "Espera en cancha (HU-M07-01 CA11)",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "RN-M07-06 · El ticket sin sesión -> 401",
+   "metodo": "GET",
+   "ruta": "/consulta/ingresos/{{id_ingreso_f3}}/ticket/",
+   "codigo": 401,
+   "ms": 2,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 401",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M07-01 · CA03 · El ticket con sesión -> 200",
+   "metodo": "GET",
+   "ruta": "/consulta/ingresos/{{id_ingreso_f3}}/ticket/",
+   "codigo": 200,
+   "ms": 10,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Es una imagen",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M07-02 · CA15 · El Supervisor no exporta -> 403",
+   "metodo": "GET",
+   "ruta": "/consulta/ingresos/exportar/?q={{codigo_a_f6}}",
+   "codigo": 403,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 403",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M07-02 · CA14 · Nada que exportar -> 400",
+   "metodo": "GET",
+   "ruta": "/consulta/ingresos/exportar/?q=NO-EXISTE-0000",
+   "codigo": 400,
+   "ms": 29,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M07-02 · CA13 · Exportar a CSV -> 200",
+   "metodo": "GET",
+   "ruta": "/consulta/ingresos/exportar/?fecha_desde={{fecha_f6}}&fecha_hasta={{fecha_f6}}",
+   "codigo": 200,
+   "ms": 17,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "text/csv",
+     "falla": null
+    },
+    {
+     "nombre": "Encabezado y punto y coma",
+     "falla": null
+    },
+    {
+     "nombre": "Incluye el anulado con su estado (RN-M07-16)",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M09-01 · CA06 · La exportación queda en auditoría -> 200",
+   "metodo": "GET",
+   "ruta": "/auditoria/?accion=EXPORTAR&usuario={{usuario_administrativo}}",
+   "codigo": 200,
+   "ms": 16,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Con el criterio y el número",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M07-02 · CA16 · Cabecera con los dígitos finales -> 200",
+   "metodo": "GET",
+   "ruta": "/consulta/cabecera/?q={{codigo_a_f6}}",
+   "codigo": 200,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Abre el detalle",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M07-02 · CA17 · Cabecera sin código es placa -> 200",
+   "metodo": "GET",
+   "ruta": "/consulta/cabecera/?q=V2K",
+   "codigo": 200,
+   "ms": 10,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Deriva a la placa",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M07-03 · CA01 a CA04 · Calendario del día del pesaje -> 200",
+   "metodo": "GET",
+   "ruta": "/consulta/calendario/?anio={{anio_f6}}&mes={{mes_f6}}&dia={{dia_f6}}",
+   "codigo": 200,
+   "ms": 13,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Marcas de En proceso y anulados",
+     "falla": null
+    },
+    {
+     "nombre": "El día lista los ingresos de la corrida",
+     "falla": null
+    },
+    {
+     "nombre": "Resumen del mes",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M07-04 · CA11 · Inicio del Supervisor sin enlace a la consolidación -> 200",
+   "metodo": "GET",
+   "ruta": "/consulta/inicio/",
+   "codigo": 200,
+   "ms": 21,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Cifra sin enlace",
+     "falla": null
+    },
+    {
+     "nombre": "Siete días",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M07-04 · CA01 · Inicio del Administrativo -> 200",
+   "metodo": "GET",
+   "ruta": "/consulta/inicio/",
+   "codigo": 200,
+   "ms": 20,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Con enlace",
+     "falla": null
+    },
+    {
+     "nombre": "Pendientes de destare con la placa nueva",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M07-04 · CA06 y CA08 · Avisos del Supervisor -> 200",
+   "metodo": "GET",
+   "ruta": "/consulta/avisos/",
+   "codigo": 200,
+   "ms": 18,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Aviso de destare del ingreso B",
+     "falla": null
+    },
+    {
+     "nombre": "Sin cierre ni ingresos sin lote",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M07-04 · Avisos del Administrativo -> 200",
+   "metodo": "GET",
+   "ruta": "/consulta/avisos/",
+   "codigo": 200,
+   "ms": 20,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Ingresos sin lote",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Destare del vehículo nuevo -> 201",
+   "metodo": "POST",
+   "ruta": "/ingresos/destares/",
+   "codigo": 201,
+   "ms": 16,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 201",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M07-04 · CA10 · El aviso desaparece con el destare -> 200",
+   "metodo": "GET",
+   "ruta": "/consulta/avisos/",
+   "codigo": 200,
+   "ms": 18,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Ya no avisa el ingreso B",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "F6 · La consulta sin sesión -> 401",
+   "metodo": "GET",
+   "ruta": "/consulta/ingresos/",
+   "codigo": 401,
+   "ms": 2,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 401",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "Preparación · Periodos de la corrida -> 200",
+   "metodo": "GET",
+   "ruta": "/consulta/inicio/",
+   "codigo": 200,
+   "ms": 21,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M08-01 · CA06 · El Supervisor no consolida -> 403",
+   "metodo": "GET",
+   "ruta": "/consolidacion/mensual/?anio={{anio_f7}}&mes={{mes_f7}}",
+   "codigo": 403,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 403",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M08-01 · CA04 · Periodo futuro -> 400",
+   "metodo": "GET",
+   "ruta": "/consolidacion/mensual/?anio={{anio_fut_f7}}&mes={{mes_fut_f7}}",
+   "codigo": 400,
+   "ms": 9,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M08-01 · CA03 · Mes sin ingresos -> 200",
+   "metodo": "GET",
+   "ruta": "/consolidacion/mensual/?anio=2001&mes=1",
+   "codigo": 200,
+   "ms": 13,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    },
+    {
+     "nombre": "Sin filas, sin error",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M08-01 · CA01 y CA07 · Consolidado del mes de los ingresos de la corrida -> 200",
+   "metodo": "GET",
+   "ruta": "/consolidacion/mensual/?anio={{anio_ayer_f7}}&mes={{mes_ayer_f7}}",
+   "codigo": 200,
+   "ms": 12,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Por tipo de mineral, con participación",
+     "falla": null
+    },
+    {
+     "nombre": "La suma por tipo es el total (RNF-M08-03)",
+     "falla": null
+    },
+    {
+     "nombre": "Anulados excluidos informados (CA02)",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "RNF-M07-12 · El calendario del mes coincide con el consolidado -> 200",
+   "metodo": "GET",
+   "ruta": "/consulta/calendario/?anio={{anio_ayer_f7}}&mes={{mes_ayer_f7}}",
+   "codigo": 200,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Mismo total exacto",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M08-01 · CA09 · El mes en curso al corte de hoy -> 200",
+   "metodo": "GET",
+   "ruta": "/consolidacion/mensual/?anio={{anio_f7}}&mes={{mes_f7}}",
+   "codigo": 200,
+   "ms": 12,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Indica el corte",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M08-02 · CA04 · El Supervisor no exporta -> 403",
+   "metodo": "GET",
+   "ruta": "/consolidacion/mensual/exportar/?anio={{anio_ayer_f7}}&mes={{mes_ayer_f7}}",
+   "codigo": 403,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 403",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M08-02 · CA02 · Exportar un mes sin ingresos -> 400",
+   "metodo": "GET",
+   "ruta": "/consolidacion/mensual/exportar/?anio=2001&mes=1",
+   "codigo": 400,
+   "ms": 11,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 400",
+     "falla": null
+    },
+    {
+     "nombre": "Cuerpo uniforme",
+     "falla": null
+    },
+    {
+     "nombre": "Mensaje literal",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M08-02 · CA01 · Exportar a XLSX -> 200",
+   "metodo": "GET",
+   "ruta": "/consolidacion/mensual/exportar/?anio={{anio_ayer_f7}}&mes={{mes_ayer_f7}}",
+   "codigo": 200,
+   "ms": 20,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Hoja de cálculo",
+     "falla": null
+    },
+    {
+     "nombre": "Nombre del archivo con el periodo",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "HU-M08-02 · CA05 · La exportación queda en auditoría -> 200",
+   "metodo": "GET",
+   "ruta": "/auditoria/?accion=EXPORTAR&usuario={{usuario_administrativo}}&texto=CONSOLIDADO_MENSUAL",
+   "codigo": 200,
+   "ms": 15,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 200",
+     "falla": null
+    },
+    {
+     "nombre": "Con el periodo exportado",
+     "falla": null
+    }
+   ]
+  },
+  {
+   "nombre": "F7 · Consolidado sin sesión -> 401",
+   "metodo": "GET",
+   "ruta": "/consolidacion/mensual/",
+   "codigo": 401,
+   "ms": 3,
+   "aserciones": [
+    {
+     "nombre": "Responde dentro del umbral",
+     "falla": null
+    },
+    {
+     "nombre": "HTTP 401",
+     "falla": null
+    }
+   ]
+  }
+ ]
+}

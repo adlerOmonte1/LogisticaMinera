@@ -1,0 +1,3272 @@
+openapi: 3.0.3
+info:
+  title: Sistema web inteligente para el control de inventarios de ingreso de mineral
+  version: 1.0.0
+  description: API REST — módulos M01 a M09 (línea base 2.1)
+paths:
+  /api/v1/auditoria/:
+    get:
+      operationId: auditoria_retrieve
+      description: 'HU-M09-03: solo el Administrador (RN-M09-08).'
+      tags:
+      - auditoria
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Evento'
+          description: ''
+  /api/v1/auth/login/:
+    post:
+      operationId: auth_login_create
+      description: '`POST /api/v1/auth/login/` — HU-M01-01.'
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Login'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Login'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Login'
+          description: ''
+  /api/v1/auth/logout/:
+    post:
+      operationId: auth_logout_create
+      description: '`POST /api/v1/auth/logout/` — HU-M01-01 CA05. Invalida el refresh.'
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Logout'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Logout'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Logout'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Logout'
+          description: ''
+  /api/v1/auth/refresh/:
+    post:
+      operationId: auth_refresh_create
+      description: |-
+        Takes a refresh type JSON web token and returns an access type JSON web
+        token if the refresh token is valid.
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenRefresh'
+          description: ''
+  /api/v1/catalogo/tipos-mineral/:
+    get:
+      operationId: catalogo_tipos_mineral_list
+      description: |-
+        Compuesto por mixins explícitos, sin `DestroyModelMixin` (ISP,
+        solid-proyecto): la clase no ofrece la capacidad de borrar, en vez de
+        ofrecerla y bloquearla después. `http_method_names` queda solo para
+        excluir `PUT` — `update()` siempre trata la edición como parcial.
+      parameters:
+      - in: query
+        name: activo
+        schema:
+          type: boolean
+      - in: query
+        name: codigo
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - catalogo
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedTipoMineralList'
+          description: ''
+    post:
+      operationId: catalogo_tipos_mineral_create
+      description: |-
+        Compuesto por mixins explícitos, sin `DestroyModelMixin` (ISP,
+        solid-proyecto): la clase no ofrece la capacidad de borrar, en vez de
+        ofrecerla y bloquearla después. `http_method_names` queda solo para
+        excluir `PUT` — `update()` siempre trata la edición como parcial.
+      tags:
+      - catalogo
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TipoMineralCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TipoMineralCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TipoMineralCreate'
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TipoMineralCreate'
+          description: ''
+  /api/v1/catalogo/tipos-mineral/{id}/:
+    get:
+      operationId: catalogo_tipos_mineral_retrieve
+      description: |-
+        Compuesto por mixins explícitos, sin `DestroyModelMixin` (ISP,
+        solid-proyecto): la clase no ofrece la capacidad de borrar, en vez de
+        ofrecerla y bloquearla después. `http_method_names` queda solo para
+        excluir `PUT` — `update()` siempre trata la edición como parcial.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Tipo de mineral.
+        required: true
+      tags:
+      - catalogo
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TipoMineral'
+          description: ''
+    patch:
+      operationId: catalogo_tipos_mineral_partial_update
+      description: |-
+        Compuesto por mixins explícitos, sin `DestroyModelMixin` (ISP,
+        solid-proyecto): la clase no ofrece la capacidad de borrar, en vez de
+        ofrecerla y bloquearla después. `http_method_names` queda solo para
+        excluir `PUT` — `update()` siempre trata la edición como parcial.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Tipo de mineral.
+        required: true
+      tags:
+      - catalogo
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedTipoMineralUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedTipoMineralUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedTipoMineralUpdate'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TipoMineralUpdate'
+          description: ''
+  /api/v1/catalogo/tipos-mineral/{id}/desactivar/:
+    patch:
+      operationId: catalogo_tipos_mineral_desactivar_partial_update
+      description: |-
+        Compuesto por mixins explícitos, sin `DestroyModelMixin` (ISP,
+        solid-proyecto): la clase no ofrece la capacidad de borrar, en vez de
+        ofrecerla y bloquearla después. `http_method_names` queda solo para
+        excluir `PUT` — `update()` siempre trata la edición como parcial.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Tipo de mineral.
+        required: true
+      tags:
+      - catalogo
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedTipoMineral'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedTipoMineral'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedTipoMineral'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TipoMineral'
+          description: ''
+  /api/v1/catalogo/tipos-mineral/{id}/reactivar/:
+    patch:
+      operationId: catalogo_tipos_mineral_reactivar_partial_update
+      description: |-
+        Compuesto por mixins explícitos, sin `DestroyModelMixin` (ISP,
+        solid-proyecto): la clase no ofrece la capacidad de borrar, en vez de
+        ofrecerla y bloquearla después. `http_method_names` queda solo para
+        excluir `PUT` — `update()` siempre trata la edición como parcial.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Tipo de mineral.
+        required: true
+      tags:
+      - catalogo
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedTipoMineral'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedTipoMineral'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedTipoMineral'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TipoMineral'
+          description: ''
+  /api/v1/catalogo/transportistas/:
+    get:
+      operationId: catalogo_transportistas_list
+      description: |-
+        Compuesto por mixins explícitos, sin `DestroyModelMixin` (ISP,
+        solid-proyecto): la clase no ofrece la capacidad de borrar, en vez de
+        ofrecerla y bloquearla después. `http_method_names` queda solo para
+        excluir `PUT` — `update()` siempre trata la edición como parcial.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - catalogo
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedTransportistaList'
+          description: ''
+    post:
+      operationId: catalogo_transportistas_create
+      description: |-
+        Compuesto por mixins explícitos, sin `DestroyModelMixin` (ISP,
+        solid-proyecto): la clase no ofrece la capacidad de borrar, en vez de
+        ofrecerla y bloquearla después. `http_method_names` queda solo para
+        excluir `PUT` — `update()` siempre trata la edición como parcial.
+      tags:
+      - catalogo
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransportistaCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TransportistaCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TransportistaCreate'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransportistaCreate'
+          description: ''
+  /api/v1/catalogo/transportistas/{id}/:
+    get:
+      operationId: catalogo_transportistas_retrieve
+      description: |-
+        Compuesto por mixins explícitos, sin `DestroyModelMixin` (ISP,
+        solid-proyecto): la clase no ofrece la capacidad de borrar, en vez de
+        ofrecerla y bloquearla después. `http_method_names` queda solo para
+        excluir `PUT` — `update()` siempre trata la edición como parcial.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Transportista.
+        required: true
+      tags:
+      - catalogo
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transportista'
+          description: ''
+    patch:
+      operationId: catalogo_transportistas_partial_update
+      description: |-
+        Compuesto por mixins explícitos, sin `DestroyModelMixin` (ISP,
+        solid-proyecto): la clase no ofrece la capacidad de borrar, en vez de
+        ofrecerla y bloquearla después. `http_method_names` queda solo para
+        excluir `PUT` — `update()` siempre trata la edición como parcial.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Transportista.
+        required: true
+      tags:
+      - catalogo
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedTransportistaUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedTransportistaUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedTransportistaUpdate'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransportistaUpdate'
+          description: ''
+  /api/v1/catalogo/transportistas/{id}/desactivar/:
+    patch:
+      operationId: catalogo_transportistas_desactivar_partial_update
+      description: |-
+        Compuesto por mixins explícitos, sin `DestroyModelMixin` (ISP,
+        solid-proyecto): la clase no ofrece la capacidad de borrar, en vez de
+        ofrecerla y bloquearla después. `http_method_names` queda solo para
+        excluir `PUT` — `update()` siempre trata la edición como parcial.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Transportista.
+        required: true
+      tags:
+      - catalogo
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedTransportista'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedTransportista'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedTransportista'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transportista'
+          description: ''
+  /api/v1/catalogo/transportistas/{id}/reactivar/:
+    patch:
+      operationId: catalogo_transportistas_reactivar_partial_update
+      description: |-
+        Compuesto por mixins explícitos, sin `DestroyModelMixin` (ISP,
+        solid-proyecto): la clase no ofrece la capacidad de borrar, en vez de
+        ofrecerla y bloquearla después. `http_method_names` queda solo para
+        excluir `PUT` — `update()` siempre trata la edición como parcial.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Transportista.
+        required: true
+      tags:
+      - catalogo
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedTransportista'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedTransportista'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedTransportista'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transportista'
+          description: ''
+  /api/v1/catalogo/vehiculos/:
+    get:
+      operationId: catalogo_vehiculos_list
+      description: |-
+        Compuesto por mixins explícitos, sin `DestroyModelMixin` (ISP,
+        solid-proyecto): la clase no ofrece la capacidad de borrar, en vez de
+        ofrecerla y bloquearla después. `http_method_names` queda solo para
+        excluir `PUT` — `update()` siempre trata la edición como parcial.
+      parameters:
+      - in: query
+        name: activo
+        schema:
+          type: boolean
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - in: query
+        name: placa
+        schema:
+          type: string
+      - in: query
+        name: titularidad
+        schema:
+          type: string
+          title: Titularidad
+          enum:
+          - EXTERNO
+          - PROPIO
+        description: |-
+          * `PROPIO` - Propio
+          * `EXTERNO` - Externo
+      tags:
+      - catalogo
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedVehiculoList'
+          description: ''
+    post:
+      operationId: catalogo_vehiculos_create
+      description: |-
+        Compuesto por mixins explícitos, sin `DestroyModelMixin` (ISP,
+        solid-proyecto): la clase no ofrece la capacidad de borrar, en vez de
+        ofrecerla y bloquearla después. `http_method_names` queda solo para
+        excluir `PUT` — `update()` siempre trata la edición como parcial.
+      tags:
+      - catalogo
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VehiculoCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VehiculoCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VehiculoCreate'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VehiculoCreate'
+          description: ''
+  /api/v1/catalogo/vehiculos/{id}/:
+    get:
+      operationId: catalogo_vehiculos_retrieve
+      description: |-
+        Compuesto por mixins explícitos, sin `DestroyModelMixin` (ISP,
+        solid-proyecto): la clase no ofrece la capacidad de borrar, en vez de
+        ofrecerla y bloquearla después. `http_method_names` queda solo para
+        excluir `PUT` — `update()` siempre trata la edición como parcial.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Vehículo.
+        required: true
+      tags:
+      - catalogo
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vehiculo'
+          description: ''
+    patch:
+      operationId: catalogo_vehiculos_partial_update
+      description: |-
+        Compuesto por mixins explícitos, sin `DestroyModelMixin` (ISP,
+        solid-proyecto): la clase no ofrece la capacidad de borrar, en vez de
+        ofrecerla y bloquearla después. `http_method_names` queda solo para
+        excluir `PUT` — `update()` siempre trata la edición como parcial.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Vehículo.
+        required: true
+      tags:
+      - catalogo
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedVehiculoUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedVehiculoUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedVehiculoUpdate'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VehiculoUpdate'
+          description: ''
+  /api/v1/catalogo/vehiculos/{id}/desactivar/:
+    patch:
+      operationId: catalogo_vehiculos_desactivar_partial_update
+      description: |-
+        Compuesto por mixins explícitos, sin `DestroyModelMixin` (ISP,
+        solid-proyecto): la clase no ofrece la capacidad de borrar, en vez de
+        ofrecerla y bloquearla después. `http_method_names` queda solo para
+        excluir `PUT` — `update()` siempre trata la edición como parcial.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Vehículo.
+        required: true
+      tags:
+      - catalogo
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedVehiculo'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedVehiculo'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedVehiculo'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vehiculo'
+          description: ''
+  /api/v1/catalogo/vehiculos/{id}/reactivar/:
+    patch:
+      operationId: catalogo_vehiculos_reactivar_partial_update
+      description: |-
+        Compuesto por mixins explícitos, sin `DestroyModelMixin` (ISP,
+        solid-proyecto): la clase no ofrece la capacidad de borrar, en vez de
+        ofrecerla y bloquearla después. `http_method_names` queda solo para
+        excluir `PUT` — `update()` siempre trata la edición como parcial.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Vehículo.
+        required: true
+      tags:
+      - catalogo
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedVehiculo'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedVehiculo'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedVehiculo'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vehiculo'
+          description: ''
+  /api/v1/catalogo/vehiculos/{id}/tara/:
+    patch:
+      operationId: catalogo_vehiculos_tara_partial_update
+      description: HU-M02-01 CA09 a CA11. El permiso es solo del Administrador.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Vehículo.
+        required: true
+      tags:
+      - catalogo
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedVehiculo'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedVehiculo'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedVehiculo'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vehiculo'
+          description: ''
+  /api/v1/consolidacion/mensual/:
+    get:
+      operationId: consolidacion_mensual_retrieve
+      tags:
+      - consolidacion
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/consolidacion/mensual/exportar/:
+    get:
+      operationId: consolidacion_mensual_exportar_retrieve
+      tags:
+      - consolidacion
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/consulta/avisos/:
+    get:
+      operationId: consulta_avisos_retrieve
+      tags:
+      - consulta
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/consulta/cabecera/:
+    get:
+      operationId: consulta_cabecera_retrieve
+      tags:
+      - consulta
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/consulta/calendario/:
+    get:
+      operationId: consulta_calendario_retrieve
+      tags:
+      - consulta
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/consulta/ingresos/:
+    get:
+      operationId: consulta_ingresos_retrieve
+      description: |-
+        Búsqueda por placa y fecha y listado con filtros: el mismo endpoint
+        (HU-M07-01, HU-M07-02).
+      tags:
+      - consulta
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/consulta/ingresos/{id}/:
+    get:
+      operationId: consulta_ingresos_retrieve_2
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - consulta
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/consulta/ingresos/{id}/ticket/:
+    get:
+      operationId: consulta_ingresos_ticket_retrieve
+      description: 'RN-M07-06: la imagen solo con sesión, nunca desde una ruta pública.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - consulta
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/consulta/ingresos/exportar/:
+    get:
+      operationId: consulta_ingresos_exportar_retrieve
+      tags:
+      - consulta
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/consulta/inicio/:
+    get:
+      operationId: consulta_inicio_retrieve
+      tags:
+      - consulta
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/etapas/:
+    get:
+      operationId: etapas_retrieve
+      tags:
+      - etapas
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/ingresos/:
+    get:
+      operationId: ingresos_list
+      description: Pendientes de destare (HU-M03-04 CA06 y CA10, RNF-M03-15).
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - ingresos
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedIngresoList'
+          description: ''
+    post:
+      operationId: ingresos_create
+      tags:
+      - ingresos
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Ingreso'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Ingreso'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Ingreso'
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ingreso'
+          description: ''
+  /api/v1/ingresos/{id}/:
+    get:
+      operationId: ingresos_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^\d+$
+        required: true
+      tags:
+      - ingresos
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ingreso'
+          description: ''
+    patch:
+      operationId: ingresos_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^\d+$
+        required: true
+      tags:
+      - ingresos
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedIngreso'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedIngreso'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedIngreso'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ingreso'
+          description: ''
+  /api/v1/ingresos/{id}/anular/:
+    patch:
+      operationId: ingresos_anular_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^\d+$
+        required: true
+      tags:
+      - ingresos
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedIngreso'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedIngreso'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedIngreso'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ingreso'
+          description: ''
+  /api/v1/ingresos/{id}/historial/:
+    get:
+      operationId: ingresos_historial_retrieve
+      description: |-
+        HU-M09-02: los tres roles, igual para todos (CA04). Cronológico y sin
+        filtros: para lo demás está la auditoría del Administrador.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - ingresos
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Evento'
+          description: ''
+  /api/v1/ingresos/{id}/imagen/:
+    get:
+      operationId: ingresos_imagen_retrieve
+      description: 'La imagen solo se entrega con sesión (RNF-M03-11): no hay ruta
+        pública.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^\d+$
+        required: true
+      tags:
+      - ingresos
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ingreso'
+          description: ''
+  /api/v1/ingresos/{id}/revertir-correccion/:
+    post:
+      operationId: ingresos_revertir_correccion_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^\d+$
+        required: true
+      tags:
+      - ingresos
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Ingreso'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Ingreso'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Ingreso'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ingreso'
+          description: ''
+  /api/v1/ingresos/{id}/trazabilidad/:
+    get:
+      operationId: ingresos_trazabilidad_retrieve
+      description: 'HU-M06-03: los tres roles.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - ingresos
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/ingresos/{id}/validaciones/:
+    get:
+      operationId: ingresos_validaciones_list
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - ingresos
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ResultadoValidacion'
+          description: ''
+  /api/v1/ingresos/borradores/:
+    post:
+      operationId: ingresos_borradores_create
+      tags:
+      - ingresos
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Ingreso'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Ingreso'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Ingreso'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ingreso'
+          description: ''
+  /api/v1/ingresos/destares/:
+    post:
+      operationId: ingresos_destares_create
+      tags:
+      - ingresos
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Ingreso'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Ingreso'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Ingreso'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ingreso'
+          description: ''
+  /api/v1/lotes/:
+    get:
+      operationId: lotes_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - lotes
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedLoteListaList'
+          description: ''
+    post:
+      operationId: lotes_create
+      tags:
+      - lotes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Lote'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Lote'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Lote'
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Lote'
+          description: ''
+  /api/v1/lotes/{id}/:
+    get:
+      operationId: lotes_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^\d+$
+        required: true
+      tags:
+      - lotes
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Lote'
+          description: ''
+  /api/v1/lotes/{id}/bigbags/:
+    post:
+      operationId: lotes_bigbags_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^\d+$
+        required: true
+      tags:
+      - lotes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Lote'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Lote'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Lote'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Lote'
+          description: ''
+  /api/v1/lotes/{id}/cerrar/:
+    patch:
+      operationId: lotes_cerrar_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^\d+$
+        required: true
+      tags:
+      - lotes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedLote'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedLote'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedLote'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Lote'
+          description: ''
+  /api/v1/lotes/{id}/division/:
+    post:
+      operationId: lotes_division_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^\d+$
+        required: true
+      tags:
+      - lotes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Lote'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Lote'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Lote'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Lote'
+          description: ''
+  /api/v1/lotes/{id}/etapas/:
+    post:
+      operationId: lotes_etapas_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^\d+$
+        required: true
+      tags:
+      - lotes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Lote'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Lote'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Lote'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Lote'
+          description: ''
+  /api/v1/lotes/{id}/ingresos/:
+    get:
+      operationId: lotes_ingresos_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^\d+$
+        required: true
+      tags:
+      - lotes
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Lote'
+          description: ''
+    post:
+      operationId: lotes_ingresos_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^\d+$
+        required: true
+      tags:
+      - lotes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Lote'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Lote'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Lote'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Lote'
+          description: ''
+  /api/v1/lotes/{id}/ingresos/{id_ingreso}/retirar/:
+    post:
+      operationId: lotes_ingresos_retirar_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^\d+$
+        required: true
+      - in: path
+        name: id_ingreso
+        schema:
+          type: string
+          pattern: ^\d+$
+        required: true
+      tags:
+      - lotes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Lote'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Lote'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Lote'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Lote'
+          description: ''
+  /api/v1/lotes/{id}/ingresos/{id_ingreso}/secado/:
+    post:
+      operationId: lotes_ingresos_secado_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^\d+$
+        required: true
+      - in: path
+        name: id_ingreso
+        schema:
+          type: string
+          pattern: ^\d+$
+        required: true
+      tags:
+      - lotes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Lote'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Lote'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Lote'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Lote'
+          description: ''
+  /api/v1/lotes/{id}/iniciar-recorrido/:
+    patch:
+      operationId: lotes_iniciar_recorrido_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^\d+$
+        required: true
+      tags:
+      - lotes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedLote'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedLote'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedLote'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Lote'
+          description: ''
+  /api/v1/lotes/{id}/minerales/:
+    post:
+      operationId: lotes_minerales_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^\d+$
+        required: true
+      tags:
+      - lotes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Lote'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Lote'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Lote'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Lote'
+          description: ''
+  /api/v1/lotes/{id}/minerales/{id_tipo}/quitar/:
+    post:
+      operationId: lotes_minerales_quitar_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^\d+$
+        required: true
+      - in: path
+        name: id_tipo
+        schema:
+          type: string
+          pattern: ^\d+$
+        required: true
+      tags:
+      - lotes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Lote'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Lote'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Lote'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Lote'
+          description: ''
+  /api/v1/lotes/{id}/resumen/:
+    get:
+      operationId: lotes_resumen_retrieve
+      description: 'HU-M06-05 CA06: el resumen que se confirma antes de cerrar.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^\d+$
+        required: true
+      tags:
+      - lotes
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Lote'
+          description: ''
+  /api/v1/reconocimientos/:
+    get:
+      operationId: reconocimientos_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - reconocimientos
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedReconocimientoList'
+          description: ''
+  /api/v1/reconocimientos/{id}/:
+    get:
+      operationId: reconocimientos_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Reconocimiento del ticket.
+        required: true
+      tags:
+      - reconocimientos
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reconocimiento'
+          description: ''
+  /api/v1/rutas/:
+    get:
+      operationId: rutas_retrieve
+      tags:
+      - rutas
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/usuarios/:
+    get:
+      operationId: usuarios_list
+      description: |-
+        `GET/POST /api/v1/usuarios/` — HU-M01-02. `?incluir_inactivos=1` muestra
+        también los desactivados, para reactivarlos.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - in: query
+        name: rol
+        schema:
+          type: string
+          enum:
+          - ADMINISTRADOR
+          - ADMINISTRATIVO
+          - SUPERVISOR
+        description: |-
+          * `ADMINISTRADOR` - Administrador
+          * `ADMINISTRATIVO` - Administrativo
+          * `SUPERVISOR` - Supervisor
+      tags:
+      - usuarios
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedUsuarioListList'
+          description: ''
+    post:
+      operationId: usuarios_create
+      description: |-
+        `GET/POST /api/v1/usuarios/` — HU-M01-02. `?incluir_inactivos=1` muestra
+        también los desactivados, para reactivarlos.
+      tags:
+      - usuarios
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UsuarioList'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UsuarioList'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UsuarioList'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsuarioList'
+          description: ''
+  /api/v1/usuarios/{id}/:
+    get:
+      operationId: usuarios_retrieve
+      description: '`GET/PATCH /api/v1/usuarios/{id}/` — HU-M01-02. Sin PUT ni DELETE.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - usuarios
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsuarioDetail'
+          description: ''
+    patch:
+      operationId: usuarios_partial_update
+      description: '`GET/PATCH /api/v1/usuarios/{id}/` — HU-M01-02. Sin PUT ni DELETE.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - usuarios
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUsuarioDetail'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUsuarioDetail'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUsuarioDetail'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsuarioDetail'
+          description: ''
+  /api/v1/usuarios/{id}/desactivar/:
+    patch:
+      operationId: usuarios_desactivar_partial_update
+      description: '`PATCH /api/v1/usuarios/{id}/desactivar/` — HU-M01-02 CA03, CA09.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - usuarios
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUsuarioDetail'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUsuarioDetail'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUsuarioDetail'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsuarioDetail'
+          description: ''
+  /api/v1/usuarios/{id}/reactivar/:
+    patch:
+      operationId: usuarios_reactivar_partial_update
+      description: '`PATCH /api/v1/usuarios/{id}/reactivar/` — HU-M01-02 CA10.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - usuarios
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUsuarioDetail'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUsuarioDetail'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUsuarioDetail'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsuarioDetail'
+          description: ''
+  /api/v1/usuarios/{id}/restablecer-clave/:
+    post:
+      operationId: usuarios_restablecer_clave_create
+      description: |-
+        `POST /api/v1/usuarios/{id}/restablecer-clave/` — HU-M01-02 CA08. La
+        contraseña temporal viaja solo en esta respuesta.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - usuarios
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UsuarioDetail'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UsuarioDetail'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UsuarioDetail'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsuarioDetail'
+          description: ''
+  /api/v1/usuarios/cambiar-clave/:
+    post:
+      operationId: usuarios_cambiar_clave_create
+      description: '`POST /api/v1/usuarios/cambiar-clave/` — HU-M01-02, HU-M01-01
+        CA09. Solo la propia.'
+      tags:
+      - usuarios
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CambiarPassword'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CambiarPassword'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CambiarPassword'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CambiarPassword'
+          description: ''
+components:
+  schemas:
+    CambiarPassword:
+      type: object
+      description: |-
+        HU-M01-02 CA05: nueva contraseña repetida dos veces. La coincidencia la
+        comprueba el servicio, para responder con el mensaje literal de CA11.
+      properties:
+        password_actual:
+          type: string
+          writeOnly: true
+        password_nueva:
+          type: string
+          writeOnly: true
+        password_nueva_confirmacion:
+          type: string
+          writeOnly: true
+      required:
+      - password_actual
+      - password_nueva
+      - password_nueva_confirmacion
+    CampoReconocido:
+      type: object
+      properties:
+        nombre_campo:
+          allOf:
+          - $ref: '#/components/schemas/NombreCampoEnum'
+          readOnly: true
+          title: Campo
+        valor_reconocido:
+          type: string
+          readOnly: true
+          nullable: true
+        valor_confirmado:
+          type: string
+          readOnly: true
+        confianza:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,1}(?:\.\d{0,3})?$
+          readOnly: true
+          nullable: true
+        fue_corregido:
+          type: boolean
+          readOnly: true
+        dudoso:
+          type: boolean
+          readOnly: true
+      required:
+      - confianza
+      - dudoso
+      - fue_corregido
+      - nombre_campo
+      - valor_confirmado
+      - valor_reconocido
+    DestinoEnum:
+      enum:
+      - VENTA
+      - TRASLADO
+      type: string
+      description: |-
+        * `VENTA` - Venta
+        * `TRASLADO` - Traslado a otro punto
+    Estado76bEnum:
+      enum:
+      - ABIERTO
+      - EN_RECORRIDO
+      - CERRADO
+      type: string
+      description: |-
+        * `ABIERTO` - Abierto
+        * `EN_RECORRIDO` - En recorrido
+        * `CERRADO` - Cerrado
+    Evento:
+      type: object
+      description: |-
+        Un evento con su detalle de cambio: por campo, el valor anterior y el nuevo
+        (HU-M09-02 CA02, HU-M09-03 CA03). La referencia legible llega en el contexto,
+        resuelta para toda la página.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        fecha_hora:
+          type: string
+          format: date-time
+          readOnly: true
+        accion:
+          type: string
+          readOnly: true
+        accion_texto:
+          type: string
+          readOnly: true
+        operacion:
+          type: string
+          nullable: true
+          readOnly: true
+        entidad:
+          type: string
+          readOnly: true
+        id_entidad:
+          type: integer
+          readOnly: true
+          nullable: true
+        referencia:
+          type: string
+          nullable: true
+          readOnly: true
+        usuario:
+          type: string
+          readOnly: true
+        cambios:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+          readOnly: true
+        valores_anteriores:
+          readOnly: true
+          nullable: true
+        valores_nuevos:
+          readOnly: true
+          nullable: true
+        motivo:
+          type: string
+          readOnly: true
+        direccion_ip:
+          type: string
+          readOnly: true
+          nullable: true
+        ingresos_relacionados:
+          type: array
+          items:
+            type: integer
+            maximum: 9223372036854775807
+            minimum: -9223372036854775808
+            format: int64
+          readOnly: true
+      required:
+      - accion
+      - accion_texto
+      - cambios
+      - direccion_ip
+      - entidad
+      - fecha_hora
+      - id
+      - id_entidad
+      - ingresos_relacionados
+      - motivo
+      - operacion
+      - referencia
+      - usuario
+      - valores_anteriores
+      - valores_nuevos
+    Ingreso:
+      type: object
+      description: |-
+        Recurso del ingreso (HU-M03-01 CA09 y CA17, HU-M03-03 CA05). Las tres
+        marcas de tiempo salen como tres valores distintos y todas son de solo
+        lectura. El sin respaldo fotográfico se señala con su motivo.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        codigo:
+          type: string
+          readOnly: true
+          title: Código
+        estado:
+          allOf:
+          - $ref: '#/components/schemas/IngresoEstadoEnum'
+          readOnly: true
+        placa:
+          type: string
+          readOnly: true
+        vehiculo:
+          type: integer
+          readOnly: true
+          title: Vehículo
+        tipo_vehiculo:
+          type: string
+          readOnly: true
+        tipo_mineral:
+          type: integer
+          readOnly: true
+          title: Tipo de mineral
+        tipo_mineral_codigo:
+          type: string
+          readOnly: true
+        tipo_mineral_nombre:
+          type: string
+          readOnly: true
+        fecha_hora_pesaje:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Fecha y hora del pesaje
+        hora_inicio_registro:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Inicio del registro
+        hora_fin_registro:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Fin del registro
+        peso_bruto_tn:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+          readOnly: true
+          title: Peso bruto (tn)
+        tara_tn:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+          readOnly: true
+          nullable: true
+          title: Tara aplicada (tn)
+        peso_neto_tn:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+          readOnly: true
+          nullable: true
+          title: Peso neto (tn)
+        sin_respaldo_fotografico:
+          type: boolean
+          readOnly: true
+          title: Sin respaldo fotográfico
+        motivo_sin_respaldo:
+          type: string
+          readOnly: true
+          title: Motivo del registro sin foto
+        motivo_sin_respaldo_texto:
+          type: string
+          readOnly: true
+        imagen_url:
+          type: string
+          nullable: true
+          readOnly: true
+        registrado_por:
+          type: string
+          readOnly: true
+        motivo_anulacion:
+          type: string
+          readOnly: true
+          nullable: true
+          title: Motivo de anulación
+        anulado_por:
+          type: string
+          nullable: true
+          readOnly: true
+        reconocimiento:
+          type: object
+          additionalProperties: {}
+          description: 'HU-M04-02 CA03: sin reconocimiento, se dice por qué.'
+          readOnly: true
+        correccion_revertible:
+          type: integer
+          nullable: true
+          readOnly: true
+      required:
+      - anulado_por
+      - codigo
+      - correccion_revertible
+      - estado
+      - fecha_hora_pesaje
+      - hora_fin_registro
+      - hora_inicio_registro
+      - id
+      - imagen_url
+      - motivo_anulacion
+      - motivo_sin_respaldo
+      - motivo_sin_respaldo_texto
+      - peso_bruto_tn
+      - peso_neto_tn
+      - placa
+      - reconocimiento
+      - registrado_por
+      - sin_respaldo_fotografico
+      - tara_tn
+      - tipo_mineral
+      - tipo_mineral_codigo
+      - tipo_mineral_nombre
+      - tipo_vehiculo
+      - vehiculo
+    IngresoEstadoEnum:
+      enum:
+      - EN_PROCESO
+      - REGISTRADO
+      - ANULADO
+      type: string
+      description: |-
+        * `EN_PROCESO` - En proceso
+        * `REGISTRADO` - Registrado
+        * `ANULADO` - Anulado
+    Login:
+      type: object
+      description: |-
+        Solo valida presencia de los dos campos. La validez de las
+        credenciales la decide `services.autenticacion.autenticar` — no aquí,
+        porque RNF-M01-02 exige no revelar cuál de los dos campos falló, y un
+        error de serializer por campo lo revelaría.
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+      required:
+      - password
+      - username
+    Logout:
+      type: object
+      properties:
+        refresh:
+          type: string
+      required:
+      - refresh
+    Lote:
+      type: object
+      description: |-
+        HU-M06-01 CA16: estado, composición por tipo de mineral con los tardíos
+        señalados, partes, recorrido, bigbags y el total de toneladas.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        codigo:
+          type: string
+          readOnly: true
+        nombre:
+          type: string
+          readOnly: true
+        estado:
+          allOf:
+          - $ref: '#/components/schemas/Estado76bEnum'
+          readOnly: true
+        fecha_apertura:
+          type: string
+          format: date
+          readOnly: true
+        fecha_inicio_recorrido:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        ruta:
+          allOf:
+          - $ref: '#/components/schemas/RutaEnum'
+          readOnly: true
+        destino:
+          allOf:
+          - $ref: '#/components/schemas/DestinoEnum'
+          readOnly: true
+        destino_texto:
+          type: string
+          readOnly: true
+        observacion_cierre:
+          type: string
+          readOnly: true
+        fecha_cierre:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        usuario_cierre:
+          type: string
+          readOnly: true
+        composicion:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+          readOnly: true
+        total:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        partes:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+          readOnly: true
+        recorrido:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+          readOnly: true
+        bigbags:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+          readOnly: true
+        siguientes:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+          description: |-
+            Lo que corresponde registrar en cada carga, para que la interfaz ofrezca
+            solo eso (RNF-M06-07).
+          readOnly: true
+        pendientes:
+          type: array
+          items:
+            type: string
+          readOnly: true
+      required:
+      - bigbags
+      - codigo
+      - composicion
+      - destino
+      - destino_texto
+      - estado
+      - fecha_apertura
+      - fecha_cierre
+      - fecha_inicio_recorrido
+      - id
+      - nombre
+      - observacion_cierre
+      - partes
+      - pendientes
+      - recorrido
+      - ruta
+      - siguientes
+      - total
+      - usuario_cierre
+    LoteLista:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        codigo:
+          type: string
+          readOnly: true
+        nombre:
+          type: string
+          readOnly: true
+        estado:
+          allOf:
+          - $ref: '#/components/schemas/Estado76bEnum'
+          readOnly: true
+        tipo_mineral:
+          type: integer
+          readOnly: true
+        tipo_mineral_nombre:
+          type: string
+          readOnly: true
+        fecha_apertura:
+          type: string
+          format: date
+          readOnly: true
+        fecha_inicio_recorrido:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        ruta:
+          allOf:
+          - $ref: '#/components/schemas/RutaEnum'
+          readOnly: true
+        destino:
+          allOf:
+          - $ref: '#/components/schemas/DestinoEnum'
+          readOnly: true
+        ingresos:
+          type: integer
+          readOnly: true
+        toneladas:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          readOnly: true
+      required:
+      - codigo
+      - destino
+      - estado
+      - fecha_apertura
+      - fecha_inicio_recorrido
+      - id
+      - ingresos
+      - nombre
+      - ruta
+      - tipo_mineral
+      - tipo_mineral_nombre
+      - toneladas
+    MomentoEnum:
+      enum:
+      - PROPUESTA
+      - CONFIRMACION
+      - DESTARE
+      type: string
+      description: |-
+        * `PROPUESTA` - Propuesta
+        * `CONFIRMACION` - Confirmación
+        * `DESTARE` - Destare
+    NombreCampoEnum:
+      enum:
+      - PLACA
+      - FECHA
+      - PESO_BRUTO
+      type: string
+      description: |-
+        * `PLACA` - Placa
+        * `FECHA` - Fecha
+        * `PESO_BRUTO` - Peso bruto
+    PaginatedIngresoList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Ingreso'
+    PaginatedLoteListaList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/LoteLista'
+    PaginatedReconocimientoList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Reconocimiento'
+    PaginatedTipoMineralList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/TipoMineral'
+    PaginatedTransportistaList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Transportista'
+    PaginatedUsuarioListList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/UsuarioList'
+    PaginatedVehiculoList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Vehiculo'
+    PatchedIngreso:
+      type: object
+      description: |-
+        Recurso del ingreso (HU-M03-01 CA09 y CA17, HU-M03-03 CA05). Las tres
+        marcas de tiempo salen como tres valores distintos y todas son de solo
+        lectura. El sin respaldo fotográfico se señala con su motivo.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        codigo:
+          type: string
+          readOnly: true
+          title: Código
+        estado:
+          allOf:
+          - $ref: '#/components/schemas/IngresoEstadoEnum'
+          readOnly: true
+        placa:
+          type: string
+          readOnly: true
+        vehiculo:
+          type: integer
+          readOnly: true
+          title: Vehículo
+        tipo_vehiculo:
+          type: string
+          readOnly: true
+        tipo_mineral:
+          type: integer
+          readOnly: true
+          title: Tipo de mineral
+        tipo_mineral_codigo:
+          type: string
+          readOnly: true
+        tipo_mineral_nombre:
+          type: string
+          readOnly: true
+        fecha_hora_pesaje:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Fecha y hora del pesaje
+        hora_inicio_registro:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Inicio del registro
+        hora_fin_registro:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Fin del registro
+        peso_bruto_tn:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+          readOnly: true
+          title: Peso bruto (tn)
+        tara_tn:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+          readOnly: true
+          nullable: true
+          title: Tara aplicada (tn)
+        peso_neto_tn:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+          readOnly: true
+          nullable: true
+          title: Peso neto (tn)
+        sin_respaldo_fotografico:
+          type: boolean
+          readOnly: true
+          title: Sin respaldo fotográfico
+        motivo_sin_respaldo:
+          type: string
+          readOnly: true
+          title: Motivo del registro sin foto
+        motivo_sin_respaldo_texto:
+          type: string
+          readOnly: true
+        imagen_url:
+          type: string
+          nullable: true
+          readOnly: true
+        registrado_por:
+          type: string
+          readOnly: true
+        motivo_anulacion:
+          type: string
+          readOnly: true
+          nullable: true
+          title: Motivo de anulación
+        anulado_por:
+          type: string
+          nullable: true
+          readOnly: true
+        reconocimiento:
+          type: object
+          additionalProperties: {}
+          description: 'HU-M04-02 CA03: sin reconocimiento, se dice por qué.'
+          readOnly: true
+        correccion_revertible:
+          type: integer
+          nullable: true
+          readOnly: true
+    PatchedLote:
+      type: object
+      description: |-
+        HU-M06-01 CA16: estado, composición por tipo de mineral con los tardíos
+        señalados, partes, recorrido, bigbags y el total de toneladas.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        codigo:
+          type: string
+          readOnly: true
+        nombre:
+          type: string
+          readOnly: true
+        estado:
+          allOf:
+          - $ref: '#/components/schemas/Estado76bEnum'
+          readOnly: true
+        fecha_apertura:
+          type: string
+          format: date
+          readOnly: true
+        fecha_inicio_recorrido:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        ruta:
+          allOf:
+          - $ref: '#/components/schemas/RutaEnum'
+          readOnly: true
+        destino:
+          allOf:
+          - $ref: '#/components/schemas/DestinoEnum'
+          readOnly: true
+        destino_texto:
+          type: string
+          readOnly: true
+        observacion_cierre:
+          type: string
+          readOnly: true
+        fecha_cierre:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        usuario_cierre:
+          type: string
+          readOnly: true
+        composicion:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+          readOnly: true
+        total:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        partes:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+          readOnly: true
+        recorrido:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+          readOnly: true
+        bigbags:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+          readOnly: true
+        siguientes:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+          description: |-
+            Lo que corresponde registrar en cada carga, para que la interfaz ofrezca
+            solo eso (RNF-M06-07).
+          readOnly: true
+        pendientes:
+          type: array
+          items:
+            type: string
+          readOnly: true
+    PatchedTipoMineral:
+      type: object
+      description: Salida y listado.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        codigo:
+          type: string
+          readOnly: true
+          title: Código
+        nombre:
+          type: string
+          readOnly: true
+        unidad_medida:
+          allOf:
+          - $ref: '#/components/schemas/UnidadMedidaEnum'
+          readOnly: true
+          title: Unidad de medida
+        activo:
+          type: boolean
+          readOnly: true
+    PatchedTipoMineralUpdate:
+      type: object
+      description: 'Solo el nombre: el código no cambia tras el alta (RN-M02-16).'
+      properties:
+        nombre:
+          type: string
+          maxLength: 100
+    PatchedTransportista:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        razon_social:
+          type: string
+          readOnly: true
+          title: Razón social
+        ruc:
+          type: string
+          readOnly: true
+        activo:
+          type: boolean
+          readOnly: true
+    PatchedTransportistaUpdate:
+      type: object
+      properties:
+        razon_social:
+          type: string
+          maxLength: 150
+        ruc:
+          type: string
+          maxLength: 11
+    PatchedUsuarioDetail:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        username:
+          type: string
+          title: Nombre de usuario
+          maxLength: 50
+        nombres:
+          type: string
+          maxLength: 100
+        apellidos:
+          type: string
+          maxLength: 100
+        rol:
+          type: string
+          readOnly: true
+        is_active:
+          type: boolean
+          readOnly: true
+          title: Activo
+        date_joined:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedVehiculo:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        placa:
+          type: string
+          readOnly: true
+        titularidad:
+          type: string
+          readOnly: true
+        capacidad_tn:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          readOnly: true
+          title: Capacidad (tn)
+        transportista:
+          type: integer
+          readOnly: true
+        transportista_nombre:
+          type: string
+          readOnly: true
+        tara_tn:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+          readOnly: true
+          nullable: true
+          title: Tara (tn)
+        fecha_destare:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+          title: Fecha del destare
+        usuario_destare:
+          type: string
+          readOnly: true
+        pendiente_destare:
+          type: boolean
+          readOnly: true
+        activo:
+          type: boolean
+          readOnly: true
+    PatchedVehiculoUpdate:
+      type: object
+      description: 'Sin tara: un `tara_tn` en el cuerpo se ignora (notas de M02, riesgo
+        de la tara).'
+      properties:
+        placa:
+          type: string
+          maxLength: 10
+        tipo_titularidad:
+          $ref: '#/components/schemas/TipoTitularidadEnum'
+        capacidad_tn:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+        transportista:
+          type: integer
+          nullable: true
+    Reconocimiento:
+      type: object
+      description: |-
+        Comparación campo a campo (HU-M04-02). Solo lectura para los tres roles;
+        `puede_corregir_ingreso` le dice a la interfaz si ofrecer la corrección, que
+        es de M03 (CA04).
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        ingreso:
+          type: integer
+          readOnly: true
+        codigo_ingreso:
+          type: string
+          readOnly: true
+        motor:
+          type: string
+          readOnly: true
+        version_motor:
+          type: string
+          readOnly: true
+          title: Versión del motor
+        fecha_proceso:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Fecha de proceso
+        umbral_confianza:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,1}(?:\.\d{0,2})?$
+          readOnly: true
+          title: Umbral de confianza
+        exito:
+          type: boolean
+          readOnly: true
+          title: Éxito
+        causa_fallo:
+          type: string
+          readOnly: true
+          title: Causa del fallo
+        motivo_fallo:
+          type: string
+          nullable: true
+          readOnly: true
+        campos:
+          type: array
+          items:
+            $ref: '#/components/schemas/CampoReconocido'
+          readOnly: true
+        puede_corregir_ingreso:
+          type: boolean
+          readOnly: true
+      required:
+      - campos
+      - causa_fallo
+      - codigo_ingreso
+      - exito
+      - fecha_proceso
+      - id
+      - ingreso
+      - motivo_fallo
+      - motor
+      - puede_corregir_ingreso
+      - umbral_confianza
+      - version_motor
+    ReglaEnum:
+      enum:
+      - V1
+      - V2
+      - V3
+      - V4
+      - V5
+      type: string
+      description: |-
+        * `V1` - V1
+        * `V2` - V2
+        * `V3` - V3
+        * `V4` - V4
+        * `V5` - V5
+    ResolucionEnum:
+      enum:
+      - NO_APLICA
+      - CORREGIDA
+      - JUSTIFICADA
+      type: string
+      description: |-
+        * `NO_APLICA` - No aplica
+        * `CORREGIDA` - Corregida
+        * `JUSTIFICADA` - Justificada
+    ResultadoValidacion:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        regla:
+          allOf:
+          - $ref: '#/components/schemas/ReglaEnum'
+          readOnly: true
+        momento:
+          allOf:
+          - $ref: '#/components/schemas/MomentoEnum'
+          readOnly: true
+        cumple:
+          type: boolean
+          readOnly: true
+        detalle:
+          type: string
+          readOnly: true
+        resolucion:
+          allOf:
+          - $ref: '#/components/schemas/ResolucionEnum'
+          readOnly: true
+          title: Resolución
+        justificacion:
+          type: string
+          readOnly: true
+          title: Justificación
+        fecha_hora:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Fecha y hora
+      required:
+      - cumple
+      - detalle
+      - fecha_hora
+      - id
+      - justificacion
+      - momento
+      - regla
+      - resolucion
+    RutaEnum:
+      enum:
+      - ZARANDEO_ENSACADO
+      - MOLIENDA_ENSACADO
+      - ZARANDEO_MOLIENDA_ENSACADO
+      type: string
+      description: |-
+        * `ZARANDEO_ENSACADO` - Zaranda
+        * `MOLIENDA_ENSACADO` - Molido
+        * `ZARANDEO_MOLIENDA_ENSACADO` - Zarandeado y molido
+    TipoMineral:
+      type: object
+      description: Salida y listado.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        codigo:
+          type: string
+          readOnly: true
+          title: Código
+        nombre:
+          type: string
+          readOnly: true
+        unidad_medida:
+          allOf:
+          - $ref: '#/components/schemas/UnidadMedidaEnum'
+          readOnly: true
+          title: Unidad de medida
+        activo:
+          type: boolean
+          readOnly: true
+      required:
+      - activo
+      - codigo
+      - id
+      - nombre
+      - unidad_medida
+    TipoMineralCreate:
+      type: object
+      description: |-
+        `desde_registro` marca el alta rápida de M03 (HU-M02-02 CA07): el código
+        se vuelve opcional. Los campos vacíos los rechaza el servicio con el mensaje
+        de cada criterio.
+      properties:
+        codigo:
+          type: string
+          default: ''
+          maxLength: 20
+        nombre:
+          type: string
+          default: ''
+          maxLength: 100
+        unidad_medida:
+          allOf:
+          - $ref: '#/components/schemas/UnidadMedidaEnum'
+          default: TONELADA
+        desde_registro:
+          type: boolean
+          default: false
+    TipoMineralUpdate:
+      type: object
+      description: 'Solo el nombre: el código no cambia tras el alta (RN-M02-16).'
+      properties:
+        nombre:
+          type: string
+          maxLength: 100
+    TipoTitularidadEnum:
+      enum:
+      - PROPIO
+      - EXTERNO
+      type: string
+      description: |-
+        * `PROPIO` - Propio
+        * `EXTERNO` - Externo
+    TokenRefresh:
+      type: object
+      properties:
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+          writeOnly: true
+      required:
+      - access
+      - refresh
+    Transportista:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        razon_social:
+          type: string
+          readOnly: true
+          title: Razón social
+        ruc:
+          type: string
+          readOnly: true
+        activo:
+          type: boolean
+          readOnly: true
+      required:
+      - activo
+      - id
+      - razon_social
+      - ruc
+    TransportistaCreate:
+      type: object
+      properties:
+        razon_social:
+          type: string
+          maxLength: 150
+        ruc:
+          type: string
+          maxLength: 11
+      required:
+      - razon_social
+      - ruc
+    TransportistaUpdate:
+      type: object
+      properties:
+        razon_social:
+          type: string
+          maxLength: 150
+        ruc:
+          type: string
+          maxLength: 11
+    UnidadMedidaEnum:
+      enum:
+      - TONELADA
+      type: string
+      description: '* `TONELADA` - Tonelada'
+    UsuarioDetail:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        username:
+          type: string
+          title: Nombre de usuario
+          maxLength: 50
+        nombres:
+          type: string
+          maxLength: 100
+        apellidos:
+          type: string
+          maxLength: 100
+        rol:
+          type: string
+          readOnly: true
+        is_active:
+          type: boolean
+          readOnly: true
+          title: Activo
+        date_joined:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - apellidos
+      - date_joined
+      - id
+      - is_active
+      - nombres
+      - rol
+      - username
+    UsuarioList:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        username:
+          type: string
+          title: Nombre de usuario
+          maxLength: 50
+        nombres:
+          type: string
+          maxLength: 100
+        apellidos:
+          type: string
+          maxLength: 100
+        rol:
+          type: string
+          readOnly: true
+        is_active:
+          type: boolean
+          title: Activo
+      required:
+      - apellidos
+      - id
+      - nombres
+      - rol
+      - username
+    Vehiculo:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        placa:
+          type: string
+          readOnly: true
+        titularidad:
+          type: string
+          readOnly: true
+        capacidad_tn:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          readOnly: true
+          title: Capacidad (tn)
+        transportista:
+          type: integer
+          readOnly: true
+        transportista_nombre:
+          type: string
+          readOnly: true
+        tara_tn:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+          readOnly: true
+          nullable: true
+          title: Tara (tn)
+        fecha_destare:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+          title: Fecha del destare
+        usuario_destare:
+          type: string
+          readOnly: true
+        pendiente_destare:
+          type: boolean
+          readOnly: true
+        activo:
+          type: boolean
+          readOnly: true
+      required:
+      - activo
+      - capacidad_tn
+      - fecha_destare
+      - id
+      - pendiente_destare
+      - placa
+      - tara_tn
+      - titularidad
+      - transportista
+      - transportista_nombre
+      - usuario_destare
+    VehiculoCreate:
+      type: object
+      description: 'Sin tara: nace pendiente de destare (HU-M02-01 CA08).'
+      properties:
+        placa:
+          type: string
+          maxLength: 10
+        tipo_titularidad:
+          $ref: '#/components/schemas/TipoTitularidadEnum'
+        capacidad_tn:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+        transportista:
+          type: integer
+          nullable: true
+      required:
+      - capacidad_tn
+      - placa
+      - tipo_titularidad
+    VehiculoUpdate:
+      type: object
+      description: 'Sin tara: un `tara_tn` en el cuerpo se ignora (notas de M02, riesgo
+        de la tara).'
+      properties:
+        placa:
+          type: string
+          maxLength: 10
+        tipo_titularidad:
+          $ref: '#/components/schemas/TipoTitularidadEnum'
+        capacidad_tn:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+        transportista:
+          type: integer
+          nullable: true

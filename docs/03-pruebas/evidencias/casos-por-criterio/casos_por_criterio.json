@@ -1,0 +1,4947 @@
+{
+ "junit": "2026-11-26_suite_pytest_junit.xml",
+ "pruebas_ejecutadas": 562,
+ "criterios_definidos": 277,
+ "criterios_con_prueba": 275,
+ "criterios_aprobados": 275,
+ "criterios_rechazados": 0,
+ "criterios_sin_prueba": [
+  "CP-HU-M01-01-08",
+  "CP-HU-M01-03-01"
+ ],
+ "reglas_definidas": 143,
+ "reglas_con_prueba": 143,
+ "reglas_sin_prueba": [],
+ "pruebas_por_criterio": 294,
+ "pruebas_por_regla": 186,
+ "pruebas_sin_codigo": [
+  {
+   "prueba": "test_crea_una_cuenta_activa_por_rol",
+   "clase": "apps.accounts.tests.test_datos_prueba",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_es_idempotente_y_restablece_el_estado_inicial",
+   "clase": "apps.accounts.tests.test_datos_prueba",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_se_niega_a_correr_sin_debug",
+   "clase": "apps.accounts.tests.test_datos_prueba",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_sin_sesion_responde_401",
+   "clase": "apps.accounts.tests.test_permisos",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_el_registro_sin_foto_se_audita_con_su_motivo",
+   "clase": "apps.auditoria.tests.test_cobertura",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_rs_m09_16_ningun_evento_de_f1_a_f3_contiene_una_contrasena",
+   "clase": "apps.auditoria.tests.test_cobertura",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_la_consulta_sin_sesion_responde_401",
+   "clase": "apps.auditoria.tests.test_consultas",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_registra_el_evento_con_su_autor_y_su_momento",
+   "clase": "apps.auditoria.tests.test_servicio",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_ningun_evento_guarda_una_contrasena",
+   "clase": "apps.auditoria.tests.test_servicio",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_filtro_por_titularidad",
+   "clase": "apps.catalogo.tests.test_api",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_editar_vehiculo_de_propio_a_externo",
+   "clase": "apps.catalogo.tests.test_api",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_editar_nombre_de_tipo_de_mineral",
+   "clase": "apps.catalogo.tests.test_api",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_busqueda_exacta_por_placa_y_por_codigo",
+   "clase": "apps.catalogo.tests.test_api",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_supervisor_puede_consultar",
+   "clase": "apps.catalogo.tests.test_permisos",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_el_rechazo_queda_registrado_como_acceso_rechazado",
+   "clase": "apps.catalogo.tests.test_permisos",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_administrativo_puede_crear",
+   "clase": "apps.catalogo.tests.test_permisos",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_sin_token_no_se_accede",
+   "clase": "apps.catalogo.tests.test_permisos",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_desactivar_transportista_sin_vehiculos_usa_el_mensaje_generico",
+   "clase": "apps.catalogo.tests.test_servicios",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_crear_tipo_de_mineral_registra_evento_en_auditoria",
+   "clase": "apps.catalogo.tests.test_servicios",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_aviso_v4_justificada_hoy_y_sin_lote_para_gestion",
+   "clase": "apps.consulta.tests.test_consulta",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_la_consulta_sin_sesion_responde_401",
+   "clase": "apps.consulta.tests.test_consulta",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_rnf_m07_06_la_placa_sin_guiones_ni_mayusculas",
+   "clase": "apps.consulta.tests.test_reglas",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_rnf_m07_03_el_listado_no_depende_del_numero_de_resultados",
+   "clase": "apps.consulta.tests.test_reglas",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_un_borrador_no_registra_dos_ingresos",
+   "clase": "apps.ingresos.tests.test_api",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_el_borrador_de_otro_usuario_no_sirve",
+   "clase": "apps.ingresos.tests.test_api",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_la_imagen_no_se_entrega_sin_sesion",
+   "clase": "apps.ingresos.tests.test_api",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_rnf_m05_05_ninguna_regla_se_desactiva_desde_el_cliente",
+   "clase": "apps.ingresos.tests.test_api",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_un_tipo_de_mineral_desactivado_no_es_elegible",
+   "clase": "apps.ingresos.tests.test_api",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_alta_de_vehiculo_desde_el_registro_por_el_supervisor",
+   "clase": "apps.ingresos.tests.test_api",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_d_02_codigos_sucesivos_son_distintos_y_crecientes",
+   "clase": "apps.ingresos.tests.test_correlativo",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_d_02_el_codigo_se_reinicia_por_anio",
+   "clase": "apps.ingresos.tests.test_correlativo",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_d_02_el_contador_persiste_el_ultimo_valor_por_anio",
+   "clase": "apps.ingresos.tests.test_correlativo",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_d_02_el_prefijo_de_la_serie_es_parametrizable",
+   "clase": "apps.ingresos.tests.test_correlativo",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_listado_filtra_los_corregidos",
+   "clase": "apps.reconocimiento.tests.test_reconocimiento",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_el_adaptador_local_interpreta_el_ticket_de_la_balanza_dr_09",
+   "clase": "apps.reconocimiento.tests.test_reconocimiento",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_el_adaptador_local_toma_el_peso_bruto_de_una_linea_con_calculo_de_tara",
+   "clase": "apps.reconocimiento.tests.test_reconocimiento",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_fecha_proceso_se_guarda",
+   "clase": "apps.reconocimiento.tests.test_reconocimiento",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_bigbags_y_partes_no_cambian_las_toneladas_registradas",
+   "clase": "apps.trazabilidad.tests.test_lotes",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_rnf_m06_02_el_detalle_del_lote_no_recorre_los_ingresos_uno_a_uno",
+   "clase": "apps.trazabilidad.tests.test_reglas",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_la_ruta_es_un_dominio_cerrado",
+   "clase": "apps.trazabilidad.tests.test_reglas",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_el_motor_se_crea_una_sola_vez_por_proceso",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_agregar_un_motor_es_sumarlo_al_catalogo_sin_tocar_el_codigo",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_un_motor_que_no_carga_deja_el_registro_manual_y_se_reintenta",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_varios_motores_forman_un_respaldo_y_el_que_no_carga_queda_fuera",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_si_el_primero_no_esta_disponible_lee_el_siguiente",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_si_el_primero_falla_o_no_responde_a_tiempo_lee_el_siguiente",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_un_ticket_ilegible_no_pasa_al_siguiente_motor",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_si_ninguno_esta_disponible_el_resultado_es_no_disponible",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_un_motor_fuera_del_catalogo_se_informa_al_arrancar",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_la_version_del_modelo_cabe_en_version_motor_y_conserva_el_hash",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_el_peso_se_propone_en_toneladas_con_dos_decimales",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_el_peso_se_propone_en_toneladas_con_dos_decimales",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_el_peso_se_propone_en_toneladas_con_dos_decimales",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_el_peso_se_propone_en_toneladas_con_dos_decimales",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_el_peso_se_propone_en_toneladas_con_dos_decimales",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_el_peso_se_propone_en_toneladas_con_dos_decimales",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_el_peso_se_propone_en_toneladas_con_dos_decimales",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_el_peso_se_propone_en_toneladas_con_dos_decimales",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_el_peso_se_propone_en_toneladas_con_dos_decimales",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_un_peso_sin_numero_valido_queda_sin_lectura",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_la_placa_cumple_el_formato_y_un_nombre_no_es_placa",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_la_placa_cumple_el_formato_y_un_nombre_no_es_placa",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_la_placa_cumple_el_formato_y_un_nombre_no_es_placa",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_la_placa_cumple_el_formato_y_un_nombre_no_es_placa",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_la_placa_cumple_el_formato_y_un_nombre_no_es_placa",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_la_placa_cumple_el_formato_y_un_nombre_no_es_placa",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_la_placa_cumple_el_formato_y_un_nombre_no_es_placa",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_la_placa_cumple_el_formato_y_un_nombre_no_es_placa",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_la_fecha_se_arma_con_las_tres_casillas",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_la_fecha_se_arma_con_las_tres_casillas",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_la_fecha_se_arma_con_las_tres_casillas",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_la_fecha_se_arma_con_las_tres_casillas",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_la_fecha_se_arma_con_las_tres_casillas",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_la_fecha_se_arma_con_las_tres_casillas",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_la_fecha_se_arma_con_las_tres_casillas",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_el_piloto_cuenta_como_acierto_no_leer_un_campo_sin_valor_verdadero",
+   "clase": "apps.reconocimiento.tests.test_motores",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_el_piloto_mide_exactitud_por_campo_y_errores_confiados",
+   "clase": "apps.reconocimiento.tests.test_piloto",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_el_motor_que_falla_cuenta_como_sin_exito",
+   "clase": "apps.reconocimiento.tests.test_piloto",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_el_comando_exige_la_verdad_y_motores_conocidos",
+   "clase": "apps.reconocimiento.tests.test_piloto",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_el_comando_escribe_el_informe",
+   "clase": "apps.reconocimiento.tests.test_piloto",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_rnf_m05_04_mismos_datos_mismo_resultado",
+   "clase": "apps.validacion.tests.test_reglas",
+   "estado": "Aprobada"
+  },
+  {
+   "prueba": "test_el_detalle_conserva_los_valores_que_motivaron_el_incumplimiento",
+   "clase": "apps.validacion.tests.test_reglas",
+   "estado": "Aprobada"
+  }
+ ],
+ "criterios_citados_no_definidos": [],
+ "casos": [
+  {
+   "hu": "HU-M01-01",
+   "titulo_hu": "Inicio y cierre de sesión",
+   "ca": "CA01",
+   "enunciado": "Dado que un usuario activo ingresa credenciales válidas, cuando confirma el inicio de sesión, entonces el sistema establece la sesión y lo dirige a la pantalla principal de su rol.",
+   "cp": "CP-HU-M01-01-01",
+   "modulo": "M01",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m01_01_ca01_credenciales_validas_establecen_la_sesion",
+     "clase": "apps.accounts.tests.test_autenticacion",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M01-01",
+   "titulo_hu": "Inicio y cierre de sesión",
+   "ca": "CA02",
+   "enunciado": "Dado que un usuario ingresa credenciales inválidas, cuando envía el formulario, entonces el sistema rechaza el acceso mostrando \"Usuario o contraseña incorrectos\", sin indicar cuál de los dos campos falló.",
+   "cp": "CP-HU-M01-01-02",
+   "modulo": "M01",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m01_01_ca02_credenciales_invalidas_no_dicen_que_campo_fallo",
+     "clase": "apps.accounts.tests.test_autenticacion",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M01-01",
+   "titulo_hu": "Inicio y cierre de sesión",
+   "ca": "CA03",
+   "enunciado": "Dado que un usuario acumula cinco intentos fallidos consecutivos, cuando intenta un sexto acceso, entonces el sistema bloquea la cuenta por quince minutos y muestra \"Cuenta bloqueada temporalmente. Intente nuevamente en 15 minutos\".",
+   "cp": "CP-HU-M01-01-03",
+   "modulo": "M01",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m01_01_ca03_cinco_intentos_fallidos_bloquean_la_cuenta",
+     "clase": "apps.accounts.tests.test_autenticacion",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M01-01",
+   "titulo_hu": "Inicio y cierre de sesión",
+   "ca": "CA04",
+   "enunciado": "Dado que un usuario existe pero está inactivo, cuando ingresa credenciales correctas, entonces el sistema rechaza el acceso mostrando \"La cuenta se encuentra inactiva. Contacte al administrador\".",
+   "cp": "CP-HU-M01-01-04",
+   "modulo": "M01",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m01_01_ca04_cuenta_inactiva_no_autentica",
+     "clase": "apps.accounts.tests.test_autenticacion",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M01-01",
+   "titulo_hu": "Inicio y cierre de sesión",
+   "ca": "CA05",
+   "enunciado": "Dado que un usuario tiene sesión activa, cuando selecciona cerrar sesión, entonces el sistema invalida el token y lo redirige a la pantalla de inicio de sesión.",
+   "cp": "CP-HU-M01-01-05",
+   "modulo": "M01",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m01_01_ca05_cerrar_sesion_invalida_el_token",
+     "clase": "apps.accounts.tests.test_autenticacion",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M01-01",
+   "titulo_hu": "Inicio y cierre de sesión",
+   "ca": "CA06",
+   "enunciado": "Dado que la sesión supera el tiempo de inactividad configurado, cuando el usuario realiza una acción, entonces el sistema la cierra y muestra \"Su sesión ha expirado. Ingrese nuevamente\".",
+   "cp": "CP-HU-M01-01-06",
+   "modulo": "M01",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m01_01_ca06_sesion_expirada",
+     "clase": "apps.accounts.tests.test_autenticacion",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M01-01",
+   "titulo_hu": "Inicio y cierre de sesión",
+   "ca": "CA07",
+   "enunciado": "Dado que un inicio o un cierre de sesión ocurre, cuando concluye la operación, entonces el sistema registra el evento en auditoría con usuario, fecha, hora y dirección IP.",
+   "cp": "CP-HU-M01-01-07",
+   "modulo": "M01",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m01_01_ca07_inicio_y_cierre_quedan_en_auditoria",
+     "clase": "apps.accounts.tests.test_autenticacion",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M01-01",
+   "titulo_hu": "Inicio y cierre de sesión",
+   "ca": "CA08",
+   "enunciado": "Dado que un usuario olvidó su contraseña, cuando elige «¿Olvidó su contraseña?» en la pantalla de inicio de sesión, entonces el sistema le indica que solo el Administrador puede restablecerla con una contraseña temporal, sin revelar si el nombre de usuario existe.",
+   "cp": "CP-HU-M01-01-08",
+   "modulo": "M01",
+   "pruebas": [],
+   "resultado": "Sin prueba automatizada"
+  },
+  {
+   "hu": "HU-M01-01",
+   "titulo_hu": "Inicio y cierre de sesión",
+   "ca": "CA09",
+   "enunciado": "Dado que un usuario inicia sesión con una contraseña temporal, cuando el sistema establece la sesión, entonces le exige cambiarla antes de permitirle cualquier otra operación, y rechaza las demás mostrando \"Debe cambiar la contraseña temporal antes de continuar\".",
+   "cp": "CP-HU-M01-01-09",
+   "modulo": "M01",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m01_01_ca09_la_clave_temporal_obliga_a_cambiarla",
+     "clase": "apps.accounts.tests.test_autenticacion",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M01-02",
+   "titulo_hu": "Gestión de usuarios",
+   "ca": "CA01",
+   "enunciado": "Dado que el administrador completa nombres, apellidos, nombre de usuario, contraseña y rol, cuando guarda, entonces el sistema crea el usuario en estado activo.",
+   "cp": "CP-HU-M01-02-01",
+   "modulo": "M01",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m01_02_ca01_el_administrador_crea_un_usuario_activo",
+     "clase": "apps.accounts.tests.test_usuarios",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M01-02",
+   "titulo_hu": "Gestión de usuarios",
+   "ca": "CA02",
+   "enunciado": "Dado que el nombre de usuario ya existe, cuando el administrador intenta guardar, entonces el sistema rechaza la operación mostrando \"El nombre de usuario ya está registrado\".",
+   "cp": "CP-HU-M01-02-02",
+   "modulo": "M01",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m01_02_ca02_nombre_de_usuario_duplicado",
+     "clase": "apps.accounts.tests.test_usuarios",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M01-02",
+   "titulo_hu": "Gestión de usuarios",
+   "ca": "CA03",
+   "enunciado": "Dado que el administrador desactiva un usuario, cuando confirma la operación, entonces el sistema lo marca inactivo, conserva sus registros y su historial, impide su acceso y muestra \"Usuario desactivado\". Ninguna operación elimina físicamente un usuario.",
+   "cp": "CP-HU-M01-02-03",
+   "modulo": "M01",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m01_02_ca03_desactivar_es_baja_logica",
+     "clase": "apps.accounts.tests.test_usuarios",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M01-02",
+   "titulo_hu": "Gestión de usuarios",
+   "ca": "CA04",
+   "enunciado": "Dado que un usuario con rol distinto de Administrador intenta acceder a la gestión de usuarios, cuando envía la solicitud, entonces el sistema la rechaza mostrando \"Acción no autorizada\".",
+   "cp": "CP-HU-M01-02-04",
+   "modulo": "M01",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m01_02_ca04_otro_rol_no_gestiona_usuarios",
+     "clase": "apps.accounts.tests.test_usuarios",
+     "estado": "Aprobada"
+    },
+    {
+     "prueba": "test_hu_m01_02_ca04_otro_rol_no_gestiona_usuarios",
+     "clase": "apps.accounts.tests.test_usuarios",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M01-02",
+   "titulo_hu": "Gestión de usuarios",
+   "ca": "CA05",
+   "enunciado": "Dado que el usuario ingresa su contraseña actual correcta y una nueva contraseña válida repetida dos veces, cuando confirma, entonces el sistema actualiza la contraseña y solicita iniciar sesión nuevamente.",
+   "cp": "CP-HU-M01-02-05",
+   "modulo": "M01",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m01_02_ca05_cambio_de_la_propia_contrasena",
+     "clase": "apps.accounts.tests.test_usuarios",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M01-02",
+   "titulo_hu": "Gestión de usuarios",
+   "ca": "CA06",
+   "enunciado": "Dado que la contraseña actual ingresada es incorrecta, cuando el usuario confirma el cambio, entonces el sistema rechaza la operación mostrando \"La contraseña actual no es correcta\".",
+   "cp": "CP-HU-M01-02-06",
+   "modulo": "M01",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m01_02_ca06_contrasena_actual_incorrecta",
+     "clase": "apps.accounts.tests.test_usuarios",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M01-02",
+   "titulo_hu": "Gestión de usuarios",
+   "ca": "CA07",
+   "enunciado": "Dado que la nueva contraseña tiene menos de ocho caracteres, cuando el usuario confirma el cambio, entonces el sistema la rechaza mostrando \"La contraseña debe tener al menos ocho caracteres\".",
+   "cp": "CP-HU-M01-02-07",
+   "modulo": "M01",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m01_02_ca07_contrasena_nueva_corta",
+     "clase": "apps.accounts.tests.test_usuarios",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M01-02",
+   "titulo_hu": "Gestión de usuarios",
+   "ca": "CA08",
+   "enunciado": "Dado que un usuario olvidó su contraseña, cuando el administrador la restablece, entonces el sistema genera una contraseña temporal, la muestra una sola vez, marca la cuenta para exigir el cambio en el siguiente inicio de sesión y registra el restablecimiento en auditoría, sin guardar la contraseña legible.",
+   "cp": "CP-HU-M01-02-08",
+   "modulo": "M01",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m01_02_ca08_restablecer_genera_una_temporal_de_un_solo_uso",
+     "clase": "apps.accounts.tests.test_usuarios",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M01-02",
+   "titulo_hu": "Gestión de usuarios",
+   "ca": "CA09",
+   "enunciado": "Dado que el administrador intenta desactivar su propia cuenta, cuando confirma la operación, entonces el sistema la rechaza mostrando \"No puede desactivar su propia cuenta\".",
+   "cp": "CP-HU-M01-02-09",
+   "modulo": "M01",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m01_02_ca09_no_desactiva_su_propia_cuenta",
+     "clase": "apps.accounts.tests.test_usuarios",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M01-02",
+   "titulo_hu": "Gestión de usuarios",
+   "ca": "CA10",
+   "enunciado": "Dado que un usuario está inactivo, cuando el administrador lo reactiva, entonces el sistema le devuelve el acceso con su mismo rol, registra el evento en auditoría y muestra \"Usuario reactivado\".",
+   "cp": "CP-HU-M01-02-10",
+   "modulo": "M01",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m01_02_ca10_reactivar_conserva_el_rol",
+     "clase": "apps.accounts.tests.test_usuarios",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M01-02",
+   "titulo_hu": "Gestión de usuarios",
+   "ca": "CA11",
+   "enunciado": "Dado que la nueva contraseña y su repetición no coinciden, cuando el usuario confirma el cambio, entonces el sistema lo rechaza mostrando \"Las contraseñas no coinciden\".",
+   "cp": "CP-HU-M01-02-11",
+   "modulo": "M01",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m01_02_ca11_las_contrasenas_no_coinciden",
+     "clase": "apps.accounts.tests.test_usuarios",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M01-03",
+   "titulo_hu": "Control de acceso por rol",
+   "ca": "CA01",
+   "enunciado": "Dado que un usuario con rol Supervisor de planta inicia sesión, cuando se carga el menú, entonces el sistema muestra únicamente el inicio, los ingresos —con su registro, el registro de destares y el calendario—, la trazabilidad con el registro del paso por las etapas y la consulta, y no muestra los catálogos, el cierre de lotes, la consolidación ni la administración.",
+   "cp": "CP-HU-M01-03-01",
+   "modulo": "M01",
+   "pruebas": [],
+   "resultado": "Sin prueba automatizada"
+  },
+  {
+   "hu": "HU-M01-03",
+   "titulo_hu": "Control de acceso por rol",
+   "ca": "CA02",
+   "enunciado": "Dado que un usuario invoca directamente un endpoint fuera de las operaciones de su rol, cuando el servidor recibe la solicitud, entonces la rechaza con código 403 y el mensaje \"Acción no autorizada\", sin ejecutar la operación.",
+   "cp": "CP-HU-M01-03-02",
+   "modulo": "M01",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m01_03_ca02_endpoint_fuera_del_rol_responde_403",
+     "clase": "apps.accounts.tests.test_permisos",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M01-03",
+   "titulo_hu": "Control de acceso por rol",
+   "ca": "CA03",
+   "enunciado": "Dado que el administrador cambia el rol de un usuario, cuando ese usuario realiza su siguiente acción, entonces el sistema aplica los permisos del nuevo rol.",
+   "cp": "CP-HU-M01-03-03",
+   "modulo": "M01",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m01_03_ca03_el_cambio_de_rol_aplica_en_la_siguiente_accion",
+     "clase": "apps.accounts.tests.test_permisos",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M01-03",
+   "titulo_hu": "Control de acceso por rol",
+   "ca": "CA04",
+   "enunciado": "Dado que una operación se rechaza por falta de autorización, cuando concluye el rechazo, entonces el sistema registra el evento en auditoría con el usuario y la operación intentada.",
+   "cp": "CP-HU-M01-03-04",
+   "modulo": "M01",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m01_03_ca04_el_rechazo_queda_en_auditoria",
+     "clase": "apps.accounts.tests.test_permisos",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M01-03",
+   "titulo_hu": "Control de acceso por rol",
+   "ca": "CA05",
+   "enunciado": "Dado que un supervisor de planta registra un ingreso cuya placa no está en el catálogo, cuando da de alta el vehículo desde el registro o registra después su destare, entonces el sistema permite la operación aunque el rol no gestione el catálogo.",
+   "cp": "CP-HU-M01-03-05",
+   "modulo": "M01",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m01_03_ca05_el_supervisor_da_de_alta_vehiculos_y_registra_destares",
+     "clase": "apps.accounts.tests.test_permisos",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M01-03",
+   "titulo_hu": "Control de acceso por rol",
+   "ca": "CA06",
+   "enunciado": "Dado que un usuario con rol Administrativo o Supervisor de planta solicita cerrar un lote con su destino, cuando el servidor recibe la solicitud, entonces la rechaza mostrando \"Acción no autorizada\", sin modificar el lote.",
+   "cp": "CP-HU-M01-03-06",
+   "modulo": "M01",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m01_03_ca06_solo_el_administrador_cierra_lotes",
+     "clase": "apps.accounts.tests.test_permisos",
+     "estado": "Aprobada"
+    },
+    {
+     "prueba": "test_hu_m01_03_ca06_solo_el_administrador_cierra_lotes",
+     "clase": "apps.accounts.tests.test_permisos",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M02-01",
+   "titulo_hu": "Gestión del catálogo de vehículos",
+   "ca": "CA01",
+   "enunciado": "Dado que el usuario completa placa, titularidad y capacidad, cuando guarda, entonces el sistema registra el vehículo en estado activo.",
+   "cp": "CP-HU-M02-01-01",
+   "modulo": "M02",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m02_01_ca01_alta_de_vehiculo_activo",
+     "clase": "apps.catalogo.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M02-01",
+   "titulo_hu": "Gestión del catálogo de vehículos",
+   "ca": "CA02",
+   "enunciado": "Dado que la placa ya está registrada, cuando el usuario intenta guardar, entonces el sistema rechaza la operación mostrando \"La placa ya está registrada\".",
+   "cp": "CP-HU-M02-01-02",
+   "modulo": "M02",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m02_01_ca02_placa_duplicada",
+     "clase": "apps.catalogo.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M02-01",
+   "titulo_hu": "Gestión del catálogo de vehículos",
+   "ca": "CA03",
+   "enunciado": "Dado que la placa no cumple el formato de placa vehicular peruana, cuando el usuario intenta guardar, entonces el sistema la rechaza mostrando \"El formato de la placa no es válido\".",
+   "cp": "CP-HU-M02-01-03",
+   "modulo": "M02",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m02_01_ca03_placa_con_formato_invalido",
+     "clase": "apps.catalogo.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M02-01",
+   "titulo_hu": "Gestión del catálogo de vehículos",
+   "ca": "CA04",
+   "enunciado": "Dado que el usuario marca la titularidad como EXTERNO, cuando intenta guardar sin seleccionar transportista, entonces el sistema rechaza la operación mostrando \"Debe indicar el transportista para un vehículo externo\".",
+   "cp": "CP-HU-M02-01-04",
+   "modulo": "M02",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m02_01_ca04_externo_sin_transportista",
+     "clase": "apps.catalogo.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M02-01",
+   "titulo_hu": "Gestión del catálogo de vehículos",
+   "ca": "CA05",
+   "enunciado": "Dado que el usuario marca la titularidad como PROPIO, cuando guarda, entonces el sistema acepta el registro sin transportista asociado.",
+   "cp": "CP-HU-M02-01-05",
+   "modulo": "M02",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m02_01_ca05_propio_sin_transportista",
+     "clase": "apps.catalogo.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M02-01",
+   "titulo_hu": "Gestión del catálogo de vehículos",
+   "ca": "CA06",
+   "enunciado": "Dado que un vehículo tiene ingresos asociados, cuando el usuario lo da de baja, entonces el sistema lo desactiva —nunca lo elimina—, conserva sus ingresos y muestra \"El vehículo se desactivó porque tiene ingresos registrados\".",
+   "cp": "CP-HU-M02-01-06",
+   "modulo": "M02",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m02_01_ca06_baja_de_vehiculo_con_ingresos",
+     "clase": "apps.catalogo.tests.test_api",
+     "estado": "Aprobada"
+    },
+    {
+     "prueba": "test_hu_m02_01_ca06_baja_de_vehiculo_sin_ingresos",
+     "clase": "apps.catalogo.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M02-01",
+   "titulo_hu": "Gestión del catálogo de vehículos",
+   "ca": "CA07",
+   "enunciado": "Dado que un vehículo está desactivado, cuando se registra un ingreso nuevo, entonces el sistema no permite asociarlo a ese ingreso.",
+   "cp": "CP-HU-M02-01-07",
+   "modulo": "M02",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m02_01_ca07_vehiculo_desactivado_no_se_ofrece_al_registrar",
+     "clase": "apps.catalogo.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M02-01",
+   "titulo_hu": "Gestión del catálogo de vehículos",
+   "ca": "CA08",
+   "enunciado": "Dado que el usuario da de alta un vehículo, cuando guarda, entonces el sistema lo registra sin tara y lo muestra como pendiente de destare.",
+   "cp": "CP-HU-M02-01-08",
+   "modulo": "M02",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m02_01_ca08_alta_sin_tara_pendiente_de_destare",
+     "clase": "apps.catalogo.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M02-01",
+   "titulo_hu": "Gestión del catálogo de vehículos",
+   "ca": "CA09",
+   "enunciado": "Dado que un vehículo ya tiene tara, cuando un usuario que no es Administrador intenta modificarla, entonces el sistema rechaza la operación mostrando \"Solo el Administrador puede modificar la tara del vehículo\".",
+   "cp": "CP-HU-M02-01-09",
+   "modulo": "M02",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m02_01_ca09_solo_el_administrador_modifica_la_tara",
+     "clase": "apps.catalogo.tests.test_api",
+     "estado": "Aprobada"
+    },
+    {
+     "prueba": "test_hu_m02_01_ca09_la_tara_no_cambia_por_la_edicion_generica",
+     "clase": "apps.catalogo.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M02-01",
+   "titulo_hu": "Gestión del catálogo de vehículos",
+   "ca": "CA10",
+   "enunciado": "Dado que el Administrador modifica la tara de un vehículo, cuando intenta guardar sin indicar el motivo, entonces el sistema rechaza la operación mostrando \"Debe indicar el motivo del cambio de tara\".",
+   "cp": "CP-HU-M02-01-10",
+   "modulo": "M02",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m02_01_ca10_cambio_de_tara_sin_motivo",
+     "clase": "apps.catalogo.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M02-01",
+   "titulo_hu": "Gestión del catálogo de vehículos",
+   "ca": "CA11",
+   "enunciado": "Dado que el Administrador modifica la tara con motivo, cuando guarda, entonces el sistema actualiza la tara, registra en auditoría el valor anterior, el nuevo y el motivo, y los ingresos ya registrados de ese vehículo conservan el peso neto con que se registraron.",
+   "cp": "CP-HU-M02-01-11",
+   "modulo": "M02",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m02_01_ca11_cambio_de_tara_con_motivo",
+     "clase": "apps.catalogo.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M02-01",
+   "titulo_hu": "Gestión del catálogo de vehículos",
+   "ca": "CA12",
+   "enunciado": "Dado que la placa de un ticket no está en el catálogo, cuando el usuario da de alta el vehículo desde la pantalla de registro, entonces el sistema aplica las mismas validaciones que el alta desde el catálogo y devuelve al registro con el vehículo ya asociado.",
+   "cp": "CP-HU-M02-01-12",
+   "modulo": "M02",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m02_01_ca12_alta_desde_el_registro_con_las_mismas_validaciones",
+     "clase": "apps.catalogo.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M02-01",
+   "titulo_hu": "Gestión del catálogo de vehículos",
+   "ca": "CA13",
+   "enunciado": "Dado que un vehículo está desactivado, cuando el usuario lo reactiva, entonces el sistema vuelve a ofrecerlo en el registro con su misma tara, registra el cambio en auditoría y muestra \"Vehículo reactivado\".",
+   "cp": "CP-HU-M02-01-13",
+   "modulo": "M02",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m02_01_ca13_reactivar_vehiculo_conserva_su_tara",
+     "clase": "apps.catalogo.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M02-01",
+   "titulo_hu": "Gestión del catálogo de vehículos",
+   "ca": "CA14",
+   "enunciado": "Dado que el usuario tiene rol de Supervisor de planta, cuando intenta editar, dar de baja o reactivar un vehículo desde el catálogo, entonces el sistema rechaza la operación mostrando \"Acción no autorizada\"; el alta desde el registro y el destare siguen permitidos.",
+   "cp": "CP-HU-M02-01-14",
+   "modulo": "M02",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m02_01_ca14_el_supervisor_no_edita_ni_da_de_baja_ni_reactiva",
+     "clase": "apps.catalogo.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M02-02",
+   "titulo_hu": "Gestión del catálogo de tipos de mineral",
+   "ca": "CA01",
+   "enunciado": "Dado que el usuario completa código y nombre, cuando guarda, entonces el sistema registra el tipo de mineral en estado activo.",
+   "cp": "CP-HU-M02-02-01",
+   "modulo": "M02",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m02_02_ca01_crear_tipo_de_mineral_activo",
+     "clase": "apps.catalogo.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M02-02",
+   "titulo_hu": "Gestión del catálogo de tipos de mineral",
+   "ca": "CA02",
+   "enunciado": "Dado que el código ya existe, cuando el usuario intenta guardar, entonces el sistema rechaza la operación mostrando \"El código ya está registrado\".",
+   "cp": "CP-HU-M02-02-02",
+   "modulo": "M02",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m02_02_ca02_codigo_duplicado",
+     "clase": "apps.catalogo.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M02-02",
+   "titulo_hu": "Gestión del catálogo de tipos de mineral",
+   "ca": "CA03",
+   "enunciado": "Dado que un tipo de mineral tiene ingresos asociados, cuando el usuario lo da de baja, entonces el sistema lo desactiva —nunca lo elimina—, conserva la clasificación de esos ingresos y muestra \"El tipo de mineral se desactivó porque tiene ingresos registrados\".",
+   "cp": "CP-HU-M02-02-03",
+   "modulo": "M02",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m02_02_ca03_baja_de_tipo_con_ingresos",
+     "clase": "apps.catalogo.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M02-02",
+   "titulo_hu": "Gestión del catálogo de tipos de mineral",
+   "ca": "CA04",
+   "enunciado": "Dado que un tipo de mineral está desactivado, cuando se abre el formulario de registro de un ingreso, entonces no aparece entre las opciones seleccionables.",
+   "cp": "CP-HU-M02-02-04",
+   "modulo": "M02",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m02_02_ca04_tipo_desactivado_no_aparece_en_el_registro",
+     "clase": "apps.catalogo.tests.test_api",
+     "estado": "Aprobada"
+    },
+    {
+     "prueba": "test_hu_m02_02_ca04_el_historico_si_lo_incluye",
+     "clase": "apps.catalogo.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M02-02",
+   "titulo_hu": "Gestión del catálogo de tipos de mineral",
+   "ca": "CA05",
+   "enunciado": "Dado que ya existe un tipo de mineral con el mismo nombre, cuando el usuario intenta guardar, entonces el sistema rechaza la operación mostrando \"Ya existe un tipo de mineral con ese nombre\".",
+   "cp": "CP-HU-M02-02-05",
+   "modulo": "M02",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m02_02_ca05_nombre_duplicado",
+     "clase": "apps.catalogo.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M02-02",
+   "titulo_hu": "Gestión del catálogo de tipos de mineral",
+   "ca": "CA06",
+   "enunciado": "Dado que el código indicado no tiene de dos a seis letras o números, cuando el usuario intenta guardar, entonces el sistema lo rechaza mostrando \"El código debe tener de 2 a 6 letras o números\".",
+   "cp": "CP-HU-M02-02-06",
+   "modulo": "M02",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m02_02_ca06_codigo_con_formato_invalido",
+     "clase": "apps.catalogo.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M02-02",
+   "titulo_hu": "Gestión del catálogo de tipos de mineral",
+   "ca": "CA07",
+   "enunciado": "Dado que el Administrativo o el Administrador da de alta un tipo de mineral desde el registro de un ingreso sin indicar el código, cuando guarda, entonces el sistema genera un código que no se repite, registra el tipo de mineral en estado activo y lo deja elegido para el ingreso.",
+   "cp": "CP-HU-M02-02-07",
+   "modulo": "M02",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m02_02_ca07_alta_desde_el_registro_genera_el_codigo",
+     "clase": "apps.catalogo.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M02-02",
+   "titulo_hu": "Gestión del catálogo de tipos de mineral",
+   "ca": "CA08",
+   "enunciado": "Dado que el usuario da de alta un tipo de mineral desde el registro sin indicar el nombre, cuando intenta guardar, entonces el sistema rechaza la operación mostrando \"Debe indicar el nombre del tipo de mineral\".",
+   "cp": "CP-HU-M02-02-08",
+   "modulo": "M02",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m02_02_ca08_alta_desde_el_registro_sin_nombre",
+     "clase": "apps.catalogo.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M02-02",
+   "titulo_hu": "Gestión del catálogo de tipos de mineral",
+   "ca": "CA09",
+   "enunciado": "Dado que un tipo de mineral está desactivado, cuando el usuario lo reactiva, entonces el sistema vuelve a ofrecerlo en el registro de ingresos y en la apertura de lotes, y registra el cambio en auditoría.",
+   "cp": "CP-HU-M02-02-09",
+   "modulo": "M02",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m02_02_ca09_reactivar_tipo_de_mineral",
+     "clase": "apps.catalogo.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M02-02",
+   "titulo_hu": "Gestión del catálogo de tipos de mineral",
+   "ca": "CA10",
+   "enunciado": "Dado que el usuario tiene rol de Supervisor de planta, cuando intenta crear, editar, dar de baja o reactivar un tipo de mineral, entonces el sistema rechaza la operación mostrando \"Acción no autorizada\".",
+   "cp": "CP-HU-M02-02-10",
+   "modulo": "M02",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m02_02_ca10_el_supervisor_no_gestiona_tipos_de_mineral",
+     "clase": "apps.catalogo.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M02-03",
+   "titulo_hu": "Gestión de transportistas",
+   "ca": "CA01",
+   "enunciado": "Dado que el usuario completa razón social y RUC, cuando guarda, entonces el sistema registra el transportista en estado activo.",
+   "cp": "CP-HU-M02-03-01",
+   "modulo": "M02",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m02_03_ca01_crear_transportista",
+     "clase": "apps.catalogo.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M02-03",
+   "titulo_hu": "Gestión de transportistas",
+   "ca": "CA02",
+   "enunciado": "Dado que el RUC no tiene once dígitos, cuando el usuario intenta guardar, entonces el sistema lo rechaza mostrando \"El RUC debe tener once dígitos\".",
+   "cp": "CP-HU-M02-03-02",
+   "modulo": "M02",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m02_03_ca02_ruc_invalido",
+     "clase": "apps.catalogo.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M02-03",
+   "titulo_hu": "Gestión de transportistas",
+   "ca": "CA03",
+   "enunciado": "Dado que un transportista tiene vehículos asociados, cuando el usuario lo da de baja, entonces el sistema lo desactiva —nunca lo elimina—, conserva la asociación con sus vehículos y muestra \"El transportista se desactivó porque tiene vehículos asociados\".",
+   "cp": "CP-HU-M02-03-03",
+   "modulo": "M02",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m02_03_ca03_baja_de_transportista_con_vehiculos",
+     "clase": "apps.catalogo.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M02-03",
+   "titulo_hu": "Gestión de transportistas",
+   "ca": "CA04",
+   "enunciado": "Dado que el RUC ya está registrado para otro transportista, cuando el usuario intenta guardar, entonces el sistema rechaza la operación mostrando \"El RUC ya está registrado\".",
+   "cp": "CP-HU-M02-03-04",
+   "modulo": "M02",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m02_03_ca04_ruc_duplicado",
+     "clase": "apps.catalogo.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M02-03",
+   "titulo_hu": "Gestión de transportistas",
+   "ca": "CA05",
+   "enunciado": "Dado que un transportista está desactivado, cuando el usuario lo reactiva, entonces el sistema vuelve a ofrecerlo al registrar o editar un vehículo externo y registra el cambio en auditoría.",
+   "cp": "CP-HU-M02-03-05",
+   "modulo": "M02",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m02_03_ca05_reactivar_transportista",
+     "clase": "apps.catalogo.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M02-03",
+   "titulo_hu": "Gestión de transportistas",
+   "ca": "CA06",
+   "enunciado": "Dado que el usuario tiene rol de Supervisor de planta, cuando intenta crear, editar, dar de baja o reactivar un transportista, entonces el sistema rechaza la operación mostrando \"Acción no autorizada\".",
+   "cp": "CP-HU-M02-03-06",
+   "modulo": "M02",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m02_03_ca06_el_supervisor_no_gestiona_transportistas",
+     "clase": "apps.catalogo.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-01",
+   "titulo_hu": "Registro de un ingreso a partir del ticket de balanza",
+   "ca": "CA01",
+   "enunciado": "Dado que el vehículo tiene tara registrada y el usuario confirma datos válidos y sin inconsistencias pendientes, cuando confirma el registro, entonces el sistema calcula el peso neto, persiste el ingreso como Registrado, le asigna un código y muestra \"Ingreso registrado con el código {codigo}\".",
+   "cp": "CP-HU-M03-01-01",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_01_ca01_registro_con_tara_queda_registrado",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-01",
+   "titulo_hu": "Registro de un ingreso a partir del ticket de balanza",
+   "ca": "CA02",
+   "enunciado": "Dado que el usuario no adjuntó la imagen del ticket ni eligió el registro sin foto, cuando intenta confirmar, entonces el sistema rechaza la operación mostrando \"Debe adjuntar la imagen del ticket de balanza\".",
+   "cp": "CP-HU-M03-01-02",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_01_ca02_sin_imagen_ni_registro_sin_foto",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-01",
+   "titulo_hu": "Registro de un ingreso a partir del ticket de balanza",
+   "ca": "CA03",
+   "enunciado": "Dado que falta la placa, la fecha, la hora del pesaje, el peso bruto, el tipo de mineral o, en el registro sin foto, el motivo, cuando el usuario intenta confirmar, entonces el sistema rechaza la operación mostrando \"Debe completar los campos obligatorios\" e indica cuáles faltan.",
+   "cp": "CP-HU-M03-01-03",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_01_ca03_campos_obligatorios_con_los_que_faltan",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-01",
+   "titulo_hu": "Registro de un ingreso a partir del ticket de balanza",
+   "ca": "CA04",
+   "enunciado": "Dado que la placa no está registrada en el catálogo, cuando el sistema la valida, entonces muestra \"La placa {placa} no está registrada. Complete los datos del vehículo para continuar\" y ofrece el alta del vehículo en la misma pantalla, sin perder los datos ya capturados.",
+   "cp": "CP-HU-M03-01-04",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_01_ca04_placa_no_registrada",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-01",
+   "titulo_hu": "Registro de un ingreso a partir del ticket de balanza",
+   "ca": "CA05",
+   "enunciado": "Dado que el vehículo no tiene tara registrada, cuando el usuario confirma datos válidos, entonces el sistema persiste el ingreso En proceso, sin peso neto, y muestra \"Ingreso {codigo} registrado en proceso: pendiente del destare del vehículo {placa}\".",
+   "cp": "CP-HU-M03-01-05",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_01_ca05_vehiculo_sin_tara_queda_en_proceso",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-01",
+   "titulo_hu": "Registro de un ingreso a partir del ticket de balanza",
+   "ca": "CA06",
+   "enunciado": "Dado que existe una inconsistencia bloqueante o una advertencia sin justificar, cuando el usuario intenta confirmar, entonces el sistema rechaza la operación mostrando \"Debe corregir o justificar las inconsistencias señaladas\".",
+   "cp": "CP-HU-M03-01-06",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_01_ca06_bloqueante_o_advertencia_sin_justificar",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    },
+    {
+     "prueba": "test_hu_m03_01_ca06_dos_advertencias_sin_justificar",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-01",
+   "titulo_hu": "Registro de un ingreso a partir del ticket de balanza",
+   "ca": "CA07",
+   "enunciado": "Dado que el usuario adjunta un archivo que no es JPG ni PNG, o que supera los 10 MB, cuando intenta cargarlo, entonces el sistema lo rechaza mostrando \"La imagen debe estar en formato JPG o PNG y no superar los 10 MB\".",
+   "cp": "CP-HU-M03-01-07",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_01_ca07_formato_o_tamano_no_admitido",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-01",
+   "titulo_hu": "Registro de un ingreso a partir del ticket de balanza",
+   "ca": "CA08",
+   "enunciado": "Dado que un ingreso se confirma como Registrado, cuando el sistema lo persiste, entonces el peso neto es igual al peso bruto menos la tara del vehículo, no es editable, y el ingreso conserva la tara que se le aplicó.",
+   "cp": "CP-HU-M03-01-08",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_01_ca08_neto_calculado_y_tara_conservada",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-01",
+   "titulo_hu": "Registro de un ingreso a partir del ticket de balanza",
+   "ca": "CA09",
+   "enunciado": "Dado que un ingreso fue confirmado, cuando se consulta su detalle, entonces el sistema muestra la fecha y hora del pesaje, el inicio del registro y el fin del registro como tres valores distintos, y no permite editar los dos últimos.",
+   "cp": "CP-HU-M03-01-09",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_01_ca09_tres_marcas_distintas_y_no_editables",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-01",
+   "titulo_hu": "Registro de un ingreso a partir del ticket de balanza",
+   "ca": "CA10",
+   "enunciado": "Dado que el usuario abre la revisión de los datos, cuando el sistema los presenta, entonces propone como hora del pesaje la hora actual, la señala como propuesta y permite modificarla antes de confirmar.",
+   "cp": "CP-HU-M03-01-10",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_01_ca10_la_hora_del_pesaje_es_una_propuesta",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-01",
+   "titulo_hu": "Registro de un ingreso a partir del ticket de balanza",
+   "ca": "CA11",
+   "enunciado": "Dado que el ingreso se persiste, cuando concluye la operación, entonces el sistema conserva la imagen asociada al ingreso, cuando la hay, guarda para cada campo reconocido el valor propuesto y el confirmado, y registra el evento en auditoría.",
+   "cp": "CP-HU-M03-01-11",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_01_ca11_imagen_reconocido_confirmado_y_auditoria",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-01",
+   "titulo_hu": "Registro de un ingreso a partir del ticket de balanza",
+   "ca": "CA12",
+   "enunciado": "Dado que la operación falla en cualquier punto después de confirmar, cuando el sistema la interrumpe, entonces no queda un ingreso a medio registrar: o se persiste todo o no se persiste nada.",
+   "cp": "CP-HU-M03-01-12",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_01_ca12_una_falla_dentro_de_la_transaccion_no_deja_nada",
+     "clase": "apps.ingresos.tests.test_servicio",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-01",
+   "titulo_hu": "Registro de un ingreso a partir del ticket de balanza",
+   "ca": "CA13",
+   "enunciado": "Dado que la placa corresponde a un vehículo dado de baja, cuando el usuario intenta confirmar, entonces el sistema rechaza la operación mostrando \"El vehículo {placa} está dado de baja: no puede asociarse a un ingreso\".",
+   "cp": "CP-HU-M03-01-13",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_01_ca13_vehiculo_dado_de_baja",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-01",
+   "titulo_hu": "Registro de un ingreso a partir del ticket de balanza",
+   "ca": "CA14",
+   "enunciado": "Dado que el tipo de mineral no está en el catálogo y el usuario es Administrativo o Administrador, cuando lo agrega desde el registro, entonces el sistema lo incorpora al catálogo con las mismas reglas del alta desde el catálogo y lo deja elegido para el ingreso, sin perder los datos ya capturados.",
+   "cp": "CP-HU-M03-01-14",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_01_ca14_alta_de_tipo_de_mineral_desde_el_registro",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-01",
+   "titulo_hu": "Registro de un ingreso a partir del ticket de balanza",
+   "ca": "CA15",
+   "enunciado": "Dado que el usuario es Supervisor de planta y el tipo de mineral no está en el catálogo, cuando abre la lista de tipos de mineral, entonces el sistema no le ofrece agregarlo y muestra \"Si no está en la lista, pida a un administrativo que lo registre\".",
+   "cp": "CP-HU-M03-01-15",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_01_ca15_el_supervisor_no_agrega_tipos_de_mineral",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-01",
+   "titulo_hu": "Registro de un ingreso a partir del ticket de balanza",
+   "ca": "CA16",
+   "enunciado": "Dado que el ticket se extravió o no puede fotografiarse, cuando el usuario elige el registro sin foto, indica el motivo y confirma datos válidos, entonces el sistema persiste el ingreso sin imagen y sin reconocimiento, con su motivo, y lo marca como sin respaldo fotográfico.",
+   "cp": "CP-HU-M03-01-16",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_01_ca16_registro_sin_foto",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-01",
+   "titulo_hu": "Registro de un ingreso a partir del ticket de balanza",
+   "ca": "CA17",
+   "enunciado": "Dado que un ingreso se registró sin foto, cuando se consulta en cualquier lista o en su detalle, entonces el sistema lo muestra señalado como sin respaldo fotográfico, con su motivo.",
+   "cp": "CP-HU-M03-01-17",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_01_ca17_sin_foto_senalado_con_su_motivo",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-02",
+   "titulo_hu": "Corrección de un ingreso registrado",
+   "ca": "CA01",
+   "enunciado": "Dado que el usuario modifica uno o más campos corregibles e indica el motivo, cuando guarda la corrección, entonces el sistema actualiza el ingreso, recalcula el peso neto y muestra \"Ingreso {codigo} actualizado\".",
+   "cp": "CP-HU-M03-02-01",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_02_ca01_correccion_recalcula_el_neto",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-02",
+   "titulo_hu": "Corrección de un ingreso registrado",
+   "ca": "CA02",
+   "enunciado": "Dado que el usuario no indica el motivo, cuando intenta guardar la corrección, entonces el sistema rechaza la operación mostrando \"Debe indicar el motivo de la corrección\".",
+   "cp": "CP-HU-M03-02-02",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_02_ca02_motivo_obligatorio",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-02",
+   "titulo_hu": "Corrección de un ingreso registrado",
+   "ca": "CA03",
+   "enunciado": "Dado que los valores corregidos incumplen una regla de validación, cuando el usuario intenta guardar, entonces el sistema rechaza la operación con el mensaje literal de la regla incumplida.",
+   "cp": "CP-HU-M03-02-03",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_02_ca03_regla_incumplida_con_su_mensaje_literal",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-02",
+   "titulo_hu": "Corrección de un ingreso registrado",
+   "ca": "CA04",
+   "enunciado": "Dado que el usuario intenta modificar el código, alguna de las marcas de tiempo asignadas por el servidor, la tara o el peso neto, cuando envía la corrección, entonces el sistema ignora esos valores y conserva o recalcula los que corresponden.",
+   "cp": "CP-HU-M03-02-04",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_02_ca04_campos_del_servidor_se_ignoran",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-02",
+   "titulo_hu": "Corrección de un ingreso registrado",
+   "ca": "CA05",
+   "enunciado": "Dado que el ingreso está anulado, cuando el usuario intenta corregirlo, entonces el sistema rechaza la operación mostrando \"No se puede corregir un ingreso anulado\".",
+   "cp": "CP-HU-M03-02-05",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_02_ca05_no_se_corrige_un_anulado",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-02",
+   "titulo_hu": "Corrección de un ingreso registrado",
+   "ca": "CA06",
+   "enunciado": "Dado que el usuario tiene rol de Supervisor de planta, cuando intenta corregir un ingreso, entonces el sistema rechaza la operación mostrando \"Acción no autorizada\".",
+   "cp": "CP-HU-M03-02-06",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_02_ca06_el_supervisor_no_corrige",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-02",
+   "titulo_hu": "Corrección de un ingreso registrado",
+   "ca": "CA07",
+   "enunciado": "Dado que la corrección se persiste, cuando concluye la operación, entonces el sistema registra en auditoría el valor anterior y el nuevo de cada campo modificado, junto con el motivo y el usuario responsable.",
+   "cp": "CP-HU-M03-02-07",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_02_ca07_auditoria_con_anterior_nuevo_y_motivo",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-02",
+   "titulo_hu": "Corrección de un ingreso registrado",
+   "ca": "CA08",
+   "enunciado": "Dado que la placa corregida corresponde a un vehículo sin tara, cuando el usuario guarda la corrección, entonces el sistema retira el peso neto y la tara aplicada, y deja el ingreso En proceso hasta el destare de ese vehículo.",
+   "cp": "CP-HU-M03-02-08",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_02_ca08_placa_de_un_vehiculo_sin_tara_vuelve_a_en_proceso",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-02",
+   "titulo_hu": "Corrección de un ingreso registrado",
+   "ca": "CA09",
+   "enunciado": "Dado que el ingreso pertenece a un lote y el usuario cambia su tipo de mineral por otro que no está en la lista del lote, cuando intenta guardar, entonces el sistema rechaza la operación mostrando \"{mineral} no está en el lote {lote}. Agregue ese mineral al lote para corregir el ingreso\".",
+   "cp": "CP-HU-M03-02-09",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_02_ca09_mineral_fuera_de_la_lista_del_lote",
+     "clase": "apps.ingresos.tests.test_servicio",
+     "estado": "Aprobada"
+    },
+    {
+     "prueba": "test_hu_m03_02_ca09_mineral_fuera_de_la_lista_del_lote",
+     "clase": "apps.trazabilidad.tests.test_reglas",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-02",
+   "titulo_hu": "Corrección de un ingreso registrado",
+   "ca": "CA10",
+   "enunciado": "Dado que el usuario no modificó ningún campo, cuando intenta guardar la corrección, entonces el sistema rechaza la operación mostrando \"No hay cambios que guardar\".",
+   "cp": "CP-HU-M03-02-10",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_02_ca10_sin_cambios",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-02",
+   "titulo_hu": "Corrección de un ingreso registrado",
+   "ca": "CA11",
+   "enunciado": "Dado que un ingreso asignado a un lote se corrige, cuando el usuario consulta el lote, el consolidado del mes o la trazabilidad, entonces las cifras reflejan el valor corregido.",
+   "cp": "CP-HU-M03-02-11",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_02_ca11_el_lote_refleja_la_correccion",
+     "clase": "apps.trazabilidad.tests.test_reglas",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-02",
+   "titulo_hu": "Corrección de un ingreso registrado",
+   "ca": "CA12",
+   "enunciado": "Dado que un ingreso tiene una corrección vigente, cuando el usuario elige revertirla desde el detalle del ingreso o desde el listado e indica el motivo, entonces el sistema restaura los valores anteriores a esa corrección, recalcula el peso neto y muestra \"Corrección revertida en el ingreso {codigo}\".",
+   "cp": "CP-HU-M03-02-12",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_02_ca12_revertir_dos_veces_hacia_atras",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-02",
+   "titulo_hu": "Corrección de un ingreso registrado",
+   "ca": "CA13",
+   "enunciado": "Dado que el usuario intenta revertir una corrección que no es la última vigente del ingreso, cuando lo solicita, entonces el sistema rechaza la operación mostrando \"Solo puede revertirse la última corrección del ingreso\".",
+   "cp": "CP-HU-M03-02-13",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_02_ca13_solo_la_ultima_correccion",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-02",
+   "titulo_hu": "Corrección de un ingreso registrado",
+   "ca": "CA14",
+   "enunciado": "Dado que los valores que restauraría la reversión incumplen una regla vigente —una regla de validación o la lista de minerales del lote—, cuando el usuario intenta revertir, entonces el sistema rechaza la operación con el mensaje literal de la regla.",
+   "cp": "CP-HU-M03-02-14",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_02_ca14_la_reversion_se_revalida",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-03",
+   "titulo_hu": "Anulación de un ingreso",
+   "ca": "CA01",
+   "enunciado": "Dado que el administrador indica el motivo, cuando confirma la anulación, entonces el sistema marca el ingreso como anulado y muestra \"Ingreso {codigo} anulado\".",
+   "cp": "CP-HU-M03-03-01",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_03_ca01_anular_con_motivo",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-03",
+   "titulo_hu": "Anulación de un ingreso",
+   "ca": "CA02",
+   "enunciado": "Dado que el administrador no indica el motivo, cuando intenta anular, entonces el sistema rechaza la operación mostrando \"Debe indicar el motivo de la anulación\".",
+   "cp": "CP-HU-M03-03-02",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_03_ca02_motivo_obligatorio",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-03",
+   "titulo_hu": "Anulación de un ingreso",
+   "ca": "CA03",
+   "enunciado": "Dado que el ingreso ya está anulado, cuando se intenta anularlo de nuevo, entonces el sistema rechaza la operación mostrando \"El ingreso {codigo} ya fue anulado\".",
+   "cp": "CP-HU-M03-03-03",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_03_ca03_ya_anulado",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-03",
+   "titulo_hu": "Anulación de un ingreso",
+   "ca": "CA04",
+   "enunciado": "Dado que el usuario tiene rol de Administrativo o de Supervisor de planta, cuando intenta anular un ingreso, entonces el sistema rechaza la operación mostrando \"Acción no autorizada\".",
+   "cp": "CP-HU-M03-03-04",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_03_ca04_solo_el_administrador_anula",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    },
+    {
+     "prueba": "test_hu_m03_03_ca04_solo_el_administrador_anula",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-03",
+   "titulo_hu": "Anulación de un ingreso",
+   "ca": "CA05",
+   "enunciado": "Dado que un ingreso fue anulado, cuando se consulta su detalle, entonces el sistema lo muestra con todos sus datos, su imagen, su estado de anulado, el motivo y el responsable.",
+   "cp": "CP-HU-M03-03-05",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_03_ca05_el_anulado_conserva_datos_imagen_motivo_y_responsable",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-03",
+   "titulo_hu": "Anulación de un ingreso",
+   "ca": "CA06",
+   "enunciado": "Dado que un ingreso fue anulado, cuando se calcula cualquier total por periodo o por tipo de mineral, entonces ese ingreso no se incluye.",
+   "cp": "CP-HU-M03-03-06",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_03_ca06_el_anulado_no_cuenta_en_los_totales",
+     "clase": "apps.trazabilidad.tests.test_reglas",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-03",
+   "titulo_hu": "Anulación de un ingreso",
+   "ca": "CA07",
+   "enunciado": "Dado que la anulación se persiste, cuando concluye la operación, entonces el sistema registra el evento en auditoría con el motivo y el usuario responsable.",
+   "cp": "CP-HU-M03-03-07",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_03_ca07_auditoria_de_la_anulacion",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-03",
+   "titulo_hu": "Anulación de un ingreso",
+   "ca": "CA08",
+   "enunciado": "Dado que el ingreso pertenece a un lote que todavía reúne ingresos, cuando se anula, entonces el sistema lo retira de ese lote y registra el retiro en auditoría.",
+   "cp": "CP-HU-M03-03-08",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_03_ca08_la_anulacion_retira_del_lote_que_reune_ingresos",
+     "clase": "apps.ingresos.tests.test_servicio",
+     "estado": "Aprobada"
+    },
+    {
+     "prueba": "test_hu_m03_03_ca08_la_anulacion_retira_del_lote_que_reune_ingresos",
+     "clase": "apps.trazabilidad.tests.test_reglas",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-04",
+   "titulo_hu": "Registro del destare de un vehículo en su primer viaje",
+   "ca": "CA01",
+   "enunciado": "Dado que el vehículo tiene ingresos En proceso y el usuario digita una tara válida, cuando confirma el destare, entonces el sistema guarda la tara en el vehículo, calcula el peso neto de esos ingresos, los pasa a Registrado y muestra \"Destare registrado\" con la lista de ingresos completados y su peso neto.",
+   "cp": "CP-HU-M03-04-01",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_04_ca01_destare_registrado_con_los_ingresos_completados",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-04",
+   "titulo_hu": "Registro del destare de un vehículo en su primer viaje",
+   "ca": "CA02",
+   "enunciado": "Dado que el usuario no digita la tara, cuando intenta confirmar el destare, entonces el sistema rechaza la operación mostrando \"Debe indicar la tara del vehículo\".",
+   "cp": "CP-HU-M03-04-02",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_04_ca02_tara_obligatoria",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-04",
+   "titulo_hu": "Registro del destare de un vehículo en su primer viaje",
+   "ca": "CA03",
+   "enunciado": "Dado que la tara digitada es mayor o igual que el peso bruto de alguno de los ingresos En proceso del vehículo, cuando el usuario intenta confirmar, entonces el sistema rechaza la operación mostrando \"La tara no puede ser mayor o igual que el peso bruto\".",
+   "cp": "CP-HU-M03-04-03",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_04_ca03_tara_mayor_o_igual_que_un_bruto",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-04",
+   "titulo_hu": "Registro del destare de un vehículo en su primer viaje",
+   "ca": "CA04",
+   "enunciado": "Dado que el peso neto resultante de un ingreso queda fuera del rango de carga del vehículo, cuando el usuario intenta confirmar sin justificarlo, entonces el sistema rechaza la operación mostrando \"Debe indicar la justificación del peso fuera de rango\".",
+   "cp": "CP-HU-M03-04-04",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_04_ca04_neto_fuera_de_rango_sin_justificar",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-04",
+   "titulo_hu": "Registro del destare de un vehículo en su primer viaje",
+   "ca": "CA05",
+   "enunciado": "Dado que el vehículo ya tiene tara registrada, cuando se intenta registrar un destare, entonces el sistema rechaza la operación mostrando \"El vehículo {placa} ya tiene tara registrada\".",
+   "cp": "CP-HU-M03-04-05",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_04_ca05_vehiculo_con_tara",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-04",
+   "titulo_hu": "Registro del destare de un vehículo en su primer viaje",
+   "ca": "CA06",
+   "enunciado": "Dado que existen ingresos En proceso, cuando el usuario abre el registro de destares, entonces el sistema los lista con su código, placa, fecha del pesaje y peso bruto, y permite elegir el vehículo.",
+   "cp": "CP-HU-M03-04-06",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_04_ca06_lista_de_pendientes",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-04",
+   "titulo_hu": "Registro del destare de un vehículo en su primer viaje",
+   "ca": "CA07",
+   "enunciado": "Dado que el vehículo tiene varios ingresos En proceso, cuando se registra su tara, entonces el sistema calcula el peso neto de todos ellos y los pasa a Registrado en la misma operación.",
+   "cp": "CP-HU-M03-04-07",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_04_ca07_varios_en_proceso_se_completan_en_la_misma_operacion",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-04",
+   "titulo_hu": "Registro del destare de un vehículo en su primer viaje",
+   "ca": "CA08",
+   "enunciado": "Dado que el destare se persiste, cuando concluye la operación, entonces el sistema registra en auditoría la tara, el vehículo, los ingresos afectados y el usuario responsable.",
+   "cp": "CP-HU-M03-04-08",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_04_ca08_auditoria_del_destare",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-04",
+   "titulo_hu": "Registro del destare de un vehículo en su primer viaje",
+   "ca": "CA09",
+   "enunciado": "Dado que la fecha y hora del destare son posteriores al momento del registro, cuando el usuario intenta confirmar, entonces el sistema rechaza la operación mostrando \"La fecha del destare no puede ser posterior a la fecha actual\".",
+   "cp": "CP-HU-M03-04-09",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_04_ca09_fecha_del_destare_futura",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M03-04",
+   "titulo_hu": "Registro del destare de un vehículo en su primer viaje",
+   "ca": "CA10",
+   "enunciado": "Dado que no hay ingresos En proceso, cuando el usuario abre el registro de destares, entonces el sistema muestra \"No hay vehículos pendientes de destare\".",
+   "cp": "CP-HU-M03-04-10",
+   "modulo": "M03",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m03_04_ca10_sin_pendientes",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M04-01",
+   "titulo_hu": "Reconocimiento automático de los datos del ticket",
+   "ca": "CA01",
+   "enunciado": "Dado que la imagen es legible, cuando el sistema la procesa, entonces presenta los tres campos precargados junto con su nivel de confianza.",
+   "cp": "CP-HU-M04-01-01",
+   "modulo": "M04",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m04_01_ca01_tres_campos_con_su_confianza",
+     "clase": "apps.reconocimiento.tests.test_reconocimiento",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M04-01",
+   "titulo_hu": "Reconocimiento automático de los datos del ticket",
+   "ca": "CA02",
+   "enunciado": "Dado que un campo tiene una confianza inferior al umbral, cuando se presentan los resultados, entonces el sistema lo resalta y muestra \"Verifique este dato: lectura con baja confianza\".",
+   "cp": "CP-HU-M04-01-02",
+   "modulo": "M04",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m04_01_ca02_baja_confianza_se_senala",
+     "clase": "apps.reconocimiento.tests.test_reconocimiento",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M04-01",
+   "titulo_hu": "Reconocimiento automático de los datos del ticket",
+   "ca": "CA03",
+   "enunciado": "Dado que el motor no logra leer un campo, cuando se presentan los resultados, entonces el sistema deja ese campo vacío y editable, sin proponer ningún valor.",
+   "cp": "CP-HU-M04-01-03",
+   "modulo": "M04",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m04_01_ca03_campo_sin_lectura_queda_vacio",
+     "clase": "apps.reconocimiento.tests.test_reconocimiento",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M04-01",
+   "titulo_hu": "Reconocimiento automático de los datos del ticket",
+   "ca": "CA04",
+   "enunciado": "Dado que la imagen es ilegible o tiene un formato no admitido, cuando el sistema intenta procesarla, entonces muestra \"No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente\" y permite continuar con el registro manual.",
+   "cp": "CP-HU-M04-01-04",
+   "modulo": "M04",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m04_01_ca04_ticket_ilegible_permite_continuar",
+     "clase": "apps.reconocimiento.tests.test_reconocimiento",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M04-01",
+   "titulo_hu": "Reconocimiento automático de los datos del ticket",
+   "ca": "CA05",
+   "enunciado": "Dado que el motor no responde o excede el tiempo de espera, cuando el sistema intenta procesarla, entonces muestra \"El reconocimiento no está disponible. Puede ingresar los datos manualmente\" y permite continuar.",
+   "cp": "CP-HU-M04-01-05",
+   "modulo": "M04",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m04_01_ca05_motor_que_falla_o_no_responde",
+     "clase": "apps.reconocimiento.tests.test_reconocimiento",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M04-01",
+   "titulo_hu": "Reconocimiento automático de los datos del ticket",
+   "ca": "CA06",
+   "enunciado": "Dado que el sistema obtiene un resultado, cuando lo presenta al usuario, entonces no ha persistido ninguno de esos valores como dato del ingreso.",
+   "cp": "CP-HU-M04-01-06",
+   "modulo": "M04",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m04_01_ca06_la_propuesta_no_es_un_dato_del_ingreso",
+     "clase": "apps.ingresos.tests.test_servicio",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M04-01",
+   "titulo_hu": "Reconocimiento automático de los datos del ticket",
+   "ca": "CA07",
+   "enunciado": "Dado que el usuario confirma el ingreso, cuando el sistema lo persiste, entonces guarda para cada uno de los tres campos el valor reconocido, el valor confirmado y la confianza, junto con el motor y su versión.",
+   "cp": "CP-HU-M04-01-07",
+   "modulo": "M04",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m04_01_ca07_leido_confirmado_confianza_motor_y_version",
+     "clase": "apps.reconocimiento.tests.test_reconocimiento",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M04-01",
+   "titulo_hu": "Reconocimiento automático de los datos del ticket",
+   "ca": "CA08",
+   "enunciado": "Dado que el usuario eligió el registro sin foto, cuando confirma el ingreso, entonces el sistema no invoca el reconocimiento ni guarda valores reconocidos para ese ingreso.",
+   "cp": "CP-HU-M04-01-08",
+   "modulo": "M04",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m04_01_ca08_sin_foto_no_se_invoca_el_reconocimiento",
+     "clase": "apps.reconocimiento.tests.test_reconocimiento",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M04-02",
+   "titulo_hu": "Consulta del dato reconocido frente al confirmado",
+   "ca": "CA01",
+   "enunciado": "Dado que un ingreso tiene reconocimiento asociado, cuando el usuario consulta su detalle, entonces el sistema muestra los tres campos con su valor reconocido, su valor confirmado y su confianza.",
+   "cp": "CP-HU-M04-02-01",
+   "modulo": "M04",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m04_02_ca01_comparacion_campo_a_campo",
+     "clase": "apps.reconocimiento.tests.test_reconocimiento",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M04-02",
+   "titulo_hu": "Consulta del dato reconocido frente al confirmado",
+   "ca": "CA02",
+   "enunciado": "Dado que un campo fue corregido por el usuario, cuando se muestra la comparación, entonces el sistema lo señala como corregido.",
+   "cp": "CP-HU-M04-02-02",
+   "modulo": "M04",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m04_02_ca02_el_campo_corregido_se_senala",
+     "clase": "apps.reconocimiento.tests.test_reconocimiento",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M04-02",
+   "titulo_hu": "Consulta del dato reconocido frente al confirmado",
+   "ca": "CA03",
+   "enunciado": "Dado que un ingreso se registró manualmente porque la imagen era ilegible o porque se registró sin foto, cuando el usuario consulta su detalle, entonces el sistema indica que no hubo reconocimiento y muestra el motivo.",
+   "cp": "CP-HU-M04-02-03",
+   "modulo": "M04",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m04_02_ca03_sin_reconocimiento_se_indica_el_motivo",
+     "clase": "apps.reconocimiento.tests.test_reconocimiento",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M04-02",
+   "titulo_hu": "Consulta del dato reconocido frente al confirmado",
+   "ca": "CA04",
+   "enunciado": "Dado que el usuario tiene rol de Supervisor de planta, cuando consulta la comparación, entonces el sistema la presenta en modo de solo lectura, sin ofrecer la corrección del ingreso.",
+   "cp": "CP-HU-M04-02-04",
+   "modulo": "M04",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m04_02_ca04_el_supervisor_consulta_en_solo_lectura",
+     "clase": "apps.reconocimiento.tests.test_reconocimiento",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M04-02",
+   "titulo_hu": "Consulta del dato reconocido frente al confirmado",
+   "ca": "CA05",
+   "enunciado": "Dado que se consulta un reconocimiento, cuando el sistema lo presenta, entonces muestra el motor y la versión que lo produjeron.",
+   "cp": "CP-HU-M04-02-05",
+   "modulo": "M04",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m04_02_ca05_motor_y_version",
+     "clase": "apps.reconocimiento.tests.test_reconocimiento",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M04-02",
+   "titulo_hu": "Consulta del dato reconocido frente al confirmado",
+   "ca": "CA06",
+   "enunciado": "Dado que una solicitud de consulta llega sin sesión válida, cuando el servidor la recibe, entonces la rechaza con código 401 sin devolver ningún dato del reconocimiento.",
+   "cp": "CP-HU-M04-02-06",
+   "modulo": "M04",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m04_02_ca06_sin_sesion_401",
+     "clase": "apps.reconocimiento.tests.test_reconocimiento",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M05-01",
+   "titulo_hu": "Detección y resolución de inconsistencias del ticket",
+   "ca": "CA01",
+   "enunciado": "Dado que los datos incumplen una regla bloqueante, cuando el sistema los valida, entonces señala el campo afectado con el mensaje literal de esa regla.",
+   "cp": "CP-HU-M05-01-01",
+   "modulo": "M05",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m05_01_ca01_la_bloqueante_senala_su_campo_con_el_mensaje_literal",
+     "clase": "apps.validacion.tests.test_reglas",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M05-01",
+   "titulo_hu": "Detección y resolución de inconsistencias del ticket",
+   "ca": "CA02",
+   "enunciado": "Dado que el peso neto queda fuera del rango de carga del vehículo, cuando el usuario intenta confirmar sin justificación, entonces el sistema rechaza la operación mostrando \"Debe indicar la justificación del peso fuera de rango\".",
+   "cp": "CP-HU-M05-01-02",
+   "modulo": "M05",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m05_01_ca02_peso_fuera_de_rango_sin_justificar",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M05-01",
+   "titulo_hu": "Detección y resolución de inconsistencias del ticket",
+   "ca": "CA03",
+   "enunciado": "Dado que el usuario escribe la justificación de una advertencia, cuando confirma el ingreso, entonces el sistema lo acepta y conserva la justificación junto al resultado de la regla.",
+   "cp": "CP-HU-M05-01-03",
+   "modulo": "M05",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m05_01_ca03_la_justificacion_queda_junto_al_resultado",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M05-01",
+   "titulo_hu": "Detección y resolución de inconsistencias del ticket",
+   "ca": "CA04",
+   "enunciado": "Dado que el usuario corrige un dato señalado, cuando el sistema vuelve a validar, entonces retira la alerta si la regla ya se cumple.",
+   "cp": "CP-HU-M05-01-04",
+   "modulo": "M05",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m05_01_ca04_corregido_el_dato_la_alerta_desaparece",
+     "clase": "apps.validacion.tests.test_reglas",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M05-01",
+   "titulo_hu": "Detección y resolución de inconsistencias del ticket",
+   "ca": "CA05",
+   "enunciado": "Dado que los datos incumplen varias reglas a la vez, cuando el sistema los valida, entonces informa todas las inconsistencias, no solo la primera.",
+   "cp": "CP-HU-M05-01-05",
+   "modulo": "M05",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m05_01_ca05_informa_todas_las_inconsistencias_no_solo_la_primera",
+     "clase": "apps.validacion.tests.test_reglas",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M05-01",
+   "titulo_hu": "Detección y resolución de inconsistencias del ticket",
+   "ca": "CA06",
+   "enunciado": "Dado que todos los datos cumplen las cinco reglas, cuando el sistema los valida, entonces no muestra alertas y habilita la confirmación.",
+   "cp": "CP-HU-M05-01-06",
+   "modulo": "M05",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m05_01_ca06_datos_correctos_no_generan_alertas",
+     "clase": "apps.validacion.tests.test_reglas",
+     "estado": "Aprobada"
+    },
+    {
+     "prueba": "test_hu_m05_01_ca06_datos_correctos_no_generan_alertas",
+     "clase": "apps.validacion.tests.test_reglas",
+     "estado": "Aprobada"
+    },
+    {
+     "prueba": "test_hu_m05_01_ca06_datos_correctos_no_generan_alertas",
+     "clase": "apps.validacion.tests.test_reglas",
+     "estado": "Aprobada"
+    },
+    {
+     "prueba": "test_hu_m05_01_ca06_datos_correctos_no_generan_alertas",
+     "clase": "apps.validacion.tests.test_reglas",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M05-01",
+   "titulo_hu": "Detección y resolución de inconsistencias del ticket",
+   "ca": "CA07",
+   "enunciado": "Dado que una petición llega sin pasar por el formulario, cuando el sistema la procesa, entonces aplica las mismas cinco reglas y la rechaza si incumple alguna bloqueante.",
+   "cp": "CP-HU-M05-01-07",
+   "modulo": "M05",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m05_01_ca07_peticion_directa_sin_formulario",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M05-01",
+   "titulo_hu": "Detección y resolución de inconsistencias del ticket",
+   "ca": "CA08",
+   "enunciado": "Dado que el ingreso se confirma, cuando el sistema lo persiste, entonces guarda el resultado de cada una de las cinco reglas y la justificación, si la hubo.",
+   "cp": "CP-HU-M05-01-08",
+   "modulo": "M05",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m05_01_ca08_se_guarda_el_resultado_de_las_cinco_reglas",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M05-01",
+   "titulo_hu": "Detección y resolución de inconsistencias del ticket",
+   "ca": "CA09",
+   "enunciado": "Dado que un campo requerido está vacío, cuando el sistema valida, entonces no lo señala como inconsistencia: la ausencia del dato la reclama el registro.",
+   "cp": "CP-HU-M05-01-09",
+   "modulo": "M05",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m05_01_ca09_un_campo_vacio_no_se_senala_como_inconsistencia",
+     "clase": "apps.validacion.tests.test_reglas",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M05-01",
+   "titulo_hu": "Detección y resolución de inconsistencias del ticket",
+   "ca": "CA10",
+   "enunciado": "Dado que ya existe un ingreso no anulado con la misma placa, fecha y peso bruto, cuando el usuario intenta confirmar sin justificación, entonces el sistema rechaza la operación mostrando \"Debe indicar la justificación del posible duplicado\".",
+   "cp": "CP-HU-M05-01-10",
+   "modulo": "M05",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m05_01_ca10_posible_duplicado_sin_justificar",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M05-01",
+   "titulo_hu": "Detección y resolución de inconsistencias del ticket",
+   "ca": "CA11",
+   "enunciado": "Dado que el vehículo todavía no tiene tara, cuando el sistema valida el registro, entonces omite V2 y V4, y las evalúa al registrarse el destare.",
+   "cp": "CP-HU-M05-01-11",
+   "modulo": "M05",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m05_01_ca11_v2_y_v4_se_evaluan_al_registrar_el_destare",
+     "clase": "apps.ingresos.tests.test_servicio",
+     "estado": "Aprobada"
+    },
+    {
+     "prueba": "test_hu_m05_01_ca11_sin_tara_se_omiten_v2_y_v4",
+     "clase": "apps.validacion.tests.test_reglas",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M05-01",
+   "titulo_hu": "Detección y resolución de inconsistencias del ticket",
+   "ca": "CA12",
+   "enunciado": "Dado que el ingreso se registra sin foto, cuando el usuario confirma, entonces el sistema aplica las cinco reglas sobre los datos ingresados y guarda su resultado igual que en un ingreso con foto.",
+   "cp": "CP-HU-M05-01-12",
+   "modulo": "M05",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m05_01_ca12_sin_foto_se_valida_y_se_guarda_igual",
+     "clase": "apps.ingresos.tests.test_api",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M05-01",
+   "titulo_hu": "Detección y resolución de inconsistencias del ticket",
+   "ca": "CA13",
+   "enunciado": "Dado que se corrige un ingreso ya registrado, cuando el sistema evalúa V1, entonces no lo compara consigo mismo y solo advierte un duplicado frente a otro ingreso no anulado.",
+   "cp": "CP-HU-M05-01-13",
+   "modulo": "M05",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m05_01_ca13_correccion_advierte_solo_frente_a_otro_ingreso",
+     "clase": "apps.validacion.tests.test_reglas",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-01",
+   "titulo_hu": "Gestión de lotes de proceso",
+   "ca": "CA01",
+   "enunciado": "Dado que el usuario indica el nombre, el tipo de mineral y la fecha de apertura, cuando crea el lote, entonces el sistema lo registra Abierto, le asigna un código y muestra \"Lote {nombre} abierto\".",
+   "cp": "CP-HU-M06-01-01",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_01_ca01_abrir_lote",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-01",
+   "titulo_hu": "Gestión de lotes de proceso",
+   "ca": "CA02",
+   "enunciado": "Dado que ya existe un lote con el mismo nombre, cuando el usuario intenta crearlo, entonces el sistema rechaza la operación mostrando \"Ya existe un lote con el nombre «{nombre}»\".",
+   "cp": "CP-HU-M06-01-02",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_01_ca02_nombre_duplicado",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-01",
+   "titulo_hu": "Gestión de lotes de proceso",
+   "ca": "CA03",
+   "enunciado": "Dado que la fecha de apertura es posterior a la fecha actual, cuando el usuario intenta crear el lote, entonces el sistema rechaza la operación mostrando \"La fecha de apertura no puede ser posterior a hoy\".",
+   "cp": "CP-HU-M06-01-03",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_01_ca03_apertura_futura",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-01",
+   "titulo_hu": "Gestión de lotes de proceso",
+   "ca": "CA04",
+   "enunciado": "Dado que un lote está Abierto, cuando el usuario le asigna ingresos Registrados de un tipo de mineral que está en la lista del lote, entonces el sistema los incorpora y muestra el total de ingresos y de toneladas del lote, y el de cada tipo de mineral.",
+   "cp": "CP-HU-M06-01-04",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_01_ca04_asignar_y_totales_por_mineral",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-01",
+   "titulo_hu": "Gestión de lotes de proceso",
+   "ca": "CA05",
+   "enunciado": "Dado que un ingreso es de un tipo de mineral que no está en la lista del lote, cuando el usuario abre la asignación, entonces el sistema no lo ofrece entre los ingresos del lote, sino en «Agregar de otro tipo de mineral», agrupado por su tipo de mineral.",
+   "cp": "CP-HU-M06-01-05",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_01_ca05_otro_mineral_se_ofrece_aparte",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-01",
+   "titulo_hu": "Gestión de lotes de proceso",
+   "ca": "CA06",
+   "enunciado": "Dado que un ingreso está anulado, cuando el usuario intenta asignarlo a un lote, entonces el sistema rechaza la operación mostrando \"No se puede asignar un ingreso anulado\".",
+   "cp": "CP-HU-M06-01-06",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_01_ca06_ingreso_anulado",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-01",
+   "titulo_hu": "Gestión de lotes de proceso",
+   "ca": "CA07",
+   "enunciado": "Dado que un ingreso está En proceso, cuando el usuario intenta asignarlo a un lote, entonces el sistema rechaza la operación mostrando \"El ingreso {codigo} está en proceso: falta el destare del vehículo\".",
+   "cp": "CP-HU-M06-01-07",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_01_ca07_ingreso_en_proceso",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-01",
+   "titulo_hu": "Gestión de lotes de proceso",
+   "ca": "CA08",
+   "enunciado": "Dado que un ingreso pertenece a otro lote cuyo mineral aún no pasó por zarandeo ni molienda, cuando el usuario lo asigna a este, entonces el sistema lo traslada y deja constancia del cambio en ambos lotes.",
+   "cp": "CP-HU-M06-01-08",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_01_ca08_traslado_con_constancia_en_ambos_lotes",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-01",
+   "titulo_hu": "Gestión de lotes de proceso",
+   "ca": "CA09",
+   "enunciado": "Dado que el mineral del ingreso ya pasó por zarandeo o molienda —en alguna parte del lote o, si es un ingreso tardío con secado propio, en alguna de sus partes—, cuando el usuario intenta retirarlo o trasladarlo a otro lote, entonces el sistema rechaza la operación mostrando \"El mineral del ingreso {codigo} ya pasó por zarandeo o molienda\".",
+   "cp": "CP-HU-M06-01-09",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_01_ca09_no_se_retira_tras_zarandeo",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-01",
+   "titulo_hu": "Gestión de lotes de proceso",
+   "ca": "CA10",
+   "enunciado": "Dado que un lote Abierto tiene al menos un ingreso, cuando el usuario inicia el recorrido, entonces el sistema registra la fecha de inicio, pasa el lote a En recorrido y muestra \"Recorrido del lote {nombre} iniciado\".",
+   "cp": "CP-HU-M06-01-10",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_01_ca10_iniciar_recorrido",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-01",
+   "titulo_hu": "Gestión de lotes de proceso",
+   "ca": "CA11",
+   "enunciado": "Dado que un lote no tiene ingresos, cuando el usuario intenta iniciar el recorrido, entonces el sistema rechaza la operación mostrando \"El lote no tiene ingresos asignados\".",
+   "cp": "CP-HU-M06-01-11",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_01_ca11_sin_ingresos_no_inicia",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-01",
+   "titulo_hu": "Gestión de lotes de proceso",
+   "ca": "CA12",
+   "enunciado": "Dado que el lote está En recorrido y su secado aún no se registró, cuando el usuario le agrega un ingreso, entonces el sistema lo incorpora como ingreso tardío que se seca junto con el resto del lote.",
+   "cp": "CP-HU-M06-01-12",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_01_ca12_tardio_antes_del_secado_se_seca_con_el_lote",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-01",
+   "titulo_hu": "Gestión de lotes de proceso",
+   "ca": "CA13",
+   "enunciado": "Dado que el lote está En recorrido y su secado ya se registró, cuando el usuario le agrega un ingreso, entonces el sistema lo incorpora como ingreso tardío con secado propio.",
+   "cp": "CP-HU-M06-01-13",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_01_ca13_tardio_despues_del_secado_tiene_secado_propio",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-01",
+   "titulo_hu": "Gestión de lotes de proceso",
+   "ca": "CA14",
+   "enunciado": "Dado que el usuario no seleccionó ningún ingreso, cuando intenta asignar, entonces el sistema rechaza la operación mostrando \"Seleccione al menos un ingreso\".",
+   "cp": "CP-HU-M06-01-14",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_01_ca14_sin_seleccion",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-01",
+   "titulo_hu": "Gestión de lotes de proceso",
+   "ca": "CA15",
+   "enunciado": "Dado que el usuario tiene rol de Supervisor de planta, cuando intenta abrir un lote, asignarle o retirarle ingresos o iniciar su recorrido, entonces el sistema rechaza la operación mostrando \"Acción no autorizada\".",
+   "cp": "CP-HU-M06-01-15",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_01_ca15_el_supervisor_no_compone_lotes",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-01",
+   "titulo_hu": "Gestión de lotes de proceso",
+   "ca": "CA16",
+   "enunciado": "Dado que el usuario consulta un lote, cuando el sistema lo muestra, entonces presenta su estado y su composición —los ingresos con su código, su fecha y su peso neto, con los tardíos señalados— y el total de toneladas.",
+   "cp": "CP-HU-M06-01-16",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_01_ca16_detalle_con_composicion_tardios_y_total",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-01",
+   "titulo_hu": "Gestión de lotes de proceso",
+   "ca": "CA17",
+   "enunciado": "Dado que el lote no está Cerrado, cuando el usuario elige «Agregar otro mineral» e indica un tipo de mineral del catálogo, entonces el sistema lo suma a la lista del lote, muestra su grupo sin ingresos y registra el cambio en auditoría.",
+   "cp": "CP-HU-M06-01-17",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_01_ca17_agregar_otro_mineral",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-01",
+   "titulo_hu": "Gestión de lotes de proceso",
+   "ca": "CA18",
+   "enunciado": "Dado que un tipo de mineral ya está en el lote, cuando el usuario intenta agregarlo de nuevo, entonces el sistema rechaza la operación mostrando \"El mineral {mineral} ya está en el lote\".",
+   "cp": "CP-HU-M06-01-18",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_01_ca18_mineral_repetido",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-01",
+   "titulo_hu": "Gestión de lotes de proceso",
+   "ca": "CA19",
+   "enunciado": "Dado que un tipo de mineral del lote tiene ingresos asignados, cuando el usuario intenta quitarlo, entonces el sistema rechaza la operación mostrando \"No se puede quitar {mineral}: tiene ingresos en el lote\".",
+   "cp": "CP-HU-M06-01-19",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_01_ca19_quitar_mineral_con_ingresos",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-01",
+   "titulo_hu": "Gestión de lotes de proceso",
+   "ca": "CA20",
+   "enunciado": "Dado que el usuario eligió ingresos de otro tipo de mineral, cuando intenta agregarlos sin indicar la autorización o el motivo, entonces el sistema rechaza la operación mostrando \"Indique quién autorizó o el motivo para unificar otro tipo de mineral\".",
+   "cp": "CP-HU-M06-01-20",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_01_ca20_otro_mineral_sin_autorizacion",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-01",
+   "titulo_hu": "Gestión de lotes de proceso",
+   "ca": "CA21",
+   "enunciado": "Dado que el usuario agrega un ingreso de otro tipo de mineral con su autorización, cuando el sistema lo incorpora, entonces suma ese mineral a la lista del lote, muestra el ingreso en su grupo marcado «Otro mineral» con la autorización, y registra ambos actos en auditoría.",
+   "cp": "CP-HU-M06-01-21",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_01_ca21_otro_mineral_con_autorizacion",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-01",
+   "titulo_hu": "Gestión de lotes de proceso",
+   "ca": "CA22",
+   "enunciado": "Dado que el lote está En recorrido y ninguna de sus partes registró zarandeo ni molienda, cuando el usuario retira un ingreso agregado por error, entonces el sistema lo devuelve a cancha sin lote, recalcula los totales del lote, conserva el secado ya registrado y registra el retiro en auditoría.",
+   "cp": "CP-HU-M06-01-22",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_01_ca22_retiro_en_recorrido_conserva_el_secado",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-01",
+   "titulo_hu": "Gestión de lotes de proceso",
+   "ca": "CA23",
+   "enunciado": "Dado que el lote está En recorrido y tiene un solo ingreso, cuando el usuario intenta retirarlo o trasladarlo, entonces el sistema rechaza la operación mostrando \"El lote {codigo} en recorrido debe conservar al menos un ingreso\".",
+   "cp": "CP-HU-M06-01-23",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_01_ca23_el_lote_en_recorrido_conserva_un_ingreso",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-02",
+   "titulo_hu": "Registro del paso de un lote por una etapa de su ruta",
+   "ca": "CA01",
+   "enunciado": "Dado que el lote está En recorrido y le corresponde la siguiente etapa de su ruta, cuando el usuario registra su paso indicando el momento, entonces el sistema lo registra y muestra \"Etapa {etapa} registrada para {nombre}\", con el nombre del lote o de la parte, que es como la planta identifica cada carga (RN-M06-14).",
+   "cp": "CP-HU-M06-02-01",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_02_ca01_secado_y_ruta",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-02",
+   "titulo_hu": "Registro del paso de un lote por una etapa de su ruta",
+   "ca": "CA02",
+   "enunciado": "Dado que el lote ya registró su secado y todavía no tiene ruta, cuando el usuario intenta registrar el paso siguiente sin elegirla, entonces el sistema rechaza la operación mostrando \"Elija qué etapa sigue después del secado\".",
+   "cp": "CP-HU-M06-02-02",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_02_ca02_elegir_la_ruta",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-02",
+   "titulo_hu": "Registro del paso de un lote por una etapa de su ruta",
+   "ca": "CA03",
+   "enunciado": "Dado que el lote no ha pasado por la etapa anterior de su ruta, cuando el usuario intenta registrar una etapa, entonces el sistema rechaza la operación mostrando \"El lote debe pasar primero por la etapa {etapa anterior}\".",
+   "cp": "CP-HU-M06-02-03",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_02_ca03_etapa_previa",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-02",
+   "titulo_hu": "Registro del paso de un lote por una etapa de su ruta",
+   "ca": "CA04",
+   "enunciado": "Dado que la etapa ya fue registrada para ese lote o esa parte, cuando el usuario intenta registrarla de nuevo, entonces el sistema rechaza la operación mostrando \"La etapa {etapa} ya fue registrada para {nombre}\".",
+   "cp": "CP-HU-M06-02-04",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_02_ca04_etapa_repetida",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-02",
+   "titulo_hu": "Registro del paso de un lote por una etapa de su ruta",
+   "ca": "CA05",
+   "enunciado": "Dado que el lote está Abierto, cuando el usuario intenta registrar una etapa, entonces el sistema rechaza la operación mostrando \"El lote debe iniciar su recorrido antes de registrar etapas\".",
+   "cp": "CP-HU-M06-02-05",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_02_ca05_lote_abierto",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-02",
+   "titulo_hu": "Registro del paso de un lote por una etapa de su ruta",
+   "ca": "CA06",
+   "enunciado": "Dado que la fecha indicada es posterior al momento del registro, cuando el usuario intenta guardar, entonces el sistema rechaza la operación mostrando \"La fecha de la etapa no puede ser posterior a la fecha actual\".",
+   "cp": "CP-HU-M06-02-06",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_02_ca06_fecha_futura",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-02",
+   "titulo_hu": "Registro del paso de un lote por una etapa de su ruta",
+   "ca": "CA07",
+   "enunciado": "Dado que la fecha indicada es anterior a la del paso por la etapa previa, cuando el usuario intenta guardar, entonces el sistema rechaza la operación mostrando \"La fecha de la etapa no puede ser anterior a la de la etapa {etapa anterior}\".",
+   "cp": "CP-HU-M06-02-07",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_02_ca07_fecha_anterior_a_la_etapa_previa",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-02",
+   "titulo_hu": "Registro del paso de un lote por una etapa de su ruta",
+   "ca": "CA08",
+   "enunciado": "Dado que la fecha de la primera etapa es anterior al inicio del recorrido, cuando el usuario intenta guardar, entonces el sistema rechaza la operación mostrando \"La fecha de la etapa no puede ser anterior al inicio del recorrido\".",
+   "cp": "CP-HU-M06-02-08",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_02_ca08_fecha_anterior_al_inicio",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-02",
+   "titulo_hu": "Registro del paso de un lote por una etapa de su ruta",
+   "ca": "CA09",
+   "enunciado": "Dado que el lote o la parte ya completó su ruta, cuando el usuario intenta registrar otra etapa, entonces el sistema rechaza la operación mostrando \"No hay etapas pendientes para este lote\".",
+   "cp": "CP-HU-M06-02-09",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_02_ca09_ruta_completa",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-02",
+   "titulo_hu": "Registro del paso de un lote por una etapa de su ruta",
+   "ca": "CA10",
+   "enunciado": "Dado que el usuario registra la molienda con horas de molino, cuando las horas no son mayores que cero, entonces el sistema rechaza la operación mostrando \"Las horas de molienda deben ser mayores que cero\"; si son válidas, muestra las toneladas por hora.",
+   "cp": "CP-HU-M06-02-10",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_02_ca10_horas_de_molienda",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-02",
+   "titulo_hu": "Registro del paso de un lote por una etapa de su ruta",
+   "ca": "CA11",
+   "enunciado": "Dado que el usuario registra el ensacado con una cantidad de bigbags, cuando guarda, entonces el sistema asocia los bigbags al lote o a la parte y estima el peso aproximado de cada uno a partir de las toneladas pendientes de ensacar.",
+   "cp": "CP-HU-M06-02-11",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_02_ca11_bigbags_al_ensacar",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-02",
+   "titulo_hu": "Registro del paso de un lote por una etapa de su ruta",
+   "ca": "CA12",
+   "enunciado": "Dado que todo lo registrado ya está ensacado, cuando el usuario asocia más bigbags sin recalcular, entonces el sistema rechaza la operación mostrando \"Lo registrado ya está ensacado: marque Recalcular e indique el peso de cada bigbag\".",
+   "cp": "CP-HU-M06-02-12",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_02_ca12_ya_ensacado_sin_recalcular",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-02",
+   "titulo_hu": "Registro del paso de un lote por una etapa de su ruta",
+   "ca": "CA13",
+   "enunciado": "Dado que el usuario intenta asociar bigbags a un lote o una parte que no registró su ensacado, cuando lo solicita, entonces el sistema lo rechaza mostrando \"Los bigbags se asocian al registrar el ensacado\".",
+   "cp": "CP-HU-M06-02-13",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_02_ca13_bigbags_sin_ensacado",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-02",
+   "titulo_hu": "Registro del paso de un lote por una etapa de su ruta",
+   "ca": "CA14",
+   "enunciado": "Dado que un ingreso tardío llegó después del secado del lote, cuando el usuario registra su secado propio, entonces el sistema lo registra aparte y sus porciones quedan a la espera de la ruta de las partes a las que se reparten.",
+   "cp": "CP-HU-M06-02-14",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_02_ca14_secado_propio_del_tardio",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-02",
+   "titulo_hu": "Registro del paso de un lote por una etapa de su ruta",
+   "ca": "CA15",
+   "enunciado": "Dado que el lote está Cerrado, cuando el usuario intenta registrar una etapa o asociar bigbags, entonces el sistema rechaza la operación mostrando \"El lote {codigo} ya fue cerrado\".",
+   "cp": "CP-HU-M06-02-15",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_02_ca15_lote_cerrado_no_registra",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-02",
+   "titulo_hu": "Registro del paso de un lote por una etapa de su ruta",
+   "ca": "CA16",
+   "enunciado": "Dado que el paso se registra, cuando concluye la operación, entonces el sistema guarda el usuario responsable y registra el evento en auditoría.",
+   "cp": "CP-HU-M06-02-16",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_02_ca16_paso_atribuido_y_auditado",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-03",
+   "titulo_hu": "Consulta de la trazabilidad de un ingreso",
+   "ca": "CA01",
+   "enunciado": "Dado que un ingreso pertenece a un lote con ruta decidida, cuando el usuario consulta su trazabilidad, entonces el sistema muestra las etapas de esa ruta señalando cuáles se completaron, con su fecha y su responsable.",
+   "cp": "CP-HU-M06-03-01",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_03_ca01_etapas_de_la_ruta_con_fecha_y_responsable",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-03",
+   "titulo_hu": "Consulta de la trazabilidad de un ingreso",
+   "ca": "CA02",
+   "enunciado": "Dado que un ingreso no está asignado a ningún lote, cuando el usuario consulta su trazabilidad, entonces el sistema indica que el ingreso aún no tiene lote y que no ha recorrido ninguna etapa.",
+   "cp": "CP-HU-M06-03-02",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_03_ca02_sin_lote",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-03",
+   "titulo_hu": "Consulta de la trazabilidad de un ingreso",
+   "ca": "CA03",
+   "enunciado": "Dado que el lote del ingreso completó todas las etapas de su ruta, cuando el usuario consulta su trazabilidad, entonces el sistema lo indica como proceso completo.",
+   "cp": "CP-HU-M06-03-03",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_03_ca03_proceso_completo_sin_contar_cuatro_etapas",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-03",
+   "titulo_hu": "Consulta de la trazabilidad de un ingreso",
+   "ca": "CA04",
+   "enunciado": "Dado que el usuario consulta la trazabilidad, cuando el sistema la presenta, entonces muestra cuántas etapas de la ruta del ingreso se han recorrido sobre el total de etapas de esa ruta.",
+   "cp": "CP-HU-M06-03-04",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_03_ca04_recorridas_sobre_el_total_de_la_ruta",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-03",
+   "titulo_hu": "Consulta de la trazabilidad de un ingreso",
+   "ca": "CA05",
+   "enunciado": "Dado que un ingreso fue anulado después de asignarse a un lote, cuando se consulta su trazabilidad, entonces el sistema la muestra señalando que el ingreso está anulado.",
+   "cp": "CP-HU-M06-03-05",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_03_ca05_anulado_despues_de_asignado",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-03",
+   "titulo_hu": "Consulta de la trazabilidad de un ingreso",
+   "ca": "CA06",
+   "enunciado": "Dado que el lote del ingreso se dividió en partes con rutas distintas, cuando se consulta su trazabilidad, entonces el sistema muestra cada parte con su ruta y calcula las etapas recorridas sobre la unión de las etapas de esas rutas.",
+   "cp": "CP-HU-M06-03-06",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_03_ca06_lote_dividido_sobre_la_union_de_rutas",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-03",
+   "titulo_hu": "Consulta de la trazabilidad de un ingreso",
+   "ca": "CA07",
+   "enunciado": "Dado que el lote registró el secado y todavía no tiene ruta, cuando se consulta la trazabilidad, entonces el sistema muestra el secado como recorrido e indica que la ruta está por decidir, sin calcular la proporción.",
+   "cp": "CP-HU-M06-03-07",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_03_ca07_ruta_por_decidir_sin_proporcion",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-03",
+   "titulo_hu": "Consulta de la trazabilidad de un ingreso",
+   "ca": "CA08",
+   "enunciado": "Dado que el lote del ingreso está Cerrado, cuando se consulta su trazabilidad, entonces el sistema muestra también su destino y la fecha del cierre.",
+   "cp": "CP-HU-M06-03-08",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_03_ca08_lote_cerrado_con_destino_y_fecha",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-04",
+   "titulo_hu": "División de un lote por fracciones",
+   "ca": "CA01",
+   "enunciado": "Dado que el usuario indica el nombre, la fracción y la ruta de cada parte y las fracciones suman la unidad, cuando confirma la división, entonces el sistema la registra y muestra \"Lote dividido en {n} partes\".",
+   "cp": "CP-HU-M06-04-01",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_04_ca01_division_en_tercios",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-04",
+   "titulo_hu": "División de un lote por fracciones",
+   "ca": "CA02",
+   "enunciado": "Dado que falta el nombre, la fracción o la ruta de alguna parte, cuando el usuario intenta confirmar, entonces el sistema rechaza la operación mostrando \"Debe completar los campos obligatorios de cada parte\".",
+   "cp": "CP-HU-M06-04-02",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_04_ca02_campos_de_cada_parte",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-04",
+   "titulo_hu": "División de un lote por fracciones",
+   "ca": "CA03",
+   "enunciado": "Dado que dos partes tienen el mismo nombre, cuando el usuario intenta confirmar, entonces el sistema rechaza la operación mostrando \"Cada parte debe tener un nombre distinto\".",
+   "cp": "CP-HU-M06-04-03",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_04_ca03_nombres_distintos",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-04",
+   "titulo_hu": "División de un lote por fracciones",
+   "ca": "CA04",
+   "enunciado": "Dado que las fracciones no suman la unidad, cuando el usuario intenta confirmar, entonces el sistema rechaza la operación mostrando \"Las fracciones suman {suma} y deben sumar la unidad\".",
+   "cp": "CP-HU-M06-04-04",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_04_ca04_fracciones_que_no_suman",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-04",
+   "titulo_hu": "División de un lote por fracciones",
+   "ca": "CA05",
+   "enunciado": "Dado que el usuario indica más de seis partes, cuando intenta confirmar, entonces el sistema rechaza la operación mostrando \"Puede dividir el lote en seis partes como máximo\".",
+   "cp": "CP-HU-M06-04-05",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_04_ca05_mas_de_seis_partes",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-04",
+   "titulo_hu": "División de un lote por fracciones",
+   "ca": "CA06",
+   "enunciado": "Dado que el lote ya fue dividido, cuando el usuario intenta dividirlo de nuevo, entonces el sistema rechaza la operación mostrando \"El lote ya fue dividido\".",
+   "cp": "CP-HU-M06-04-06",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_04_ca06_ya_dividido",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-04",
+   "titulo_hu": "División de un lote por fracciones",
+   "ca": "CA07",
+   "enunciado": "Dado que alguna parte del lote ya avanzó por su ruta, cuando el usuario intenta dividirlo, entonces el sistema rechaza la operación mostrando \"No se puede dividir: el lote ya avanzó por su ruta\".",
+   "cp": "CP-HU-M06-04-07",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_04_ca07_ya_avanzo_por_su_ruta",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-04",
+   "titulo_hu": "División de un lote por fracciones",
+   "ca": "CA08",
+   "enunciado": "Dado que el lote se dividió, cuando el usuario consulta las partes, entonces el sistema muestra para cada una su fracción, su ruta y sus toneladas aproximadas, señaladas como estimación.",
+   "cp": "CP-HU-M06-04-08",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_04_ca08_partes_con_estimacion",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-04",
+   "titulo_hu": "División de un lote por fracciones",
+   "ca": "CA09",
+   "enunciado": "Dado que llega un ingreso tardío a un lote dividido, cuando el usuario lo reparte, entonces el sistema propone las fracciones del lote, permite editarlas y rechaza el reparto si no suman la unidad, mostrando \"Las fracciones del reparto suman {suma} y deben sumar la unidad\".",
+   "cp": "CP-HU-M06-04-09",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_04_ca09_reparto_del_tardio",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-04",
+   "titulo_hu": "División de un lote por fracciones",
+   "ca": "CA10",
+   "enunciado": "Dado que el usuario tiene rol de Supervisor de planta, cuando intenta dividir un lote, entonces el sistema rechaza la operación mostrando \"Acción no autorizada\".",
+   "cp": "CP-HU-M06-04-10",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_04_ca10_el_supervisor_no_divide",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-05",
+   "titulo_hu": "Cierre del lote con su destino",
+   "ca": "CA01",
+   "enunciado": "Dado que todo el mineral del lote está ensacado y el administrador indica el destino, cuando confirma el cierre, entonces el sistema cierra el lote, registra la fecha y el responsable, y muestra \"Lote {nombre} cerrado con destino {destino}\".",
+   "cp": "CP-HU-M06-05-01",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_05_ca01_cierre_con_destino",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-05",
+   "titulo_hu": "Cierre del lote con su destino",
+   "ca": "CA02",
+   "enunciado": "Dado que el lote tiene etapas pendientes, cuando el administrador intenta cerrarlo, entonces el sistema rechaza la operación mostrando \"Todavía no se puede cerrar el lote. Pendiente: {pendientes}\", con la lista de lo que falta.",
+   "cp": "CP-HU-M06-05-02",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_05_ca02_pendientes",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-05",
+   "titulo_hu": "Cierre del lote con su destino",
+   "ca": "CA03",
+   "enunciado": "Dado que el administrador no indica el destino, cuando intenta cerrar el lote, entonces el sistema rechaza la operación mostrando \"Debe indicar el destino del lote\".",
+   "cp": "CP-HU-M06-05-03",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_05_ca03_sin_destino",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-05",
+   "titulo_hu": "Cierre del lote con su destino",
+   "ca": "CA04",
+   "enunciado": "Dado que el lote ya está Cerrado, cuando se intenta cerrarlo de nuevo, entonces el sistema rechaza la operación mostrando \"El lote ya fue cerrado\".",
+   "cp": "CP-HU-M06-05-04",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_05_ca04_ya_cerrado",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-05",
+   "titulo_hu": "Cierre del lote con su destino",
+   "ca": "CA05",
+   "enunciado": "Dado que el usuario tiene rol de Administrativo o de Supervisor de planta, cuando intenta cerrar un lote, entonces el sistema rechaza la operación mostrando \"Acción no autorizada\".",
+   "cp": "CP-HU-M06-05-05",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_05_ca05_solo_el_administrador_cierra",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    },
+    {
+     "prueba": "test_hu_m06_05_ca05_solo_el_administrador_cierra",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-05",
+   "titulo_hu": "Cierre del lote con su destino",
+   "ca": "CA06",
+   "enunciado": "Dado que el administrador va a cerrar un lote, cuando el sistema presenta la confirmación, entonces muestra el resumen del proceso, con la diferencia entre lo ensacado y lo registrado señalada como estimación.",
+   "cp": "CP-HU-M06-05-06",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_05_ca06_resumen_con_estimacion",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-05",
+   "titulo_hu": "Cierre del lote con su destino",
+   "ca": "CA07",
+   "enunciado": "Dado que el lote está Cerrado, cuando alguien intenta agregarle ingresos, registrar etapas o asociar bigbags, entonces el sistema rechaza la operación mostrando \"El lote {codigo} ya fue cerrado\".",
+   "cp": "CP-HU-M06-05-07",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_05_ca07_cerrado_no_admite_ingresos",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M06-05",
+   "titulo_hu": "Cierre del lote con su destino",
+   "ca": "CA08",
+   "enunciado": "Dado que el cierre se persiste, cuando concluye la operación, entonces el sistema registra en auditoría el destino, el resumen y el usuario responsable.",
+   "cp": "CP-HU-M06-05-08",
+   "modulo": "M06",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m06_05_ca08_cierre_auditado_con_destino_y_resumen",
+     "clase": "apps.trazabilidad.tests.test_lotes",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-01",
+   "titulo_hu": "Consulta de un ingreso por placa y fecha con su respaldo",
+   "ca": "CA01",
+   "enunciado": "Dado que el usuario indica una placa y una fecha, cuando ejecuta la consulta, entonces el sistema muestra los ingresos de ese vehículo en esa fecha, ordenados del más reciente al más antiguo.",
+   "cp": "CP-HU-M07-01-01",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_01_ca01_placa_y_fecha_del_mas_reciente",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-01",
+   "titulo_hu": "Consulta de un ingreso por placa y fecha con su respaldo",
+   "ca": "CA02",
+   "enunciado": "Dado que el usuario indica solo parte de la placa, cuando ejecuta la consulta, entonces el sistema muestra los ingresos de todos los vehículos cuya placa contenga ese texto.",
+   "cp": "CP-HU-M07-01-02",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_01_ca02_placa_parcial",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-01",
+   "titulo_hu": "Consulta de un ingreso por placa y fecha con su respaldo",
+   "ca": "CA03",
+   "enunciado": "Dado que el usuario abre un resultado, cuando el sistema muestra el detalle, entonces presenta la imagen del ticket junto a los datos registrados, y permite ampliarla.",
+   "cp": "CP-HU-M07-01-03",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_01_ca03_el_detalle_presenta_la_imagen",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-01",
+   "titulo_hu": "Consulta de un ingreso por placa y fecha con su respaldo",
+   "ca": "CA04",
+   "enunciado": "Dado que no existen ingresos para esos criterios, cuando se ejecuta la consulta, entonces el sistema muestra \"No se encontraron ingresos con los criterios indicados\".",
+   "cp": "CP-HU-M07-01-04",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_01_ca04_sin_resultados",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-01",
+   "titulo_hu": "Consulta de un ingreso por placa y fecha con su respaldo",
+   "ca": "CA05",
+   "enunciado": "Dado que uno de los resultados corresponde a un ingreso anulado, cuando se muestran los resultados, entonces el sistema lo incluye señalado como anulado y con su motivo.",
+   "cp": "CP-HU-M07-01-05",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_01_ca05_el_anulado_aparece_con_su_motivo",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-01",
+   "titulo_hu": "Consulta de un ingreso por placa y fecha con su respaldo",
+   "ca": "CA06",
+   "enunciado": "Dado que el usuario no indica ningún criterio, cuando intenta ejecutar la consulta, entonces el sistema rechaza la operación mostrando \"Debe indicar al menos la placa o la fecha\".",
+   "cp": "CP-HU-M07-01-06",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_01_ca06_sin_criterios",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-01",
+   "titulo_hu": "Consulta de un ingreso por placa y fecha con su respaldo",
+   "ca": "CA07",
+   "enunciado": "Dado que un ingreso se registró sin imagen recuperable, cuando se abre su detalle, entonces el sistema muestra los datos e indica que el respaldo no está disponible.",
+   "cp": "CP-HU-M07-01-07",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_01_ca07_respaldo_no_disponible",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-01",
+   "titulo_hu": "Consulta de un ingreso por placa y fecha con su respaldo",
+   "ca": "CA08",
+   "enunciado": "Dado que uno de los resultados corresponde a un ingreso En proceso, cuando se muestran los resultados, entonces el sistema lo incluye señalado como En proceso, con su peso bruto y con el peso neto indicado como pendiente del destare.",
+   "cp": "CP-HU-M07-01-08",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_01_ca08_en_proceso_con_neto_pendiente",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-01",
+   "titulo_hu": "Consulta de un ingreso por placa y fecha con su respaldo",
+   "ca": "CA09",
+   "enunciado": "Dado que el ingreso se registró sin foto, cuando se abre su resultado, entonces el sistema muestra los datos, indica que no tiene respaldo fotográfico y presenta el motivo, en lugar de la imagen.",
+   "cp": "CP-HU-M07-01-09",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_01_ca09_sin_foto_con_su_motivo",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-01",
+   "titulo_hu": "Consulta de un ingreso por placa y fecha con su respaldo",
+   "ca": "CA10",
+   "enunciado": "Dado que el ingreso pertenece a un lote, cuando se muestra el resultado, entonces el sistema presenta el lote, su estado y el recorrido por las etapas de su ruta.",
+   "cp": "CP-HU-M07-01-10",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_01_ca10_lote_y_recorrido",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-01",
+   "titulo_hu": "Consulta de un ingreso por placa y fecha con su respaldo",
+   "ca": "CA11",
+   "enunciado": "Dado que el ingreso aún no tiene lote, cuando se muestra el resultado, entonces el sistema indica que el mineral espera en cancha y que no ha recorrido ninguna etapa.",
+   "cp": "CP-HU-M07-01-11",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_01_ca11_sin_lote_espera_en_cancha",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-01",
+   "titulo_hu": "Consulta de un ingreso por placa y fecha con su respaldo",
+   "ca": "CA12",
+   "enunciado": "Dado que el rango de fechas indicado es inverso, cuando el usuario ejecuta la consulta, entonces el sistema rechaza la operación mostrando \"La fecha inicial no puede ser posterior a la fecha final\".",
+   "cp": "CP-HU-M07-01-12",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_01_ca12_rango_inverso",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-02",
+   "titulo_hu": "Listado y detalle de ingresos",
+   "ca": "CA01",
+   "enunciado": "Dado que el usuario indica un rango de fechas, cuando ejecuta el listado, entonces el sistema muestra los ingresos de ese periodo, paginados y ordenados por fecha descendente.",
+   "cp": "CP-HU-M07-02-01",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_02_ca01_rango_paginado_y_descendente",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-02",
+   "titulo_hu": "Listado y detalle de ingresos",
+   "ca": "CA02",
+   "enunciado": "Dado que el usuario combina varios filtros, cuando ejecuta el listado, entonces el sistema muestra solo los ingresos que cumplen todos ellos.",
+   "cp": "CP-HU-M07-02-02",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_02_ca02_filtros_combinados",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-02",
+   "titulo_hu": "Listado y detalle de ingresos",
+   "ca": "CA03",
+   "enunciado": "Dado que el usuario ejecuta un listado, cuando el sistema muestra los resultados, entonces presenta el número de ingresos y la suma de toneladas del conjunto filtrado, excluyendo de esa suma los anulados y los que están En proceso.",
+   "cp": "CP-HU-M07-02-03",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_02_ca03_totales_solo_de_registrados",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-02",
+   "titulo_hu": "Listado y detalle de ingresos",
+   "ca": "CA04",
+   "enunciado": "Dado que el usuario abre el detalle de un ingreso, cuando el sistema lo muestra, entonces presenta los datos del ticket, la imagen, las tres marcas de tiempo como valores distintos, el usuario que registró, el estado, la tara aplicada y el peso neto calculado.",
+   "cp": "CP-HU-M07-02-04",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_02_ca04_detalle_con_marcas_usuario_estado_tara_y_neto",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-02",
+   "titulo_hu": "Listado y detalle de ingresos",
+   "ca": "CA05",
+   "enunciado": "Dado que un ingreso tiene reconocimiento, validaciones o trazabilidad asociados, cuando se abre su detalle, entonces el sistema los presenta en su bloque correspondiente.",
+   "cp": "CP-HU-M07-02-05",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_02_ca05_bloques_presentes",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-02",
+   "titulo_hu": "Listado y detalle de ingresos",
+   "ca": "CA06",
+   "enunciado": "Dado que un ingreso no tiene alguno de esos elementos, cuando se abre su detalle, entonces el sistema indica su ausencia en lugar de omitir el bloque.",
+   "cp": "CP-HU-M07-02-06",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_02_ca06_bloques_ausentes_se_indican",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-02",
+   "titulo_hu": "Listado y detalle de ingresos",
+   "ca": "CA07",
+   "enunciado": "Dado que el rango de fechas indicado es inverso, cuando el usuario ejecuta el listado, entonces el sistema rechaza la operación mostrando \"La fecha inicial no puede ser posterior a la fecha final\".",
+   "cp": "CP-HU-M07-02-07",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_02_ca07_rango_inverso",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-02",
+   "titulo_hu": "Listado y detalle de ingresos",
+   "ca": "CA08",
+   "enunciado": "Dado que el usuario abre el listado sin indicar fechas, cuando el sistema lo presenta, entonces muestra los ingresos del mes en curso hasta la fecha actual.",
+   "cp": "CP-HU-M07-02-08",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_02_ca08_sin_fechas_el_mes_en_curso",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-02",
+   "titulo_hu": "Listado y detalle de ingresos",
+   "ca": "CA09",
+   "enunciado": "Dado que un ingreso del listado se registró sin foto, cuando se muestran los resultados, entonces el sistema lo señala como sin respaldo fotográfico sin necesidad de abrir el detalle.",
+   "cp": "CP-HU-M07-02-09",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_02_ca09_sin_foto_se_senala_en_la_lista",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-02",
+   "titulo_hu": "Listado y detalle de ingresos",
+   "ca": "CA10",
+   "enunciado": "Dado que el usuario escribe parte de una placa o de un código, cuando ejecuta la búsqueda, entonces el sistema muestra los ingresos cuya placa o cuyo código lo contienen.",
+   "cp": "CP-HU-M07-02-10",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_02_ca10_busqueda_por_parte_de_placa_o_codigo",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-02",
+   "titulo_hu": "Listado y detalle de ingresos",
+   "ca": "CA11",
+   "enunciado": "Dado que no hay ingresos con los filtros indicados, cuando se ejecuta el listado, entonces el sistema muestra \"No hay ingresos con estos filtros\".",
+   "cp": "CP-HU-M07-02-11",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_02_ca11_listado_sin_resultados",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-02",
+   "titulo_hu": "Listado y detalle de ingresos",
+   "ca": "CA12",
+   "enunciado": "Dado que el usuario abre la pestaña de historial del detalle, cuando el sistema la presenta, entonces muestra los eventos del ingreso en orden cronológico (HU-M09-02).",
+   "cp": "CP-HU-M07-02-12",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_02_ca12_historial_cronologico",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-02",
+   "titulo_hu": "Listado y detalle de ingresos",
+   "ca": "CA13",
+   "enunciado": "Dado que el usuario es Administrativo o Administrador y el listado tiene resultados, cuando elige exportar, entonces el sistema genera un archivo CSV con todos los ingresos del conjunto filtrado, sin limitarse a la página visible, y registra la exportación en auditoría con el número de ingresos.",
+   "cp": "CP-HU-M07-02-13",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_02_ca13_exportar_el_conjunto_completo",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-02",
+   "titulo_hu": "Listado y detalle de ingresos",
+   "ca": "CA14",
+   "enunciado": "Dado que el conjunto filtrado no tiene ingresos, cuando el usuario intenta exportarlo, entonces el sistema rechaza la operación mostrando \"No hay ingresos para exportar\".",
+   "cp": "CP-HU-M07-02-14",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_02_ca14_nada_que_exportar",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-02",
+   "titulo_hu": "Listado y detalle de ingresos",
+   "ca": "CA15",
+   "enunciado": "Dado que el usuario tiene rol de Supervisor de planta, cuando intenta exportar el listado, entonces el sistema rechaza la operación mostrando \"Acción no autorizada\".",
+   "cp": "CP-HU-M07-02-15",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_02_ca15_el_supervisor_no_exporta",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-02",
+   "titulo_hu": "Listado y detalle de ingresos",
+   "ca": "CA16",
+   "enunciado": "Dado que el usuario escribe en la búsqueda de la cabecera el código de un ingreso, completo o sus dígitos finales, cuando la ejecuta, entonces el sistema abre el detalle de ese ingreso.",
+   "cp": "CP-HU-M07-02-16",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_02_ca16_cabecera_por_codigo_o_digitos_finales",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-02",
+   "titulo_hu": "Listado y detalle de ingresos",
+   "ca": "CA17",
+   "enunciado": "Dado que lo escrito en la búsqueda de la cabecera no corresponde a ningún código, cuando el usuario la ejecuta, entonces el sistema lleva a la consulta por placa y fecha con ese texto como placa (HU-M07-01).",
+   "cp": "CP-HU-M07-02-17",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_02_ca17_cabecera_sin_codigo_es_placa",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-03",
+   "titulo_hu": "Calendario de llegadas",
+   "ca": "CA01",
+   "enunciado": "Dado que el usuario abre el calendario, cuando el sistema lo presenta, entonces muestra el mes en curso con el número de ingresos y las toneladas netas de cada día.",
+   "cp": "CP-HU-M07-03-01",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_03_ca01_mes_en_curso_por_dia",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-03",
+   "titulo_hu": "Calendario de llegadas",
+   "ca": "CA02",
+   "enunciado": "Dado que un día tiene ingresos anulados, cuando se muestra el calendario, entonces el sistema no los cuenta ni los suma, y marca el día como con anulados.",
+   "cp": "CP-HU-M07-03-02",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_03_ca02_anulados_no_cuentan_y_marcan",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-03",
+   "titulo_hu": "Calendario de llegadas",
+   "ca": "CA03",
+   "enunciado": "Dado que un día tiene ingresos En proceso, cuando se muestra el calendario, entonces el sistema los cuenta como llegadas, no suma su peso y marca el día como con ingresos en proceso.",
+   "cp": "CP-HU-M07-03-03",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_03_ca03_en_proceso_cuenta_sin_sumar",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-03",
+   "titulo_hu": "Calendario de llegadas",
+   "ca": "CA04",
+   "enunciado": "Dado que el usuario elige un día, cuando el sistema lo presenta, entonces lista sus ingresos con la hora del pesaje, la placa, el código, el tipo de mineral, el peso neto y el estado.",
+   "cp": "CP-HU-M07-03-04",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_03_ca04_lista_del_dia",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-03",
+   "titulo_hu": "Calendario de llegadas",
+   "ca": "CA05",
+   "enunciado": "Dado que el día elegido no tiene ingresos, cuando el sistema lo presenta, entonces muestra \"No llegaron volquetes este día\".",
+   "cp": "CP-HU-M07-03-05",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_03_ca05_dia_sin_llegadas",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-03",
+   "titulo_hu": "Calendario de llegadas",
+   "ca": "CA06",
+   "enunciado": "Dado que el usuario navega a otro mes, cuando el sistema lo presenta, entonces recalcula los días y el resumen del mes con el mismo criterio.",
+   "cp": "CP-HU-M07-03-06",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_03_ca06_otro_mes_con_el_mismo_criterio",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-03",
+   "titulo_hu": "Calendario de llegadas",
+   "ca": "CA07",
+   "enunciado": "Dado que el usuario elige un ingreso de la lista del día, cuando lo abre, entonces el sistema muestra su detalle completo (HU-M07-02).",
+   "cp": "CP-HU-M07-03-07",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_03_ca07_del_dia_al_detalle",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-03",
+   "titulo_hu": "Calendario de llegadas",
+   "ca": "CA08",
+   "enunciado": "Dado que se calcula el total de toneladas de un mes en el calendario, cuando se compara con el consolidado de ese mes, entonces ambos coinciden.",
+   "cp": "CP-HU-M07-03-08",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_03_ca08_el_calendario_coincide_con_el_consolidado",
+     "clase": "apps.consolidacion.tests.test_consolidacion",
+     "estado": "Aprobada"
+    },
+    {
+     "prueba": "test_hu_m07_03_ca08_el_mes_coincide_con_los_computables",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-04",
+   "titulo_hu": "Resumen del día y avisos de pendientes",
+   "ca": "CA01",
+   "enunciado": "Dado que el usuario inicia sesión, cuando se carga la pantalla de inicio, entonces el sistema muestra los ingresos de hoy sin los anulados, las toneladas netas de hoy, los ingresos pendientes de destare y los lotes en proceso.",
+   "cp": "CP-HU-M07-04-01",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_04_ca01_cifras_del_dia",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-04",
+   "titulo_hu": "Resumen del día y avisos de pendientes",
+   "ca": "CA02",
+   "enunciado": "Dado que hoy hay ingresos En proceso, cuando se muestran las toneladas netas del día, entonces el sistema no suma su peso e indica \"Sin contar {n} en proceso\".",
+   "cp": "CP-HU-M07-04-02",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_04_ca02_sin_contar_en_proceso",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-04",
+   "titulo_hu": "Resumen del día y avisos de pendientes",
+   "ca": "CA03",
+   "enunciado": "Dado que aún no se registró ningún ingreso hoy, cuando se carga la pantalla de inicio, entonces el sistema muestra cero ingresos y la indicación \"Aún no hay ingresos hoy\".",
+   "cp": "CP-HU-M07-04-03",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_04_ca03_aun_no_hay_ingresos_hoy",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-04",
+   "titulo_hu": "Resumen del día y avisos de pendientes",
+   "ca": "CA04",
+   "enunciado": "Dado que se presentan las toneladas de los últimos siete días, cuando se compara la suma de un día con la del calendario para ese día, entonces ambas coinciden.",
+   "cp": "CP-HU-M07-04-04",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_04_ca04_siete_dias_como_el_calendario",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-04",
+   "titulo_hu": "Resumen del día y avisos de pendientes",
+   "ca": "CA05",
+   "enunciado": "Dado que el usuario elige uno de los últimos ingresos, cuando lo abre, entonces el sistema muestra su detalle completo (HU-M07-02).",
+   "cp": "CP-HU-M07-04-05",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_04_ca05_ultimos_ingresos_al_detalle",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-04",
+   "titulo_hu": "Resumen del día y avisos de pendientes",
+   "ca": "CA06",
+   "enunciado": "Dado que hay ingresos pendientes de destare, cuando el usuario abre los avisos, entonces el sistema muestra uno por ingreso, con la placa y el peso bruto, y lleva al registro del destare.",
+   "cp": "CP-HU-M07-04-06",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_04_ca06_aviso_por_ingreso_sin_destare",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-04",
+   "titulo_hu": "Resumen del día y avisos de pendientes",
+   "ca": "CA07",
+   "enunciado": "Dado que el usuario es Administrador y un lote tiene todo su mineral ensacado, cuando abre los avisos, entonces el sistema le indica que el lote está listo para cerrar con su destino y lleva a su cierre.",
+   "cp": "CP-HU-M07-04-07",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_04_ca07_lote_listo_para_cerrar_para_el_administrador",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-04",
+   "titulo_hu": "Resumen del día y avisos de pendientes",
+   "ca": "CA08",
+   "enunciado": "Dado que el usuario es Supervisor de planta, cuando abre los avisos, entonces el sistema no le muestra los lotes listos para cerrar ni los ingresos sin lote, porque no son operaciones de su rol.",
+   "cp": "CP-HU-M07-04-08",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_04_ca08_el_supervisor_no_ve_cierre_ni_sin_lote",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-04",
+   "titulo_hu": "Resumen del día y avisos de pendientes",
+   "ca": "CA09",
+   "enunciado": "Dado que no hay nada pendiente para el rol del usuario, cuando abre los avisos, entonces el sistema muestra \"No hay nada pendiente\".",
+   "cp": "CP-HU-M07-04-09",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_04_ca09_nada_pendiente",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-04",
+   "titulo_hu": "Resumen del día y avisos de pendientes",
+   "ca": "CA10",
+   "enunciado": "Dado que se registra el destare que originó un aviso, cuando el usuario vuelve a abrir los avisos, entonces ese aviso ya no aparece.",
+   "cp": "CP-HU-M07-04-10",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_04_ca10_el_aviso_desaparece_con_el_destare",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M07-04",
+   "titulo_hu": "Resumen del día y avisos de pendientes",
+   "ca": "CA11",
+   "enunciado": "Dado que el rol del usuario no tiene acceso a la pantalla de una cifra, cuando se muestra el resumen, entonces el sistema presenta la cifra sin enlace a esa pantalla.",
+   "cp": "CP-HU-M07-04-11",
+   "modulo": "M07",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m07_04_ca11_cifra_sin_enlace_si_el_rol_no_accede",
+     "clase": "apps.consulta.tests.test_consulta",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M08-01",
+   "titulo_hu": "Total acumulado mensual por tipo de mineral",
+   "ca": "CA01",
+   "enunciado": "Dado que el usuario indica un mes y un año con ingresos registrados, cuando solicita la consolidación, entonces el sistema muestra el total de toneladas por cada tipo de mineral que tuvo ingresos en ese periodo.",
+   "cp": "CP-HU-M08-01-01",
+   "modulo": "M08",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m08_01_ca01_total_por_tipo_de_mineral",
+     "clase": "apps.consolidacion.tests.test_consolidacion",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M08-01",
+   "titulo_hu": "Total acumulado mensual por tipo de mineral",
+   "ca": "CA02",
+   "enunciado": "Dado que un ingreso del periodo está anulado, cuando se calcula el total, entonces el sistema no lo incluye en la suma ni en el conteo.",
+   "cp": "CP-HU-M08-01-02",
+   "modulo": "M08",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m08_01_ca02_el_anulado_no_suma_ni_cuenta",
+     "clase": "apps.consolidacion.tests.test_consolidacion",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M08-01",
+   "titulo_hu": "Total acumulado mensual por tipo de mineral",
+   "ca": "CA03",
+   "enunciado": "Dado que el mes indicado no tiene ningún ingreso, cuando se solicita la consolidación, entonces el sistema muestra \"No hay ingresos registrados para el periodo indicado\".",
+   "cp": "CP-HU-M08-01-03",
+   "modulo": "M08",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m08_01_ca03_mes_sin_ingresos",
+     "clase": "apps.consolidacion.tests.test_consolidacion",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M08-01",
+   "titulo_hu": "Total acumulado mensual por tipo de mineral",
+   "ca": "CA04",
+   "enunciado": "Dado que el usuario indica un periodo futuro, cuando solicita la consolidación, entonces el sistema rechaza la operación mostrando \"No se puede consolidar un periodo futuro\".",
+   "cp": "CP-HU-M08-01-04",
+   "modulo": "M08",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m08_01_ca04_periodo_futuro",
+     "clase": "apps.consolidacion.tests.test_consolidacion",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M08-01",
+   "titulo_hu": "Total acumulado mensual por tipo de mineral",
+   "ca": "CA05",
+   "enunciado": "Dado que se corrige el peso bruto de un ingreso ya consolidado en un cálculo anterior, y con él su peso neto, cuando se vuelve a solicitar la consolidación de ese mismo periodo, entonces el sistema devuelve el total actualizado con la corrección.",
+   "cp": "CP-HU-M08-01-05",
+   "modulo": "M08",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m08_01_ca05_la_correccion_se_refleja",
+     "clase": "apps.consolidacion.tests.test_consolidacion",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M08-01",
+   "titulo_hu": "Total acumulado mensual por tipo de mineral",
+   "ca": "CA06",
+   "enunciado": "Dado que el usuario tiene rol de Supervisor de planta, cuando intenta solicitar la consolidación, entonces el sistema rechaza la operación mostrando \"Acción no autorizada\".",
+   "cp": "CP-HU-M08-01-06",
+   "modulo": "M08",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m08_01_ca06_el_supervisor_no_consolida",
+     "clase": "apps.consolidacion.tests.test_consolidacion",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M08-01",
+   "titulo_hu": "Total acumulado mensual por tipo de mineral",
+   "ca": "CA07",
+   "enunciado": "Dado que un ingreso del periodo está En proceso, cuando se calcula el total, entonces el sistema no lo incluye en la suma ni en el conteo y muestra \"Hay {n} ingresos en proceso en el periodo, pendientes del destare\".",
+   "cp": "CP-HU-M08-01-07",
+   "modulo": "M08",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m08_01_ca07_en_proceso_no_suma_y_se_avisa",
+     "clase": "apps.consolidacion.tests.test_consolidacion",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M08-01",
+   "titulo_hu": "Total acumulado mensual por tipo de mineral",
+   "ca": "CA08",
+   "enunciado": "Dado que un ingreso Registrado del periodo se registró sin respaldo fotográfico, cuando se calcula el total, entonces el sistema lo incluye en la suma y en el conteo como cualquier otro ingreso Registrado.",
+   "cp": "CP-HU-M08-01-08",
+   "modulo": "M08",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m08_01_ca08_el_sin_foto_suma",
+     "clase": "apps.consolidacion.tests.test_consolidacion",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M08-01",
+   "titulo_hu": "Total acumulado mensual por tipo de mineral",
+   "ca": "CA09",
+   "enunciado": "Dado que el usuario consolida el mes en curso, cuando el sistema muestra el resultado, entonces indica que el total es al corte del día de la consulta.",
+   "cp": "CP-HU-M08-01-09",
+   "modulo": "M08",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m08_01_ca09_mes_en_curso_al_corte",
+     "clase": "apps.consolidacion.tests.test_consolidacion",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M08-01",
+   "titulo_hu": "Total acumulado mensual por tipo de mineral",
+   "ca": "CA10",
+   "enunciado": "Dado que un lote que reúne ingresos del periodo se divide o se cierra con su destino, cuando se vuelve a solicitar la consolidación de ese periodo, entonces el total no cambia.",
+   "cp": "CP-HU-M08-01-10",
+   "modulo": "M08",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m08_01_ca10_el_lote_no_cambia_el_total",
+     "clase": "apps.consolidacion.tests.test_consolidacion",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M08-02",
+   "titulo_hu": "Exportación del total acumulado mensual",
+   "ca": "CA01",
+   "enunciado": "Dado que el usuario solicita exportar un periodo con ingresos, cuando el sistema genera el archivo, entonces lo entrega con el total por tipo de mineral y el número de ingresos de cada uno.",
+   "cp": "CP-HU-M08-02-01",
+   "modulo": "M08",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m08_02_ca01_archivo_con_total_y_numero_por_tipo",
+     "clase": "apps.consolidacion.tests.test_consolidacion",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M08-02",
+   "titulo_hu": "Exportación del total acumulado mensual",
+   "ca": "CA02",
+   "enunciado": "Dado que el usuario solicita exportar un periodo sin ingresos, cuando el sistema procesa la solicitud, entonces rechaza la operación mostrando \"No hay ingresos registrados para el periodo indicado\".",
+   "cp": "CP-HU-M08-02-02",
+   "modulo": "M08",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m08_02_ca02_exportar_un_periodo_sin_ingresos",
+     "clase": "apps.consolidacion.tests.test_consolidacion",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M08-02",
+   "titulo_hu": "Exportación del total acumulado mensual",
+   "ca": "CA03",
+   "enunciado": "Dado que se genera el archivo, cuando el usuario lo abre, entonces el total de cada tipo de mineral coincide exactamente con el que muestra la consulta en pantalla para el mismo periodo.",
+   "cp": "CP-HU-M08-02-03",
+   "modulo": "M08",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m08_02_ca03_el_archivo_coincide_con_la_pantalla",
+     "clase": "apps.consolidacion.tests.test_consolidacion",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M08-02",
+   "titulo_hu": "Exportación del total acumulado mensual",
+   "ca": "CA04",
+   "enunciado": "Dado que el usuario tiene rol de Supervisor de planta, cuando intenta exportar, entonces el sistema rechaza la operación mostrando \"Acción no autorizada\".",
+   "cp": "CP-HU-M08-02-04",
+   "modulo": "M08",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m08_02_ca04_el_supervisor_no_exporta",
+     "clase": "apps.consolidacion.tests.test_consolidacion",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M08-02",
+   "titulo_hu": "Exportación del total acumulado mensual",
+   "ca": "CA05",
+   "enunciado": "Dado que la exportación se genera, cuando concluye la operación, entonces el sistema registra el evento en auditoría con el periodo exportado y el usuario responsable.",
+   "cp": "CP-HU-M08-02-05",
+   "modulo": "M08",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m08_02_ca05_la_exportacion_queda_en_auditoria",
+     "clase": "apps.consolidacion.tests.test_consolidacion",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M09-01",
+   "titulo_hu": "Registro de eventos del sistema",
+   "ca": "CA01",
+   "enunciado": "Dado que se crea, modifica o anula un registro en cualquier módulo, cuando la operación se completa, entonces el sistema registra el evento correspondiente con el usuario y el momento.",
+   "cp": "CP-HU-M09-01-01",
+   "modulo": "M09",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m09_01_ca01_cada_alta_edicion_y_baja_del_catalogo_deja_su_evento",
+     "clase": "apps.auditoria.tests.test_cobertura",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M09-01",
+   "titulo_hu": "Registro de eventos del sistema",
+   "ca": "CA02",
+   "enunciado": "Dado que una modificación cambia el valor de un campo, cuando se registra el evento, entonces el sistema guarda el valor anterior y el nuevo de ese campo.",
+   "cp": "CP-HU-M09-01-02",
+   "modulo": "M09",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m09_01_ca02_la_edicion_guarda_solo_lo_que_cambio_con_ambos_valores",
+     "clase": "apps.auditoria.tests.test_cobertura",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M09-01",
+   "titulo_hu": "Registro de eventos del sistema",
+   "ca": "CA03",
+   "enunciado": "Dado que una operación de escritura falla antes de completarse, cuando el sistema la interrumpe, entonces no queda registrado ningún evento para esa operación.",
+   "cp": "CP-HU-M09-01-03",
+   "modulo": "M09",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m09_01_ca03_una_operacion_que_falla_no_deja_evento",
+     "clase": "apps.auditoria.tests.test_cobertura",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M09-01",
+   "titulo_hu": "Registro de eventos del sistema",
+   "ca": "CA04",
+   "enunciado": "Dado que un usuario intenta una operación para la que no tiene permiso, cuando el sistema la rechaza, entonces registra el evento de acceso rechazado con el usuario y la operación intentada.",
+   "cp": "CP-HU-M09-01-04",
+   "modulo": "M09",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m09_01_ca04_el_acceso_rechazado_queda_con_usuario_y_operacion",
+     "clase": "apps.auditoria.tests.test_cobertura",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M09-01",
+   "titulo_hu": "Registro de eventos del sistema",
+   "ca": "CA05",
+   "enunciado": "Dado que se reconoce un ticket o se corrige un dato propuesto, cuando la operación se completa, entonces el sistema registra el evento correspondiente.",
+   "cp": "CP-HU-M09-01-05",
+   "modulo": "M09",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m09_01_ca05_reconocimiento_y_dato_propuesto_corregido",
+     "clase": "apps.auditoria.tests.test_cobertura",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M09-01",
+   "titulo_hu": "Registro de eventos del sistema",
+   "ca": "CA06",
+   "enunciado": "Dado que se genera una exportación, cuando concluye, entonces el sistema registra el evento con el periodo o el criterio exportado.",
+   "cp": "CP-HU-M09-01-06",
+   "modulo": "M09",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m09_01_ca06_la_exportacion_registra_el_criterio",
+     "clase": "apps.consulta.tests.test_reglas",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M09-01",
+   "titulo_hu": "Registro de eventos del sistema",
+   "ca": "CA07",
+   "enunciado": "Dado que una modificación exige motivo, cuando se registra el evento, entonces el sistema guarda el motivo junto con el valor anterior y el nuevo.",
+   "cp": "CP-HU-M09-01-07",
+   "modulo": "M09",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m09_01_ca07_el_motivo_queda_junto_a_los_valores",
+     "clase": "apps.auditoria.tests.test_cobertura",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M09-02",
+   "titulo_hu": "Historial de un ingreso",
+   "ca": "CA01",
+   "enunciado": "Dado que un ingreso tiene eventos registrados, cuando el usuario abre su historial, entonces el sistema los muestra en orden cronológico con su autor.",
+   "cp": "CP-HU-M09-02-01",
+   "modulo": "M09",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m09_02_ca01_cronologico_con_su_autor",
+     "clase": "apps.auditoria.tests.test_consultas",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M09-02",
+   "titulo_hu": "Historial de un ingreso",
+   "ca": "CA02",
+   "enunciado": "Dado que un evento es una modificación, cuando se muestra en el historial, entonces el sistema presenta el valor anterior, el nuevo y el motivo, si lo hubo.",
+   "cp": "CP-HU-M09-02-02",
+   "modulo": "M09",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m09_02_ca02_modificacion_con_anterior_nuevo_y_motivo",
+     "clase": "apps.auditoria.tests.test_consultas",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M09-02",
+   "titulo_hu": "Historial de un ingreso",
+   "ca": "CA03",
+   "enunciado": "Dado que el ingreso pertenece a un lote, cuando se muestra su historial, entonces el sistema incluye la asignación al lote, el inicio del recorrido, el paso por las etapas y el cierre del lote.",
+   "cp": "CP-HU-M09-02-03",
+   "modulo": "M09",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m09_02_ca03_incluye_los_eventos_de_su_lote",
+     "clase": "apps.auditoria.tests.test_consultas",
+     "estado": "Aprobada"
+    },
+    {
+     "prueba": "test_hu_m09_02_ca03_el_historial_del_ingreso_incluye_su_lote",
+     "clase": "apps.trazabilidad.tests.test_reglas",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M09-02",
+   "titulo_hu": "Historial de un ingreso",
+   "ca": "CA04",
+   "enunciado": "Dado que el usuario es Supervisor de planta, cuando abre el historial de un ingreso, entonces el sistema se lo muestra igual que a los demás roles.",
+   "cp": "CP-HU-M09-02-04",
+   "modulo": "M09",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m09_02_ca04_el_historial_es_igual_para_los_tres_roles",
+     "clase": "apps.auditoria.tests.test_consultas",
+     "estado": "Aprobada"
+    },
+    {
+     "prueba": "test_hu_m09_02_ca04_el_historial_es_igual_para_los_tres_roles",
+     "clase": "apps.auditoria.tests.test_consultas",
+     "estado": "Aprobada"
+    },
+    {
+     "prueba": "test_hu_m09_02_ca04_el_historial_es_igual_para_los_tres_roles",
+     "clase": "apps.auditoria.tests.test_consultas",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M09-02",
+   "titulo_hu": "Historial de un ingreso",
+   "ca": "CA05",
+   "enunciado": "Dado que el usuario no es Administrador, cuando consulta el historial de un ingreso, entonces el sistema no le ofrece el acceso a la auditoría completa.",
+   "cp": "CP-HU-M09-02-05",
+   "modulo": "M09",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m09_02_ca05_sin_acceso_a_la_auditoria_si_no_es_administrador",
+     "clase": "apps.auditoria.tests.test_consultas",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M09-03",
+   "titulo_hu": "Consulta de la auditoría del sistema",
+   "ca": "CA01",
+   "enunciado": "Dado que existen eventos, cuando el administrador abre la auditoría, entonces el sistema los muestra del más reciente al más antiguo, con su entidad, su referencia y su autor.",
+   "cp": "CP-HU-M09-03-01",
+   "modulo": "M09",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m09_03_ca01_del_mas_reciente_con_entidad_referencia_y_autor",
+     "clase": "apps.auditoria.tests.test_consultas",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M09-03",
+   "titulo_hu": "Consulta de la auditoría del sistema",
+   "ca": "CA02",
+   "enunciado": "Dado que el administrador combina filtros de usuario, acción y referencia, cuando los aplica, entonces el sistema muestra solo los eventos que cumplen todos ellos.",
+   "cp": "CP-HU-M09-03-02",
+   "modulo": "M09",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m09_03_ca02_filtros_combinados",
+     "clase": "apps.auditoria.tests.test_consultas",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M09-03",
+   "titulo_hu": "Consulta de la auditoría del sistema",
+   "ca": "CA03",
+   "enunciado": "Dado que un evento es una modificación, cuando se muestra, entonces el sistema presenta el valor anterior y el nuevo del campo afectado, y el motivo si lo hubo.",
+   "cp": "CP-HU-M09-03-03",
+   "modulo": "M09",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m09_03_ca03_modificacion_con_ambos_valores_y_motivo",
+     "clase": "apps.auditoria.tests.test_consultas",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M09-03",
+   "titulo_hu": "Consulta de la auditoría del sistema",
+   "ca": "CA04",
+   "enunciado": "Dado que ningún evento cumple los filtros, cuando se aplican, entonces el sistema muestra \"No hay eventos con estos filtros\".",
+   "cp": "CP-HU-M09-03-04",
+   "modulo": "M09",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m09_03_ca04_sin_resultados",
+     "clase": "apps.auditoria.tests.test_consultas",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  },
+  {
+   "hu": "HU-M09-03",
+   "titulo_hu": "Consulta de la auditoría del sistema",
+   "ca": "CA05",
+   "enunciado": "Dado que el usuario tiene rol de Administrativo o de Supervisor de planta, cuando intenta consultar la auditoría, entonces el sistema rechaza la operación mostrando \"Acción no autorizada\".",
+   "cp": "CP-HU-M09-03-05",
+   "modulo": "M09",
+   "pruebas": [
+    {
+     "prueba": "test_hu_m09_03_ca05_solo_el_administrador",
+     "clase": "apps.auditoria.tests.test_consultas",
+     "estado": "Aprobada"
+    },
+    {
+     "prueba": "test_hu_m09_03_ca05_solo_el_administrador",
+     "clase": "apps.auditoria.tests.test_consultas",
+     "estado": "Aprobada"
+    }
+   ],
+   "resultado": "Aprobado"
+  }
+ ]
+}

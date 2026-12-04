@@ -1,0 +1,1075 @@
+[
+ {
+  "ruta": "/api/v1/auth/login/",
+  "metodo": "POST",
+  "vista": "apps.accounts.views.autenticacion.LoginView",
+  "accion": "post",
+  "permisos": [
+   "AllowAny"
+  ],
+  "roles": [
+   "PUBLICO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/auth/refresh/",
+  "metodo": "POST",
+  "vista": "rest_framework_simplejwt.views.TokenRefreshView",
+  "accion": "post",
+  "permisos": [],
+  "roles": []
+ },
+ {
+  "ruta": "/api/v1/auth/logout/",
+  "metodo": "POST",
+  "vista": "apps.accounts.views.autenticacion.LogoutView",
+  "accion": "post",
+  "permisos": [
+   "AllowAny"
+  ],
+  "roles": [
+   "PUBLICO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/usuarios/",
+  "metodo": "GET",
+  "vista": "apps.accounts.views.usuarios.UsuarioListCreateView",
+  "accion": "get",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeGestionarUsuarios"
+  ],
+  "roles": [
+   "ADMINISTRADOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/usuarios/",
+  "metodo": "POST",
+  "vista": "apps.accounts.views.usuarios.UsuarioListCreateView",
+  "accion": "post",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeGestionarUsuarios"
+  ],
+  "roles": [
+   "ADMINISTRADOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/usuarios/cambiar-clave/",
+  "metodo": "POST",
+  "vista": "apps.accounts.views.usuarios.CambiarPasswordView",
+  "accion": "post",
+  "permisos": [
+   "IsAuthenticated"
+  ],
+  "roles": [
+   "AUTENTICADO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/usuarios/<int:pk>/",
+  "metodo": "GET",
+  "vista": "apps.accounts.views.usuarios.UsuarioDetailView",
+  "accion": "get",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeGestionarUsuarios"
+  ],
+  "roles": [
+   "ADMINISTRADOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/usuarios/<int:pk>/",
+  "metodo": "PATCH",
+  "vista": "apps.accounts.views.usuarios.UsuarioDetailView",
+  "accion": "patch",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeGestionarUsuarios"
+  ],
+  "roles": [
+   "ADMINISTRADOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/usuarios/<int:pk>/desactivar/",
+  "metodo": "PATCH",
+  "vista": "apps.accounts.views.usuarios.UsuarioDesactivarView",
+  "accion": "patch",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeGestionarUsuarios"
+  ],
+  "roles": [
+   "ADMINISTRADOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/usuarios/<int:pk>/reactivar/",
+  "metodo": "PATCH",
+  "vista": "apps.accounts.views.usuarios.UsuarioReactivarView",
+  "accion": "patch",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeGestionarUsuarios"
+  ],
+  "roles": [
+   "ADMINISTRADOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/usuarios/<int:pk>/restablecer-clave/",
+  "metodo": "POST",
+  "vista": "apps.accounts.views.usuarios.UsuarioRestablecerClaveView",
+  "accion": "post",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeGestionarUsuarios"
+  ],
+  "roles": [
+   "ADMINISTRADOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/catalogo/tipos-mineral/",
+  "metodo": "GET",
+  "vista": "apps.catalogo.views.TipoMineralViewSet",
+  "accion": "list",
+  "permisos": [
+   "IsAuthenticated"
+  ],
+  "roles": [
+   "AUTENTICADO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/catalogo/tipos-mineral/",
+  "metodo": "POST",
+  "vista": "apps.catalogo.views.TipoMineralViewSet",
+  "accion": "create",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeGestionarCatalogo"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/catalogo/tipos-mineral/<pk>/",
+  "metodo": "GET",
+  "vista": "apps.catalogo.views.TipoMineralViewSet",
+  "accion": "retrieve",
+  "permisos": [
+   "IsAuthenticated"
+  ],
+  "roles": [
+   "AUTENTICADO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/catalogo/tipos-mineral/<pk>/",
+  "metodo": "PATCH",
+  "vista": "apps.catalogo.views.TipoMineralViewSet",
+  "accion": "partial_update",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeGestionarCatalogo"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/catalogo/tipos-mineral/<pk>/desactivar/",
+  "metodo": "PATCH",
+  "vista": "apps.catalogo.views.TipoMineralViewSet",
+  "accion": "desactivar",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeGestionarCatalogo"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/catalogo/tipos-mineral/<pk>/reactivar/",
+  "metodo": "PATCH",
+  "vista": "apps.catalogo.views.TipoMineralViewSet",
+  "accion": "reactivar",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeGestionarCatalogo"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/catalogo/vehiculos/",
+  "metodo": "GET",
+  "vista": "apps.catalogo.views.VehiculoViewSet",
+  "accion": "list",
+  "permisos": [
+   "IsAuthenticated"
+  ],
+  "roles": [
+   "AUTENTICADO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/catalogo/vehiculos/",
+  "metodo": "POST",
+  "vista": "apps.catalogo.views.VehiculoViewSet",
+  "accion": "create",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeDarAltaVehiculo"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO",
+   "SUPERVISOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/catalogo/vehiculos/<pk>/",
+  "metodo": "GET",
+  "vista": "apps.catalogo.views.VehiculoViewSet",
+  "accion": "retrieve",
+  "permisos": [
+   "IsAuthenticated"
+  ],
+  "roles": [
+   "AUTENTICADO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/catalogo/vehiculos/<pk>/",
+  "metodo": "PATCH",
+  "vista": "apps.catalogo.views.VehiculoViewSet",
+  "accion": "partial_update",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeGestionarCatalogo"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/catalogo/vehiculos/<pk>/desactivar/",
+  "metodo": "PATCH",
+  "vista": "apps.catalogo.views.VehiculoViewSet",
+  "accion": "desactivar",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeGestionarCatalogo"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/catalogo/vehiculos/<pk>/reactivar/",
+  "metodo": "PATCH",
+  "vista": "apps.catalogo.views.VehiculoViewSet",
+  "accion": "reactivar",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeGestionarCatalogo"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/catalogo/vehiculos/<pk>/tara/",
+  "metodo": "PATCH",
+  "vista": "apps.catalogo.views.VehiculoViewSet",
+  "accion": "tara",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeModificarTara"
+  ],
+  "roles": [
+   "ADMINISTRADOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/catalogo/transportistas/",
+  "metodo": "GET",
+  "vista": "apps.catalogo.views.TransportistaViewSet",
+  "accion": "list",
+  "permisos": [
+   "IsAuthenticated"
+  ],
+  "roles": [
+   "AUTENTICADO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/catalogo/transportistas/",
+  "metodo": "POST",
+  "vista": "apps.catalogo.views.TransportistaViewSet",
+  "accion": "create",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeGestionarCatalogo"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/catalogo/transportistas/<pk>/",
+  "metodo": "GET",
+  "vista": "apps.catalogo.views.TransportistaViewSet",
+  "accion": "retrieve",
+  "permisos": [
+   "IsAuthenticated"
+  ],
+  "roles": [
+   "AUTENTICADO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/catalogo/transportistas/<pk>/",
+  "metodo": "PATCH",
+  "vista": "apps.catalogo.views.TransportistaViewSet",
+  "accion": "partial_update",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeGestionarCatalogo"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/catalogo/transportistas/<pk>/desactivar/",
+  "metodo": "PATCH",
+  "vista": "apps.catalogo.views.TransportistaViewSet",
+  "accion": "desactivar",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeGestionarCatalogo"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/catalogo/transportistas/<pk>/reactivar/",
+  "metodo": "PATCH",
+  "vista": "apps.catalogo.views.TransportistaViewSet",
+  "accion": "reactivar",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeGestionarCatalogo"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/catalogo/",
+  "metodo": "GET",
+  "vista": "rest_framework.routers.APIRootView",
+  "accion": "get",
+  "permisos": [
+   "IsAuthenticated"
+  ],
+  "roles": [
+   "AUTENTICADO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/ingresos/<int:pk>/validaciones/",
+  "metodo": "GET",
+  "vista": "apps.validacion.views.ValidacionesDeIngresoView",
+  "accion": "get",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeConsultar"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO",
+   "SUPERVISOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/ingresos/<int:pk>/historial/",
+  "metodo": "GET",
+  "vista": "apps.auditoria.views.HistorialIngresoView",
+  "accion": "get",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeConsultar"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO",
+   "SUPERVISOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/ingresos/<int:pk>/trazabilidad/",
+  "metodo": "GET",
+  "vista": "apps.trazabilidad.views.TrazabilidadIngresoView",
+  "accion": "get",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeConsultar"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO",
+   "SUPERVISOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/ingresos/",
+  "metodo": "GET",
+  "vista": "apps.ingresos.views.IngresoViewSet",
+  "accion": "list",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeConsultar"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO",
+   "SUPERVISOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/ingresos/",
+  "metodo": "POST",
+  "vista": "apps.ingresos.views.IngresoViewSet",
+  "accion": "create",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeRegistrarIngreso"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO",
+   "SUPERVISOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/ingresos/borradores/",
+  "metodo": "POST",
+  "vista": "apps.ingresos.views.IngresoViewSet",
+  "accion": "borradores",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeRegistrarIngreso"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO",
+   "SUPERVISOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/ingresos/destares/",
+  "metodo": "POST",
+  "vista": "apps.ingresos.views.IngresoViewSet",
+  "accion": "destares",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeRegistrarDestare"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO",
+   "SUPERVISOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/ingresos/<pk>/",
+  "metodo": "GET",
+  "vista": "apps.ingresos.views.IngresoViewSet",
+  "accion": "retrieve",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeConsultar"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO",
+   "SUPERVISOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/ingresos/<pk>/",
+  "metodo": "PATCH",
+  "vista": "apps.ingresos.views.IngresoViewSet",
+  "accion": "partial_update",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeCorregirIngreso"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/ingresos/<pk>/anular/",
+  "metodo": "PATCH",
+  "vista": "apps.ingresos.views.IngresoViewSet",
+  "accion": "anular",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeAnularIngreso"
+  ],
+  "roles": [
+   "ADMINISTRADOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/ingresos/<pk>/imagen/",
+  "metodo": "GET",
+  "vista": "apps.ingresos.views.IngresoViewSet",
+  "accion": "imagen",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeConsultar"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO",
+   "SUPERVISOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/ingresos/<pk>/revertir-correccion/",
+  "metodo": "POST",
+  "vista": "apps.ingresos.views.IngresoViewSet",
+  "accion": "revertir_correccion",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeCorregirIngreso"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/ingresos/",
+  "metodo": "GET",
+  "vista": "rest_framework.routers.APIRootView",
+  "accion": "get",
+  "permisos": [
+   "IsAuthenticated"
+  ],
+  "roles": [
+   "AUTENTICADO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/reconocimientos/",
+  "metodo": "GET",
+  "vista": "apps.reconocimiento.views.ReconocimientoViewSet",
+  "accion": "list",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeConsultar"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO",
+   "SUPERVISOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/reconocimientos/<pk>/",
+  "metodo": "GET",
+  "vista": "apps.reconocimiento.views.ReconocimientoViewSet",
+  "accion": "retrieve",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeConsultar"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO",
+   "SUPERVISOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/reconocimientos/",
+  "metodo": "GET",
+  "vista": "rest_framework.routers.APIRootView",
+  "accion": "get",
+  "permisos": [
+   "IsAuthenticated"
+  ],
+  "roles": [
+   "AUTENTICADO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/lotes/",
+  "metodo": "GET",
+  "vista": "apps.trazabilidad.views.LoteViewSet",
+  "accion": "list",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeConsultar"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO",
+   "SUPERVISOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/lotes/",
+  "metodo": "POST",
+  "vista": "apps.trazabilidad.views.LoteViewSet",
+  "accion": "create",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeComponerLote"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/lotes/<pk>/",
+  "metodo": "GET",
+  "vista": "apps.trazabilidad.views.LoteViewSet",
+  "accion": "retrieve",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeConsultar"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO",
+   "SUPERVISOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/lotes/<pk>/bigbags/",
+  "metodo": "POST",
+  "vista": "apps.trazabilidad.views.LoteViewSet",
+  "accion": "bigbags",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeRegistrarEtapa"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO",
+   "SUPERVISOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/lotes/<pk>/cerrar/",
+  "metodo": "PATCH",
+  "vista": "apps.trazabilidad.views.LoteViewSet",
+  "accion": "cerrar",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeCerrarLote"
+  ],
+  "roles": [
+   "ADMINISTRADOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/lotes/<pk>/division/",
+  "metodo": "POST",
+  "vista": "apps.trazabilidad.views.LoteViewSet",
+  "accion": "division",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeComponerLote"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/lotes/<pk>/etapas/",
+  "metodo": "POST",
+  "vista": "apps.trazabilidad.views.LoteViewSet",
+  "accion": "etapas",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeRegistrarEtapa"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO",
+   "SUPERVISOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/lotes/<pk>/ingresos/",
+  "metodo": "GET",
+  "vista": "apps.trazabilidad.views.LoteViewSet",
+  "accion": "ingresos",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeConsultar"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO",
+   "SUPERVISOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/lotes/<pk>/ingresos/",
+  "metodo": "POST",
+  "vista": "apps.trazabilidad.views.LoteViewSet",
+  "accion": "ingresos",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeComponerLote"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/lotes/<pk>/iniciar-recorrido/",
+  "metodo": "PATCH",
+  "vista": "apps.trazabilidad.views.LoteViewSet",
+  "accion": "iniciar_recorrido",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeComponerLote"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/lotes/<pk>/minerales/",
+  "metodo": "POST",
+  "vista": "apps.trazabilidad.views.LoteViewSet",
+  "accion": "minerales",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeComponerLote"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/lotes/<pk>/minerales/<id_tipo>/quitar/",
+  "metodo": "POST",
+  "vista": "apps.trazabilidad.views.LoteViewSet",
+  "accion": "quitar_mineral",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeComponerLote"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/lotes/<pk>/resumen/",
+  "metodo": "GET",
+  "vista": "apps.trazabilidad.views.LoteViewSet",
+  "accion": "resumen",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeConsultar"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO",
+   "SUPERVISOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/lotes/<pk>/ingresos/<id_ingreso>/retirar/",
+  "metodo": "POST",
+  "vista": "apps.trazabilidad.views.LoteViewSet",
+  "accion": "retirar",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeComponerLote"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/lotes/<pk>/ingresos/<id_ingreso>/secado/",
+  "metodo": "POST",
+  "vista": "apps.trazabilidad.views.LoteViewSet",
+  "accion": "secado",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeRegistrarEtapa"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO",
+   "SUPERVISOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/",
+  "metodo": "GET",
+  "vista": "rest_framework.routers.APIRootView",
+  "accion": "get",
+  "permisos": [
+   "IsAuthenticated"
+  ],
+  "roles": [
+   "AUTENTICADO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/etapas/",
+  "metodo": "GET",
+  "vista": "apps.trazabilidad.views.EtapasView",
+  "accion": "get",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeConsultar"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO",
+   "SUPERVISOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/rutas/",
+  "metodo": "GET",
+  "vista": "apps.trazabilidad.views.RutasView",
+  "accion": "get",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeConsultar"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO",
+   "SUPERVISOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/consulta/ingresos/",
+  "metodo": "GET",
+  "vista": "apps.consulta.views.IngresosView",
+  "accion": "get",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeConsultar"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO",
+   "SUPERVISOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/consulta/ingresos/exportar/",
+  "metodo": "GET",
+  "vista": "apps.consulta.views.ExportarView",
+  "accion": "get",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeExportarListado"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/consulta/ingresos/<int:pk>/",
+  "metodo": "GET",
+  "vista": "apps.consulta.views.IngresoDetalleView",
+  "accion": "get",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeConsultar"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO",
+   "SUPERVISOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/consulta/ingresos/<int:pk>/ticket/",
+  "metodo": "GET",
+  "vista": "apps.consulta.views.TicketView",
+  "accion": "get",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeConsultar"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO",
+   "SUPERVISOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/consulta/calendario/",
+  "metodo": "GET",
+  "vista": "apps.consulta.views.CalendarioView",
+  "accion": "get",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeConsultar"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO",
+   "SUPERVISOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/consulta/cabecera/",
+  "metodo": "GET",
+  "vista": "apps.consulta.views.CabeceraView",
+  "accion": "get",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeConsultar"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO",
+   "SUPERVISOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/consulta/inicio/",
+  "metodo": "GET",
+  "vista": "apps.consulta.views.InicioView",
+  "accion": "get",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeConsultar"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO",
+   "SUPERVISOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/consulta/avisos/",
+  "metodo": "GET",
+  "vista": "apps.consulta.views.AvisosView",
+  "accion": "get",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeConsultar"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO",
+   "SUPERVISOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/consolidacion/mensual/",
+  "metodo": "GET",
+  "vista": "apps.consolidacion.views.MensualView",
+  "accion": "get",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeConsolidar"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/consolidacion/mensual/exportar/",
+  "metodo": "GET",
+  "vista": "apps.consolidacion.views.ExportarView",
+  "accion": "get",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeConsolidar"
+  ],
+  "roles": [
+   "ADMINISTRADOR",
+   "ADMINISTRATIVO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/auditoria/",
+  "metodo": "GET",
+  "vista": "apps.auditoria.views.AuditoriaView",
+  "accion": "get",
+  "permisos": [
+   "IsAuthenticated",
+   "PuedeConsultarAuditoria"
+  ],
+  "roles": [
+   "ADMINISTRADOR"
+  ]
+ },
+ {
+  "ruta": "/api/v1/esquema/",
+  "metodo": "GET",
+  "vista": "drf_spectacular.views.SpectacularAPIView",
+  "accion": "get",
+  "permisos": [
+   "AllowAny"
+  ],
+  "roles": [
+   "PUBLICO"
+  ]
+ },
+ {
+  "ruta": "/api/v1/docs/",
+  "metodo": "GET",
+  "vista": "drf_spectacular.views.SpectacularSwaggerView",
+  "accion": "get",
+  "permisos": [
+   "AllowAny"
+  ],
+  "roles": [
+   "PUBLICO"
+  ]
+ }
+]

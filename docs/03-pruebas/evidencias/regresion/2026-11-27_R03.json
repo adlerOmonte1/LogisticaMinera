@@ -1,0 +1,142 @@
+{
+ "caso": "R03",
+ "titulo": "Ticket con un campo ilegible: vacío y editable, sin valor inventado",
+ "estado": "Aprobado",
+ "parcial": null,
+ "resultado_obtenido": [
+  "Ticket ilegible: tres campos vacíos, aviso «No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente»; registrado a mano como ING-2026-00003"
+ ],
+ "verificaciones": [
+  {
+   "descripcion": "Ningún campo con valor inventado",
+   "cumple": true,
+   "detalle": "[None, None, None]"
+  },
+  {
+   "descripcion": "La propuesta deja vacíos placa, fecha y peso",
+   "cumple": true,
+   "detalle": ""
+  },
+  {
+   "descripcion": "Aviso de lectura fallida",
+   "cumple": true,
+   "detalle": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente"
+  },
+  {
+   "descripcion": "Los campos se completan a mano y el ingreso se registra",
+   "cumple": true,
+   "detalle": "201"
+  }
+ ],
+ "error": null,
+ "peticiones": [
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 91,
+   "tipo": "application/json",
+   "json": {
+    "borrador": ".eJyVjl1rgzA…",
+    "hora_inicio_registro": "2026-11-27T11:35:41.042569Z",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": null,
+    "reconocimiento": {
+     "exito": false,
+     "motor": "trocr-ticket",
+     "version_motor": "v1-35598224867a",
+     "umbral_confianza": 0.8,
+     "aviso": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente",
+     "campos": [
+      {
+       "nombre": "PLACA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "FECHA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "PESO_BRUTO",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      }
+     ]
+    },
+    "propuesta": {
+     "placa": null,
+     "fecha": null,
+     "peso_bruto_tn": null,
+     "hora": "06:35",
+     "hora_es_propuesta": true
+    },
+    "vehiculo": null,
+    "aviso_placa": null,
+    "inconsistencias": [],
+    "puede_agregar_tipo_mineral": false,
+    "aviso_tipo_mineral": "Si no está en la lista, pida a un administrativo que lo registre"
+   },
+   "bytes": 1257,
+   "archivos": {
+    "imagen": "ticket_ilegible.png"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "rol": "SUPERVISOR",
+   "codigo": 201,
+   "ms": 25,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Ingreso registrado con el código ING-2026-00003",
+    "id": 3,
+    "codigo": "ING-2026-00003",
+    "estado": "REGISTRADO",
+    "placa": "F7T-615",
+    "vehiculo": 7,
+    "tipo_vehiculo": "EXTERNO",
+    "tipo_mineral": 1,
+    "tipo_mineral_codigo": "MOA",
+    "tipo_mineral_nombre": "Mineral óxido Pingüino",
+    "fecha_hora_pesaje": "2026-11-26T06:00:00-05:00",
+    "hora_inicio_registro": "2026-11-27T06:35:41.042569-05:00",
+    "hora_fin_registro": "2026-11-27T06:35:41.135412-05:00",
+    "peso_bruto_tn": "26.13",
+    "tara_tn": "12.80",
+    "peso_neto_tn": "13.33",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": "",
+    "motivo_sin_respaldo_texto": "",
+    "imagen_url": "/api/v1/ingresos/3/imagen/",
+    "registrado_por": "supervisor.prueba",
+    "motivo_anulacion": null,
+    "anulado_por": null,
+    "reconocimiento": {
+     "id": 2,
+     "hubo_reconocimiento": false,
+     "motivo": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente"
+    },
+    "correccion_revertible": null
+   },
+   "bytes": 889,
+   "enviado": {
+    "borrador": ".eJyVjl1rgzA…",
+    "placa": "F7T-615",
+    "fecha": "2026-11-26",
+    "hora": "06:00",
+    "peso_bruto_tn": "26.13",
+    "tipo_mineral": 1
+   }
+  }
+ ]
+}

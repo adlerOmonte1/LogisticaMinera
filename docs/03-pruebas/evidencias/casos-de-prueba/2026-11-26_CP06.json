@@ -1,0 +1,276 @@
+{
+ "caso": "CP06",
+ "titulo": "Registro del tipo de mineral y del tipo de vehículo (RF06)",
+ "estado": "Aprobado",
+ "parcial": null,
+ "resultado_obtenido": [
+  "ING-2026-00019: V2K-841, propio y tara 11,80 t tomados del catálogo; mineral MOB",
+  "ING-2026-00020: B5A-812, externo y tara 12,60 t tomados del catálogo; mineral MOA"
+ ],
+ "verificaciones": [
+  {
+   "descripcion": "V2K-841: registrado",
+   "cumple": true,
+   "detalle": "201"
+  },
+  {
+   "descripcion": "V2K-841: tipo de vehículo derivado del catálogo (PROPIO)",
+   "cumple": true,
+   "detalle": "PROPIO"
+  },
+  {
+   "descripcion": "V2K-841: tara aplicada del catálogo (11.80)",
+   "cumple": true,
+   "detalle": "11.80"
+  },
+  {
+   "descripcion": "V2K-841: tipo de mineral MOB como se eligió",
+   "cumple": true,
+   "detalle": "MOB"
+  },
+  {
+   "descripcion": "B5A-812: registrado",
+   "cumple": true,
+   "detalle": "201"
+  },
+  {
+   "descripcion": "B5A-812: tipo de vehículo derivado del catálogo (EXTERNO)",
+   "cumple": true,
+   "detalle": "EXTERNO"
+  },
+  {
+   "descripcion": "B5A-812: tara aplicada del catálogo (12.60)",
+   "cumple": true,
+   "detalle": "12.60"
+  },
+  {
+   "descripcion": "B5A-812: tipo de mineral MOA como se eligió",
+   "cumple": true,
+   "detalle": "MOA"
+  },
+  {
+   "descripcion": "El cuerpo del registro no admite tipo de vehículo ni tara digitados",
+   "cumple": true,
+   "detalle": "el serializador de registro no tiene esos campos; ver RN-M03 y la prueba automatizada"
+  }
+ ],
+ "error": null,
+ "peticiones": [
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 160,
+   "tipo": "application/json",
+   "json": {
+    "borrador": ".eJyVjktrg0A…",
+    "hora_inicio_registro": "2026-11-27T02:38:43.606568Z",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": null,
+    "reconocimiento": {
+     "exito": false,
+     "motor": "trocr-ticket",
+     "version_motor": "v1-35598224867a",
+     "umbral_confianza": 0.8,
+     "aviso": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente",
+     "campos": [
+      {
+       "nombre": "PLACA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "FECHA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "PESO_BRUTO",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      }
+     ]
+    },
+    "propuesta": {
+     "placa": null,
+     "fecha": null,
+     "peso_bruto_tn": null,
+     "hora": "21:38",
+     "hora_es_propuesta": true
+    },
+    "vehiculo": null,
+    "aviso_placa": null,
+    "inconsistencias": [],
+    "puede_agregar_tipo_mineral": false,
+    "aviso_tipo_mineral": "Si no está en la lista, pida a un administrativo que lo registre"
+   },
+   "bytes": 1257,
+   "archivos": {
+    "imagen": "ticket_legible.jpg"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "rol": "SUPERVISOR",
+   "codigo": 201,
+   "ms": 44,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Ingreso registrado con el código ING-2026-00019",
+    "id": 19,
+    "codigo": "ING-2026-00019",
+    "estado": "REGISTRADO",
+    "placa": "V2K-841",
+    "vehiculo": 1,
+    "tipo_vehiculo": "PROPIO",
+    "tipo_mineral": 2,
+    "tipo_mineral_codigo": "MOB",
+    "tipo_mineral_nombre": "Mineral óxido tipo B",
+    "fecha_hora_pesaje": "2026-11-25T11:00:00-05:00",
+    "hora_inicio_registro": "2026-11-26T21:38:43.606568-05:00",
+    "hora_fin_registro": "2026-11-26T21:38:43.777958-05:00",
+    "peso_bruto_tn": "24.58",
+    "tara_tn": "11.80",
+    "peso_neto_tn": "12.78",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": "",
+    "motivo_sin_respaldo_texto": "",
+    "imagen_url": "/api/v1/ingresos/19/imagen/",
+    "registrado_por": "supervisor.prueba",
+    "motivo_anulacion": null,
+    "anulado_por": null,
+    "reconocimiento": {
+     "id": 7,
+     "hubo_reconocimiento": false,
+     "motivo": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente"
+    },
+    "correccion_revertible": null
+   },
+   "bytes": 887,
+   "enviado": {
+    "borrador": ".eJyVjktrg0A…",
+    "placa": "V2K-841",
+    "fecha": "2026-11-25",
+    "hora": "11:00",
+    "peso_bruto_tn": "24.58",
+    "tipo_mineral": 2
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 153,
+   "tipo": "application/json",
+   "json": {
+    "borrador": ".eJyVjstqwzA…",
+    "hora_inicio_registro": "2026-11-27T02:38:43.822874Z",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": null,
+    "reconocimiento": {
+     "exito": false,
+     "motor": "trocr-ticket",
+     "version_motor": "v1-35598224867a",
+     "umbral_confianza": 0.8,
+     "aviso": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente",
+     "campos": [
+      {
+       "nombre": "PLACA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "FECHA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "PESO_BRUTO",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      }
+     ]
+    },
+    "propuesta": {
+     "placa": null,
+     "fecha": null,
+     "peso_bruto_tn": null,
+     "hora": "21:38",
+     "hora_es_propuesta": true
+    },
+    "vehiculo": null,
+    "aviso_placa": null,
+    "inconsistencias": [],
+    "puede_agregar_tipo_mineral": false,
+    "aviso_tipo_mineral": "Si no está en la lista, pida a un administrativo que lo registre"
+   },
+   "bytes": 1259,
+   "archivos": {
+    "imagen": "ticket_legible.jpg"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "rol": "SUPERVISOR",
+   "codigo": 201,
+   "ms": 34,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Ingreso registrado con el código ING-2026-00020",
+    "id": 20,
+    "codigo": "ING-2026-00020",
+    "estado": "REGISTRADO",
+    "placa": "B5A-812",
+    "vehiculo": 3,
+    "tipo_vehiculo": "EXTERNO",
+    "tipo_mineral": 1,
+    "tipo_mineral_codigo": "MOA",
+    "tipo_mineral_nombre": "Mineral óxido Pingüino",
+    "fecha_hora_pesaje": "2026-11-25T11:30:00-05:00",
+    "hora_inicio_registro": "2026-11-26T21:38:43.822874-05:00",
+    "hora_fin_registro": "2026-11-26T21:38:43.965004-05:00",
+    "peso_bruto_tn": "26.79",
+    "tara_tn": "12.60",
+    "peso_neto_tn": "14.19",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": "",
+    "motivo_sin_respaldo_texto": "",
+    "imagen_url": "/api/v1/ingresos/20/imagen/",
+    "registrado_por": "supervisor.prueba",
+    "motivo_anulacion": null,
+    "anulado_por": null,
+    "reconocimiento": {
+     "id": 8,
+     "hubo_reconocimiento": false,
+     "motivo": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente"
+    },
+    "correccion_revertible": null
+   },
+   "bytes": 891,
+   "enviado": {
+    "borrador": ".eJyVjstqwzA…",
+    "placa": "B5A-812",
+    "fecha": "2026-11-25",
+    "hora": "11:30",
+    "peso_bruto_tn": "26.79",
+    "tipo_mineral": 1
+   }
+  }
+ ]
+}

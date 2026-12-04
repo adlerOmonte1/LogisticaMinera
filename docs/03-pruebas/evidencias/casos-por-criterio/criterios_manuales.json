@@ -1,0 +1,19 @@
+{
+ "nota": "Criterios de aceptación sin prueba automatizada, ejecutados a mano en la interfaz (frontend LogisticaMineraFront 92367bf sobre el backend 4ea05a1, base de prueba del 26/11/2026).",
+ "casos": [
+  {
+   "cp": "CP-HU-M01-01-08",
+   "fecha": "26/11/2026",
+   "resultado": "Aprobado",
+   "obtenido": "Al pulsar «¿Olvidó su contraseña?» se abre «Restablecer contraseña»: «Por seguridad, solo el Administrador puede restablecer una contraseña. Pídale una contraseña temporal y cámbiela al iniciar sesión». No pide ni valida el nombre de usuario.",
+   "evidencia": "evidencias/capturas/2026-11-26_HU-M01-01_CA08_olvido_contrasena.jpg"
+  },
+  {
+   "cp": "CP-HU-M01-03-01",
+   "fecha": "26/11/2026",
+   "resultado": "Aprobado",
+   "obtenido": "Con la cuenta de prueba del Supervisor de planta, el menú muestra Inicio, Ingresos, Destares, Calendario, Trazabilidad y Consulta; no muestra Catálogos, Consolidación ni la sección de gestión.",
+   "evidencia": "evidencias/capturas/2026-11-26_HU-M01-03_CA01_menu_supervisor.jpg"
+  }
+ ]
+}

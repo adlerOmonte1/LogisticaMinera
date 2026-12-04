@@ -1,0 +1,15 @@
+== ruff check .
+All checks passed!
+exit=0
+== makemigrations --check --dry-run
+No changes detected
+exit=0
+== spectacular --validate
+
+Schema generation summary:
+Warnings: 72 (31 unique)
+Errors:   0 (0 unique)
+
+exit=0
+== check
+System check identified no issues (0 silenced).

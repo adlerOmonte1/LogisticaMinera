@@ -1,0 +1,287 @@
+{
+ "caso": "CP11",
+ "titulo": "Registro de un ingreso sin foto (excepción de RF01)",
+ "estado": "Aprobado",
+ "parcial": null,
+ "resultado_obtenido": [
+  "Sin motivo: 400 «Debe completar los campos obligatorios». Con motivo: ING-2026-00028 Registrado, sin imagen, «Ticket extraviado o dañado», validaciones registradas"
+ ],
+ "verificaciones": [
+  {
+   "descripcion": "Sin motivo: rechazo «Debe completar los campos obligatorios»",
+   "cumple": true,
+   "detalle": "(400, 'CAMPOS_OBLIGATORIOS | Debe completar los campos obligatorios | motivo_sin_respaldo')"
+  },
+  {
+   "descripcion": "El rechazo indica el motivo como campo faltante",
+   "cumple": true,
+   "detalle": "{\"codigo\": \"CAMPOS_OBLIGATORIOS\", \"mensaje\": \"Debe completar los campos obligatorios\", \"detalles\": {\"campos\": [\"motivo_sin_respaldo\"]}}"
+  },
+  {
+   "descripcion": "Con motivo: Registrado",
+   "cumple": true,
+   "detalle": "(201, 'REGISTRADO')"
+  },
+  {
+   "descripcion": "Sin imagen ni reconocimiento",
+   "cumple": true,
+   "detalle": "(None, {'id': None, 'hubo_reconocimiento': False, 'motivo': 'Registrado sin fotografía del ticket'})"
+  },
+  {
+   "descripcion": "Marca de sin respaldo fotográfico con su motivo",
+   "cumple": true,
+   "detalle": "(True, 'Ticket extraviado o dañado')"
+  },
+  {
+   "descripcion": "Las reglas V1 a V5 se evaluaron igual",
+   "cumple": true,
+   "detalle": "200"
+  },
+  {
+   "descripcion": "En el listado aparece señalado sin respaldo fotográfico",
+   "cumple": true,
+   "detalle": "{'id': 28, 'codigo': 'ING-2026-00028', 'fecha_hora_pesaje': '2026-11-26T00:10:00Z', 'placa': 'V2K-841', 'tipo_vehiculo': 'PROPIO', 'tipo_mineral': 'Mineral óxido Pingüino', 'peso_bruto_tn': '24.65', 'peso_neto_tn': '12.85', 'pendiente_destare': False, 'estado': 'REGISTRADO', 'estado_texto': 'Registrado', 'motivo_anulacion': None, 'sin_respaldo_fotografico': True, 'motivo_sin_respaldo': 'Ticket extraviado o dañado'}"
+  }
+ ],
+ "error": null,
+ "peticiones": [
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "rol": "SUPERVISOR",
+   "codigo": 400,
+   "ms": 32,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "CAMPOS_OBLIGATORIOS",
+    "mensaje": "Debe completar los campos obligatorios",
+    "detalles": {
+     "campos": [
+      "motivo_sin_respaldo"
+     ]
+    }
+   },
+   "bytes": 129,
+   "enviado_formulario": {
+    "sin_foto": "true"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 10,
+   "tipo": "application/json",
+   "json": {
+    "borrador": ".eJyrVipVsjL…",
+    "hora_inicio_registro": "2026-11-27T02:38:46.613600Z",
+    "sin_respaldo_fotografico": true,
+    "motivo_sin_respaldo": "TICKET_EXTRAVIADO",
+    "reconocimiento": null,
+    "propuesta": {
+     "placa": null,
+     "fecha": null,
+     "peso_bruto_tn": null,
+     "hora": "21:38",
+     "hora_es_propuesta": true
+    },
+    "vehiculo": null,
+    "aviso_placa": null,
+    "inconsistencias": [],
+    "puede_agregar_tipo_mineral": false,
+    "aviso_tipo_mineral": "Si no está en la lista, pida a un administrativo que lo registre"
+   },
+   "bytes": 628,
+   "enviado_formulario": {
+    "sin_foto": "true",
+    "motivo_sin_respaldo": "TICKET_EXTRAVIADO"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "rol": "SUPERVISOR",
+   "codigo": 201,
+   "ms": 38,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Ingreso registrado con el código ING-2026-00028",
+    "id": 28,
+    "codigo": "ING-2026-00028",
+    "estado": "REGISTRADO",
+    "placa": "V2K-841",
+    "vehiculo": 1,
+    "tipo_vehiculo": "PROPIO",
+    "tipo_mineral": 1,
+    "tipo_mineral_codigo": "MOA",
+    "tipo_mineral_nombre": "Mineral óxido Pingüino",
+    "fecha_hora_pesaje": "2026-11-25T19:10:00-05:00",
+    "hora_inicio_registro": "2026-11-26T21:38:46.613600-05:00",
+    "hora_fin_registro": "2026-11-26T21:38:46.640290-05:00",
+    "peso_bruto_tn": "24.65",
+    "tara_tn": "11.80",
+    "peso_neto_tn": "12.85",
+    "sin_respaldo_fotografico": true,
+    "motivo_sin_respaldo": "TICKET_EXTRAVIADO",
+    "motivo_sin_respaldo_texto": "Ticket extraviado o dañado",
+    "imagen_url": null,
+    "registrado_por": "supervisor.prueba",
+    "motivo_anulacion": null,
+    "anulado_por": null,
+    "reconocimiento": {
+     "id": null,
+     "hubo_reconocimiento": false,
+     "motivo": "Registrado sin fotografía del ticket"
+    },
+    "correccion_revertible": null
+   },
+   "bytes": 859,
+   "enviado": {
+    "borrador": ".eJyrVipVsjL…",
+    "placa": "V2K-841",
+    "fecha": "2026-11-25",
+    "hora": "19:10",
+    "peso_bruto_tn": "24.65",
+    "tipo_mineral": 1
+   }
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/ingresos/28/validaciones/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 12,
+   "tipo": "application/json",
+   "json": [
+    {
+     "id": 134,
+     "regla": "V1",
+     "momento": "CONFIRMACION",
+     "cumple": true,
+     "detalle": "",
+     "resolucion": "NO_APLICA",
+     "justificacion": "",
+     "fecha_hora": "2026-11-26T21:38:46.640290-05:00"
+    },
+    {
+     "id": 135,
+     "regla": "V2",
+     "momento": "CONFIRMACION",
+     "cumple": true,
+     "detalle": "",
+     "resolucion": "NO_APLICA",
+     "justificacion": "",
+     "fecha_hora": "2026-11-26T21:38:46.640290-05:00"
+    },
+    {
+     "id": 136,
+     "regla": "V3",
+     "momento": "CONFIRMACION",
+     "cumple": true,
+     "detalle": "",
+     "resolucion": "NO_APLICA",
+     "justificacion": "",
+     "fecha_hora": "2026-11-26T21:38:46.640290-05:00"
+    },
+    {
+     "id": 137,
+     "regla": "V4",
+     "momento": "CONFIRMACION",
+     "cumple": true,
+     "detalle": "",
+     "resolucion": "NO_APLICA",
+     "justificacion": "",
+     "fecha_hora": "2026-11-26T21:38:46.640290-05:00"
+    },
+    {
+     "id": 138,
+     "regla": "V5",
+     "momento": "CONFIRMACION",
+     "cumple": true,
+     "detalle": "",
+     "resolucion": "NO_APLICA",
+     "justificacion": "",
+     "fecha_hora": "2026-11-26T21:38:46.640290-05:00"
+    }
+   ],
+   "bytes": 841
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/consulta/ingresos/?placa=V2K&fecha=2026-11-25",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 15,
+   "tipo": "application/json",
+   "json": {
+    "count": 3,
+    "next": null,
+    "previous": null,
+    "results": [
+     {
+      "id": 28,
+      "codigo": "ING-2026-00028",
+      "fecha_hora_pesaje": "2026-11-26T00:10:00Z",
+      "placa": "V2K-841",
+      "tipo_vehiculo": "PROPIO",
+      "tipo_mineral": "Mineral óxido Pingüino",
+      "peso_bruto_tn": "24.65",
+      "peso_neto_tn": "12.85",
+      "pendiente_destare": false,
+      "estado": "REGISTRADO",
+      "estado_texto": "Registrado",
+      "motivo_anulacion": null,
+      "sin_respaldo_fotografico": true,
+      "motivo_sin_respaldo": "Ticket extraviado o dañado"
+     },
+     {
+      "id": 19,
+      "codigo": "ING-2026-00019",
+      "fecha_hora_pesaje": "2026-11-25T16:00:00Z",
+      "placa": "V2K-841",
+      "tipo_vehiculo": "PROPIO",
+      "tipo_mineral": "Mineral óxido tipo B",
+      "peso_bruto_tn": "24.58",
+      "peso_neto_tn": "12.78",
+      "pendiente_destare": false,
+      "estado": "REGISTRADO",
+      "estado_texto": "Registrado",
+      "motivo_anulacion": null,
+      "sin_respaldo_fotografico": false,
+      "motivo_sin_respaldo": null
+     },
+     {
+      "id": 1,
+      "codigo": "ING-2026-00001",
+      "fecha_hora_pesaje": "2026-11-25T11:50:00Z",
+      "placa": "V2K-841",
+      "tipo_vehiculo": "PROPIO",
+      "tipo_mineral": "Mineral óxido Pingüino",
+      "peso_bruto_tn": "24.41",
+      "peso_neto_tn": "12.61",
+      "pendiente_destare": false,
+      "estado": "REGISTRADO",
+      "estado_texto": "Registrado",
+      "motivo_anulacion": null,
+      "sin_respaldo_fotografico": false,
+      "motivo_sin_respaldo": null
+     }
+    ],
+    "totales": {
+     "ingresos": 3,
+     "registrados": 3,
+     "en_proceso": 0,
+     "anulados": 0,
+     "toneladas": "38.24"
+    },
+    "filtros": {
+     "fecha_desde": "2026-11-25",
+     "fecha_hasta": "2026-11-25"
+    },
+    "mensaje": null
+   },
+   "bytes": 1354
+  }
+ ]
+}

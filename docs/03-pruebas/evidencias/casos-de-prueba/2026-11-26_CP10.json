@@ -1,0 +1,764 @@
+{
+ "caso": "CP10",
+ "titulo": "Gestión de usuarios y restricción por rol (RF10)",
+ "estado": "Aprobado",
+ "parcial": null,
+ "resultado_obtenido": [
+  "Tres intentos fuera de rol con 403 «Acción no autorizada»; 3 eventos ACCESO_RECHAZADO; alta de vehículo, destare y secado aceptados al Supervisor de planta"
+ ],
+ "verificaciones": [
+  {
+   "descripcion": "Supervisor anula: 403 «Acción no autorizada»",
+   "cumple": true,
+   "detalle": "(403, 'Acción no autorizada')"
+  },
+  {
+   "descripcion": "Supervisor consolida: 403 «Acción no autorizada»",
+   "cumple": true,
+   "detalle": "(403, 'Acción no autorizada')"
+  },
+  {
+   "descripcion": "Administrativo cierra un lote: 403 «Acción no autorizada»",
+   "cumple": true,
+   "detalle": "(403, 'Acción no autorizada')"
+  },
+  {
+   "descripcion": "Los tres rechazos quedan en auditoría como ACCESO_RECHAZADO",
+   "cumple": true,
+   "detalle": "3"
+  },
+  {
+   "descripcion": "Supervisor da de alta un vehículo",
+   "cumple": true,
+   "detalle": "(201, 'J5W-330 | EXTERNO | 20.00 | Transportes Huallaga')"
+  },
+  {
+   "descripcion": "Primer viaje del vehículo nuevo queda En proceso",
+   "cumple": true,
+   "detalle": "EN_PROCESO"
+  },
+  {
+   "descripcion": "Supervisor registra el destare",
+   "cumple": true,
+   "detalle": "(201, 'Destare registrado | J5W-330 | 12.40 | 2026-11-27T02:38:46.355060Z | ING-2026-00026 | 26.40 | 14.00 | REGISTRADO')"
+  },
+  {
+   "descripcion": "Tara atribuida al Supervisor de planta",
+   "cumple": true,
+   "detalle": "supervisor.prueba"
+  },
+  {
+   "descripcion": "Supervisor registra el paso de un lote por una etapa",
+   "cumple": true,
+   "detalle": "(201, 'Etapa Secado registrada para Lote C CP10 | SECADO | Lote C CP10 | LOT-2026-00003 | Lote C CP10 | EN_RECORRIDO | 2026-11-26 | 2026-11-26T21:38:46.531390-05:00 |  |  |  |  | MOA | Mineral óxido Pingüino | ING-2026-00027 | 2026-11-24T20:40:00Z | 13.54 | REGISTRADO | 13.54 | 13.54 | SECADO | Secado | Lote C CP10 | 2026-11-27T02:38:46.557099Z | supervisor.prueba |  | Lote C CP10 | Lote C CP10: definir la ruta')"
+  }
+ ],
+ "error": null,
+ "peticiones": [
+  {
+   "metodo": "PATCH",
+   "ruta": "/ingresos/1/anular/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 27,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {
+    "motivo": "Prueba de rol"
+   }
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/consolidacion/mensual/?anio=2026&mes=11",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 11,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/lotes/1/cerrar/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 403,
+   "ms": 36,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {
+    "destino": "VENTA"
+   }
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/auditoria/?accion=ACCESO_RECHAZADO&page_size=50",
+   "rol": "ADMINISTRADOR",
+   "codigo": 200,
+   "ms": 31,
+   "tipo": "application/json",
+   "json": {
+    "count": 3,
+    "next": null,
+    "previous": null,
+    "results": [
+     {
+      "id": 71,
+      "fecha_hora": "2026-11-26T21:38:46.107432-05:00",
+      "accion": "ACCESO_RECHAZADO",
+      "accion_texto": "Acceso rechazado",
+      "operacion": null,
+      "entidad": "Autorizacion",
+      "id_entidad": null,
+      "referencia": null,
+      "usuario": "administrativo.prueba",
+      "cambios": [
+       {
+        "campo": "ruta",
+        "anterior": null,
+        "nuevo": "/api/v1/lotes/1/cerrar/"
+       },
+       {
+        "campo": "metodo",
+        "anterior": null,
+        "nuevo": "PATCH"
+       }
+      ],
+      "valores_anteriores": null,
+      "valores_nuevos": {
+       "ruta": "/api/v1/lotes/1/cerrar/",
+       "metodo": "PATCH"
+      },
+      "motivo": "",
+      "direccion_ip": "172.20.0.1",
+      "ingresos_relacionados": []
+     },
+     {
+      "id": 70,
+      "fecha_hora": "2026-11-26T21:38:46.072246-05:00",
+      "accion": "ACCESO_RECHAZADO",
+      "accion_texto": "Acceso rechazado",
+      "operacion": null,
+      "entidad": "Autorizacion",
+      "id_entidad": null,
+      "referencia": null,
+      "usuario": "supervisor.prueba",
+      "cambios": [
+       {
+        "campo": "ruta",
+        "anterior": null,
+        "nuevo": "/api/v1/consolidacion/mensual/"
+       },
+       {
+        "campo": "metodo",
+        "anterior": null,
+        "nuevo": "GET"
+       }
+      ],
+      "valores_anteriores": null,
+      "valores_nuevos": {
+       "ruta": "/api/v1/consolidacion/mensual/",
+       "metodo": "GET"
+      },
+      "motivo": "",
+      "direccion_ip": "172.20.0.1",
+      "ingresos_relacionados": []
+     },
+     {
+      "id": 69,
+      "fecha_hora": "2026-11-26T21:38:46.060555-05:00",
+      "accion": "ACCESO_RECHAZADO",
+      "accion_texto": "Acceso rechazado",
+      "operacion": null,
+      "entidad": "Autorizacion",
+      "id_entidad": null,
+      "referencia": null,
+      "usuario": "supervisor.prueba",
+      "cambios": [
+       {
+        "campo": "ruta",
+        "anterior": null,
+        "nuevo": "/api/v1/ingresos/1/anular/"
+       },
+       {
+        "campo": "metodo",
+        "anterior": null,
+        "nuevo": "PATCH"
+       }
+      ],
+      "valores_anteriores": null,
+      "valores_nuevos": {
+       "ruta": "/api/v1/ingresos/1/anular/",
+       "metodo": "PATCH"
+      },
+      "motivo": "",
+      "direccion_ip": "172.20.0.1",
+      "ingresos_relacionados": []
+     }
+    ],
+    "mensaje": null
+   },
+   "bytes": 1646
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/catalogo/vehiculos/",
+   "rol": "SUPERVISOR",
+   "codigo": 201,
+   "ms": 33,
+   "tipo": "application/json",
+   "json": {
+    "id": 9,
+    "placa": "J5W-330",
+    "titularidad": "EXTERNO",
+    "capacidad_tn": "20.00",
+    "transportista": 1,
+    "transportista_nombre": "Transportes Huallaga",
+    "tara_tn": null,
+    "fecha_destare": null,
+    "usuario_destare": null,
+    "pendiente_destare": true,
+    "activo": true
+   },
+   "bytes": 235,
+   "enviado": {
+    "placa": "J5W-330",
+    "tipo_titularidad": "EXTERNO",
+    "transportista": 1,
+    "capacidad_tn": "20.00"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 136,
+   "tipo": "application/json",
+   "json": {
+    "borrador": ".eJyVjl9rgzA…",
+    "hora_inicio_registro": "2026-11-27T02:38:46.199935Z",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": null,
+    "reconocimiento": {
+     "exito": false,
+     "motor": "trocr-ticket",
+     "version_motor": "v1-35598224867a",
+     "umbral_confianza": 0.8,
+     "aviso": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente",
+     "campos": [
+      {
+       "nombre": "PLACA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "FECHA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "PESO_BRUTO",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      }
+     ]
+    },
+    "propuesta": {
+     "placa": null,
+     "fecha": null,
+     "peso_bruto_tn": null,
+     "hora": "21:38",
+     "hora_es_propuesta": true
+    },
+    "vehiculo": null,
+    "aviso_placa": null,
+    "inconsistencias": [],
+    "puede_agregar_tipo_mineral": false,
+    "aviso_tipo_mineral": "Si no está en la lista, pida a un administrativo que lo registre"
+   },
+   "bytes": 1257,
+   "archivos": {
+    "imagen": "ticket_legible.jpg"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "rol": "SUPERVISOR",
+   "codigo": 201,
+   "ms": 22,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Ingreso ING-2026-00026 registrado en proceso: pendiente del destare del vehículo J5W-330",
+    "id": 26,
+    "codigo": "ING-2026-00026",
+    "estado": "EN_PROCESO",
+    "placa": "J5W-330",
+    "vehiculo": 9,
+    "tipo_vehiculo": "EXTERNO",
+    "tipo_mineral": 1,
+    "tipo_mineral_codigo": "MOA",
+    "tipo_mineral_nombre": "Mineral óxido Pingüino",
+    "fecha_hora_pesaje": "2026-11-25T16:20:00-05:00",
+    "hora_inicio_registro": "2026-11-26T21:38:46.199935-05:00",
+    "hora_fin_registro": "2026-11-26T21:38:46.322287-05:00",
+    "peso_bruto_tn": "26.40",
+    "tara_tn": null,
+    "peso_neto_tn": null,
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": "",
+    "motivo_sin_respaldo_texto": "",
+    "imagen_url": "/api/v1/ingresos/26/imagen/",
+    "registrado_por": "supervisor.prueba",
+    "motivo_anulacion": null,
+    "anulado_por": null,
+    "reconocimiento": {
+     "id": 11,
+     "hubo_reconocimiento": false,
+     "motivo": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente"
+    },
+    "correccion_revertible": null
+   },
+   "bytes": 927,
+   "enviado": {
+    "borrador": ".eJyVjl9rgzA…",
+    "placa": "J5W-330",
+    "fecha": "2026-11-25",
+    "hora": "16:20",
+    "peso_bruto_tn": "26.40",
+    "tipo_mineral": 1
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/destares/",
+   "rol": "SUPERVISOR",
+   "codigo": 201,
+   "ms": 28,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Destare registrado",
+    "vehiculo": {
+     "id": 9,
+     "placa": "J5W-330",
+     "tara_tn": "12.40",
+     "fecha_destare": "2026-11-27T02:38:46.355060Z"
+    },
+    "ingresos": [
+     {
+      "id": 26,
+      "codigo": "ING-2026-00026",
+      "peso_bruto_tn": "26.40",
+      "peso_neto_tn": "14.00",
+      "estado": "REGISTRADO"
+     }
+    ]
+   },
+   "bytes": 252,
+   "enviado": {
+    "vehiculo": 9,
+    "tara_tn": "12.40"
+   }
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/catalogo/vehiculos/9/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 10,
+   "tipo": "application/json",
+   "json": {
+    "id": 9,
+    "placa": "J5W-330",
+    "titularidad": "EXTERNO",
+    "capacidad_tn": "20.00",
+    "transportista": 1,
+    "transportista_nombre": "Transportes Huallaga",
+    "tara_tn": "12.40",
+    "fecha_destare": "2026-11-26T21:38:46.355060-05:00",
+    "usuario_destare": "supervisor.prueba",
+    "pendiente_destare": false,
+    "activo": true
+   },
+   "bytes": 284
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/lotes/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 201,
+   "ms": 45,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Lote Lote C CP10 abierto",
+    "id": 3,
+    "codigo": "LOT-2026-00003",
+    "nombre": "Lote C CP10",
+    "estado": "ABIERTO",
+    "fecha_apertura": "2026-11-26",
+    "fecha_inicio_recorrido": null,
+    "ruta": "",
+    "destino": "",
+    "destino_texto": "",
+    "observacion_cierre": "",
+    "fecha_cierre": null,
+    "usuario_cierre": null,
+    "composicion": [
+     {
+      "tipo_mineral": {
+       "id": 1,
+       "codigo": "MOA",
+       "nombre": "Mineral óxido Pingüino"
+      },
+      "otro_mineral": false,
+      "autorizacion": null,
+      "ingresos": [],
+      "cantidad": 0,
+      "toneladas": "0.00"
+     }
+    ],
+    "total": {
+     "ingresos": 0,
+     "toneladas": "0.00"
+    },
+    "partes": [],
+    "recorrido": [],
+    "bigbags": [],
+    "siguientes": [],
+    "pendientes": [
+     "el lote sigue abierto"
+    ]
+   },
+   "bytes": 598,
+   "enviado": {
+    "nombre": "Lote C CP10",
+    "tipo_mineral": 1,
+    "fecha_apertura": "2026-11-26"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 30,
+   "tipo": "application/json",
+   "json": {
+    "borrador": ".eJyrVipVsjL…",
+    "hora_inicio_registro": "2026-11-27T02:38:46.447173Z",
+    "sin_respaldo_fotografico": true,
+    "motivo_sin_respaldo": "TICKET_EXTRAVIADO",
+    "reconocimiento": null,
+    "propuesta": {
+     "placa": null,
+     "fecha": null,
+     "peso_bruto_tn": null,
+     "hora": "21:38",
+     "hora_es_propuesta": true
+    },
+    "vehiculo": null,
+    "aviso_placa": null,
+    "inconsistencias": [],
+    "puede_agregar_tipo_mineral": false,
+    "aviso_tipo_mineral": "Si no está en la lista, pida a un administrativo que lo registre"
+   },
+   "bytes": 628,
+   "enviado_formulario": {
+    "sin_foto": "true",
+    "motivo_sin_respaldo": "TICKET_EXTRAVIADO"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "rol": "SUPERVISOR",
+   "codigo": 201,
+   "ms": 41,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Ingreso registrado con el código ING-2026-00027",
+    "id": 27,
+    "codigo": "ING-2026-00027",
+    "estado": "REGISTRADO",
+    "placa": "F7T-615",
+    "vehiculo": 7,
+    "tipo_vehiculo": "EXTERNO",
+    "tipo_mineral": 1,
+    "tipo_mineral_codigo": "MOA",
+    "tipo_mineral_nombre": "Mineral óxido Pingüino",
+    "fecha_hora_pesaje": "2026-11-24T15:40:00-05:00",
+    "hora_inicio_registro": "2026-11-26T21:38:46.447173-05:00",
+    "hora_fin_registro": "2026-11-26T21:38:46.478888-05:00",
+    "peso_bruto_tn": "26.34",
+    "tara_tn": "12.80",
+    "peso_neto_tn": "13.54",
+    "sin_respaldo_fotografico": true,
+    "motivo_sin_respaldo": "TICKET_EXTRAVIADO",
+    "motivo_sin_respaldo_texto": "Ticket extraviado o dañado",
+    "imagen_url": null,
+    "registrado_por": "supervisor.prueba",
+    "motivo_anulacion": null,
+    "anulado_por": null,
+    "reconocimiento": {
+     "id": null,
+     "hubo_reconocimiento": false,
+     "motivo": "Registrado sin fotografía del ticket"
+    },
+    "correccion_revertible": null
+   },
+   "bytes": 860,
+   "enviado": {
+    "borrador": ".eJyrVipVsjL…",
+    "placa": "F7T-615",
+    "fecha": "2026-11-24",
+    "hora": "15:40",
+    "peso_bruto_tn": "26.34",
+    "tipo_mineral": 1
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/lotes/3/ingresos/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 27,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": null,
+    "id": 3,
+    "codigo": "LOT-2026-00003",
+    "nombre": "Lote C CP10",
+    "estado": "ABIERTO",
+    "fecha_apertura": "2026-11-26",
+    "fecha_inicio_recorrido": null,
+    "ruta": "",
+    "destino": "",
+    "destino_texto": "",
+    "observacion_cierre": "",
+    "fecha_cierre": null,
+    "usuario_cierre": null,
+    "composicion": [
+     {
+      "tipo_mineral": {
+       "id": 1,
+       "codigo": "MOA",
+       "nombre": "Mineral óxido Pingüino"
+      },
+      "otro_mineral": false,
+      "autorizacion": null,
+      "ingresos": [
+       {
+        "id": 27,
+        "codigo": "ING-2026-00027",
+        "fecha_hora_pesaje": "2026-11-24T20:40:00Z",
+        "peso_neto_tn": "13.54",
+        "estado": "REGISTRADO",
+        "tardio": false,
+        "secado_propio": false,
+        "otro_mineral": false
+       }
+      ],
+      "cantidad": 1,
+      "toneladas": "13.54"
+     }
+    ],
+    "total": {
+     "ingresos": 1,
+     "toneladas": "13.54"
+    },
+    "partes": [],
+    "recorrido": [],
+    "bigbags": [],
+    "siguientes": [],
+    "pendientes": [
+     "el lote sigue abierto"
+    ]
+   },
+   "bytes": 759,
+   "enviado": {
+    "ingresos": [
+     27
+    ],
+    "autorizacion": ""
+   }
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/lotes/3/iniciar-recorrido/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 26,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Recorrido del lote Lote C CP10 iniciado",
+    "id": 3,
+    "codigo": "LOT-2026-00003",
+    "nombre": "Lote C CP10",
+    "estado": "EN_RECORRIDO",
+    "fecha_apertura": "2026-11-26",
+    "fecha_inicio_recorrido": "2026-11-26T21:38:46.531390-05:00",
+    "ruta": "",
+    "destino": "",
+    "destino_texto": "",
+    "observacion_cierre": "",
+    "fecha_cierre": null,
+    "usuario_cierre": null,
+    "composicion": [
+     {
+      "tipo_mineral": {
+       "id": 1,
+       "codigo": "MOA",
+       "nombre": "Mineral óxido Pingüino"
+      },
+      "otro_mineral": false,
+      "autorizacion": null,
+      "ingresos": [
+       {
+        "id": 27,
+        "codigo": "ING-2026-00027",
+        "fecha_hora_pesaje": "2026-11-24T20:40:00Z",
+        "peso_neto_tn": "13.54",
+        "estado": "REGISTRADO",
+        "tardio": false,
+        "secado_propio": false,
+        "otro_mineral": false
+       }
+      ],
+      "cantidad": 1,
+      "toneladas": "13.54"
+     }
+    ],
+    "total": {
+     "ingresos": 1,
+     "toneladas": "13.54"
+    },
+    "partes": [],
+    "recorrido": [],
+    "bigbags": [],
+    "siguientes": [
+     {
+      "carga": "Lote C CP10",
+      "parte": null,
+      "ingreso": null,
+      "etapa": "SECADO",
+      "elegir_ruta": false
+     }
+    ],
+    "pendientes": [
+     "falta el secado del lote"
+    ]
+   },
+   "bytes": 922,
+   "enviado": {}
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/lotes/3/etapas/",
+   "rol": "SUPERVISOR",
+   "codigo": 201,
+   "ms": 29,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Etapa Secado registrada para Lote C CP10",
+    "paso": {
+     "id": 9,
+     "etapa": "SECADO",
+     "carga": "Lote C CP10"
+    },
+    "id": 3,
+    "codigo": "LOT-2026-00003",
+    "nombre": "Lote C CP10",
+    "estado": "EN_RECORRIDO",
+    "fecha_apertura": "2026-11-26",
+    "fecha_inicio_recorrido": "2026-11-26T21:38:46.531390-05:00",
+    "ruta": "",
+    "destino": "",
+    "destino_texto": "",
+    "observacion_cierre": "",
+    "fecha_cierre": null,
+    "usuario_cierre": null,
+    "composicion": [
+     {
+      "tipo_mineral": {
+       "id": 1,
+       "codigo": "MOA",
+       "nombre": "Mineral óxido Pingüino"
+      },
+      "otro_mineral": false,
+      "autorizacion": null,
+      "ingresos": [
+       {
+        "id": 27,
+        "codigo": "ING-2026-00027",
+        "fecha_hora_pesaje": "2026-11-24T20:40:00Z",
+        "peso_neto_tn": "13.54",
+        "estado": "REGISTRADO",
+        "tardio": false,
+        "secado_propio": false,
+        "otro_mineral": false
+       }
+      ],
+      "cantidad": 1,
+      "toneladas": "13.54"
+     }
+    ],
+    "total": {
+     "ingresos": 1,
+     "toneladas": "13.54"
+    },
+    "partes": [],
+    "recorrido": [
+     {
+      "id": 9,
+      "etapa": "SECADO",
+      "etapa_texto": "Secado",
+      "carga": "Lote C CP10",
+      "parte": null,
+      "ingreso_tardio": null,
+      "fecha_hora": "2026-11-27T02:38:46.557099Z",
+      "usuario": "supervisor.prueba",
+      "horas_molienda": null,
+      "observacion": ""
+     }
+    ],
+    "bigbags": [],
+    "siguientes": [
+     {
+      "carga": "Lote C CP10",
+      "parte": null,
+      "ingreso": null,
+      "etapa": null,
+      "elegir_ruta": true
+     }
+    ],
+    "pendientes": [
+     "Lote C CP10: definir la ruta"
+    ]
+   },
+   "bytes": 1194,
+   "enviado": {
+    "etapa": "SECADO"
+   }
+  }
+ ]
+}

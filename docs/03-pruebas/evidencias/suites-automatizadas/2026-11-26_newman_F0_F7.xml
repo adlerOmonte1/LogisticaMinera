@@ -1,0 +1,1394 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="LogisticaMinera API v1" tests="261" time="17.477">
+  <testsuite name="00 · Sesiones / Sesión · ADMINISTRADOR -> 200" id="c89ee1fd-9039-43d4-bdc0-ee67252094de" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.136">
+    <testcase name="Responde dentro del umbral" time="0.136" classname="00SesionesSesionAdministrador200"/>
+    <testcase name="HTTP 200" time="0.136" classname="00SesionesSesionAdministrador200"/>
+    <testcase name="Entrega access y refresh" time="0.136" classname="00SesionesSesionAdministrador200"/>
+    <testcase name="Rol ADMINISTRADOR" time="0.136" classname="00SesionesSesionAdministrador200"/>
+  </testsuite>
+  <testsuite name="00 · Sesiones / Sesión · ADMINISTRATIVO -> 200" id="a808f6f4-ee52-45d1-b0f7-a94af4eaf2c2" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.086">
+    <testcase name="Responde dentro del umbral" time="0.086" classname="00SesionesSesionAdministrativo200"/>
+    <testcase name="HTTP 200" time="0.086" classname="00SesionesSesionAdministrativo200"/>
+    <testcase name="Entrega access y refresh" time="0.086" classname="00SesionesSesionAdministrativo200"/>
+    <testcase name="Rol ADMINISTRATIVO" time="0.086" classname="00SesionesSesionAdministrativo200"/>
+  </testsuite>
+  <testsuite name="00 · Sesiones / Sesión · SUPERVISOR -> 200" id="a3559a79-2aa3-4b77-ab1f-b7ebdd26f0f1" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.085">
+    <testcase name="Responde dentro del umbral" time="0.085" classname="00SesionesSesionSupervisor200"/>
+    <testcase name="HTTP 200" time="0.085" classname="00SesionesSesionSupervisor200"/>
+    <testcase name="Entrega access y refresh" time="0.085" classname="00SesionesSesionSupervisor200"/>
+    <testcase name="Rol SUPERVISOR" time="0.085" classname="00SesionesSesionSupervisor200"/>
+  </testsuite>
+  <testsuite name="F0 · Salud y esquema / F0 · Esquema OpenAPI -> 200" id="d2c98567-5bc6-4dc1-86d5-d53c772f53b9" timestamp="2026-11-27T02:12:09.987Z" tests="6" failures="0" errors="0" time="0.180">
+    <testcase name="Responde dentro del umbral" time="0.180" classname="F0SaludYEsquemaF0EsquemaOpenApi200"/>
+    <testcase name="HTTP 200" time="0.180" classname="F0SaludYEsquemaF0EsquemaOpenApi200"/>
+    <testcase name="Documento OpenAPI 3" time="0.180" classname="F0SaludYEsquemaF0EsquemaOpenApi200"/>
+    <testcase name="Título de la línea base 2.1" time="0.180" classname="F0SaludYEsquemaF0EsquemaOpenApi200"/>
+    <testcase name="Publica la ruta de tipos de mineral" time="0.180" classname="F0SaludYEsquemaF0EsquemaOpenApi200"/>
+    <testcase name="No publica rutas de productos" time="0.180" classname="F0SaludYEsquemaF0EsquemaOpenApi200"/>
+  </testsuite>
+  <testsuite name="F0 · Salud y esquema / F0 · Documentación de la API -> 200" id="40698182-3782-405b-8bcd-8718cfc27386" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.008">
+    <testcase name="Responde dentro del umbral" time="0.008" classname="F0SaludYEsquemaF0DocumentacionDeLaApi200"/>
+    <testcase name="HTTP 200" time="0.008" classname="F0SaludYEsquemaF0DocumentacionDeLaApi200"/>
+    <testcase name="Interfaz de documentación" time="0.008" classname="F0SaludYEsquemaF0DocumentacionDeLaApi200"/>
+  </testsuite>
+  <testsuite name="F0 · Salud y esquema / F0 · Tipos de mineral con sesión -> 200" id="ca4e5b5d-5173-4d14-848d-48b25d920a02" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F0SaludYEsquemaF0TiposDeMineralConSesion200"/>
+    <testcase name="HTTP 200" time="0.011" classname="F0SaludYEsquemaF0TiposDeMineralConSesion200"/>
+    <testcase name="Listado paginado" time="0.011" classname="F0SaludYEsquemaF0TiposDeMineralConSesion200"/>
+  </testsuite>
+  <testsuite name="F0 · Salud y esquema / F0 · Tipos de mineral sin sesión -> 401" id="88bb09c6-9184-4090-be48-23e084b6e4e8" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.014">
+    <testcase name="Responde dentro del umbral" time="0.014" classname="F0SaludYEsquemaF0TiposDeMineralSinSesion401"/>
+    <testcase name="HTTP 401" time="0.014" classname="F0SaludYEsquemaF0TiposDeMineralSinSesion401"/>
+    <testcase name="Cuerpo uniforme (D-23)" time="0.014" classname="F0SaludYEsquemaF0TiposDeMineralSinSesion401"/>
+    <testcase name="Código NO_AUTENTICADO" time="0.014" classname="F0SaludYEsquemaF0TiposDeMineralSinSesion401"/>
+  </testsuite>
+  <testsuite name="F0 · Salud y esquema / F0 · Ruta anterior de productos -> 404" id="e43382d4-f20a-4a3a-8110-840833ef0025" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.007">
+    <testcase name="Responde dentro del umbral" time="0.007" classname="F0SaludYEsquemaF0RutaAnteriorDeProductos404"/>
+    <testcase name="HTTP 404: la ruta del diseño anterior ya no existe" time="0.007" classname="F0SaludYEsquemaF0RutaAnteriorDeProductos404"/>
+  </testsuite>
+  <testsuite name="F0 · Salud y esquema / F0 · Ruta de salidas del alcance anterior retirada -> 404" id="fd20a5b5-196f-4a02-a22a-19bd0a784d51" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="Responde dentro del umbral" time="0.005" classname="F0SaludYEsquemaF0RutaDeSalidasDelAlcanceAnteriorRetirada404"/>
+    <testcase name="HTTP 404: las salidas del alcance anterior se retiraron" time="0.005" classname="F0SaludYEsquemaF0RutaDeSalidasDelAlcanceAnteriorRetirada404"/>
+  </testsuite>
+  <testsuite name="F1 · M01 Autenticacion y roles / Preparación · Crea el usuario desechable -> 201" id="1df9ad31-816f-49d8-a2f5-2353df84d897" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.094">
+    <testcase name="Responde dentro del umbral" time="0.094" classname="F1M01AutenticacionYRolesPreparacionCreaElUsuarioDesechable201"/>
+    <testcase name="HTTP 201" time="0.094" classname="F1M01AutenticacionYRolesPreparacionCreaElUsuarioDesechable201"/>
+  </testsuite>
+  <testsuite name="F1 · M01 Autenticacion y roles / Preparación · Crea el usuario para el bloqueo -> 201" id="70c3d54b-c6a0-46e4-bdd9-08fa7e149214" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.087">
+    <testcase name="Responde dentro del umbral" time="0.087" classname="F1M01AutenticacionYRolesPreparacionCreaElUsuarioParaElBloqueo201"/>
+    <testcase name="HTTP 201" time="0.087" classname="F1M01AutenticacionYRolesPreparacionCreaElUsuarioParaElBloqueo201"/>
+  </testsuite>
+  <testsuite name="F1 · M01 Autenticacion y roles / HU-M01-01 · CA01 · Credenciales válidas -> 200" id="ba71317a-1b04-4fff-9efb-692fd916f39d" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.085">
+    <testcase name="Responde dentro del umbral" time="0.085" classname="F1M01AutenticacionYRolesHuM0101Ca01CredencialesValidas200"/>
+    <testcase name="HTTP 200" time="0.085" classname="F1M01AutenticacionYRolesHuM0101Ca01CredencialesValidas200"/>
+    <testcase name="Rol y marca de clave" time="0.085" classname="F1M01AutenticacionYRolesHuM0101Ca01CredencialesValidas200"/>
+  </testsuite>
+  <testsuite name="F1 · M01 Autenticacion y roles / HU-M01-01 · CA02 · Credenciales inválidas -> 401" id="75cb0c04-394c-4cdc-a49b-b36b38220dbd" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.082">
+    <testcase name="Responde dentro del umbral" time="0.082" classname="F1M01AutenticacionYRolesHuM0101Ca02CredencialesInvalidas401"/>
+    <testcase name="HTTP 401" time="0.082" classname="F1M01AutenticacionYRolesHuM0101Ca02CredencialesInvalidas401"/>
+    <testcase name="Cuerpo uniforme" time="0.082" classname="F1M01AutenticacionYRolesHuM0101Ca02CredencialesInvalidas401"/>
+    <testcase name="Mensaje literal" time="0.082" classname="F1M01AutenticacionYRolesHuM0101Ca02CredencialesInvalidas401"/>
+  </testsuite>
+  <testsuite name="F1 · M01 Autenticacion y roles / HU-M01-01 · CA03 · Quinto intento fallido bloquea -> 423" id="c5b8916e-aaa3-40d1-8773-8b29cf2215a6" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.126">
+    <testcase name="Responde dentro del umbral" time="0.126" classname="F1M01AutenticacionYRolesHuM0101Ca03QuintoIntentoFallidoBloquea423"/>
+    <testcase name="HTTP 423" time="0.126" classname="F1M01AutenticacionYRolesHuM0101Ca03QuintoIntentoFallidoBloquea423"/>
+    <testcase name="Cuerpo uniforme" time="0.126" classname="F1M01AutenticacionYRolesHuM0101Ca03QuintoIntentoFallidoBloquea423"/>
+    <testcase name="Mensaje literal" time="0.126" classname="F1M01AutenticacionYRolesHuM0101Ca03QuintoIntentoFallidoBloquea423"/>
+  </testsuite>
+  <testsuite name="F1 · M01 Autenticacion y roles / HU-M01-01 · CA03 · Bloqueada aun con la clave correcta -> 423" id="94724966-c421-4788-8ab5-3907c408f509" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.009">
+    <testcase name="Responde dentro del umbral" time="0.009" classname="F1M01AutenticacionYRolesHuM0101Ca03BloqueadaAunConLaClaveCorrecta423"/>
+    <testcase name="HTTP 423" time="0.009" classname="F1M01AutenticacionYRolesHuM0101Ca03BloqueadaAunConLaClaveCorrecta423"/>
+    <testcase name="Cuerpo uniforme" time="0.009" classname="F1M01AutenticacionYRolesHuM0101Ca03BloqueadaAunConLaClaveCorrecta423"/>
+    <testcase name="Mensaje literal" time="0.009" classname="F1M01AutenticacionYRolesHuM0101Ca03BloqueadaAunConLaClaveCorrecta423"/>
+  </testsuite>
+  <testsuite name="F1 · M01 Autenticacion y roles / HU-M01-01 · CA06 · Token inválido -> 401" id="c83f76f9-89d1-4803-9ceb-f3bdee6e7c39" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="Responde dentro del umbral" time="0.002" classname="F1M01AutenticacionYRolesHuM0101Ca06TokenInvalido401"/>
+    <testcase name="HTTP 401" time="0.002" classname="F1M01AutenticacionYRolesHuM0101Ca06TokenInvalido401"/>
+  </testsuite>
+  <testsuite name="F1 · M01 Autenticacion y roles / HU-M01-02 · CA02 · Nombre de usuario duplicado -> 400" id="064b3bc8-6428-4208-9f3a-af2ae6f93b3a" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.010">
+    <testcase name="Responde dentro del umbral" time="0.010" classname="F1M01AutenticacionYRolesHuM0102Ca02NombreDeUsuarioDuplicado400"/>
+    <testcase name="HTTP 400" time="0.010" classname="F1M01AutenticacionYRolesHuM0102Ca02NombreDeUsuarioDuplicado400"/>
+    <testcase name="Cuerpo uniforme" time="0.010" classname="F1M01AutenticacionYRolesHuM0102Ca02NombreDeUsuarioDuplicado400"/>
+    <testcase name="Mensaje literal" time="0.010" classname="F1M01AutenticacionYRolesHuM0102Ca02NombreDeUsuarioDuplicado400"/>
+  </testsuite>
+  <testsuite name="F1 · M01 Autenticacion y roles / HU-M01-02 · CA04 · Supervisor en la gestión de usuarios -> 403" id="3e5a2b26-7842-4ff4-bc42-4164f687813a" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F1M01AutenticacionYRolesHuM0102Ca04SupervisorEnLaGestionDeUsuarios403"/>
+    <testcase name="HTTP 403" time="0.011" classname="F1M01AutenticacionYRolesHuM0102Ca04SupervisorEnLaGestionDeUsuarios403"/>
+    <testcase name="Cuerpo uniforme" time="0.011" classname="F1M01AutenticacionYRolesHuM0102Ca04SupervisorEnLaGestionDeUsuarios403"/>
+    <testcase name="Mensaje literal" time="0.011" classname="F1M01AutenticacionYRolesHuM0102Ca04SupervisorEnLaGestionDeUsuarios403"/>
+  </testsuite>
+  <testsuite name="F1 · M01 Autenticacion y roles / HU-M01-02 · CA04 · Administrativo en la gestión de usuarios -> 403" id="e0d64cb7-385a-454c-83d3-bae51030a1ef" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F1M01AutenticacionYRolesHuM0102Ca04AdministrativoEnLaGestionDeUsuarios403"/>
+    <testcase name="HTTP 403" time="0.011" classname="F1M01AutenticacionYRolesHuM0102Ca04AdministrativoEnLaGestionDeUsuarios403"/>
+    <testcase name="Cuerpo uniforme" time="0.011" classname="F1M01AutenticacionYRolesHuM0102Ca04AdministrativoEnLaGestionDeUsuarios403"/>
+    <testcase name="Mensaje literal" time="0.011" classname="F1M01AutenticacionYRolesHuM0102Ca04AdministrativoEnLaGestionDeUsuarios403"/>
+  </testsuite>
+  <testsuite name="F1 · M01 Autenticacion y roles / HU-M01-03 · CA02 · Supervisor crea usuarios -> 403" id="af3c3e0f-9f04-44b3-ade0-2043c21eff0e" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.012">
+    <testcase name="Responde dentro del umbral" time="0.012" classname="F1M01AutenticacionYRolesHuM0103Ca02SupervisorCreaUsuarios403"/>
+    <testcase name="HTTP 403" time="0.012" classname="F1M01AutenticacionYRolesHuM0103Ca02SupervisorCreaUsuarios403"/>
+    <testcase name="Cuerpo uniforme" time="0.012" classname="F1M01AutenticacionYRolesHuM0103Ca02SupervisorCreaUsuarios403"/>
+    <testcase name="Mensaje literal" time="0.012" classname="F1M01AutenticacionYRolesHuM0103Ca02SupervisorCreaUsuarios403"/>
+  </testsuite>
+  <testsuite name="F1 · M01 Autenticacion y roles / HU-M01-02 · CA06 · Contraseña actual incorrecta -> 400" id="3c4ad1e0-c501-4701-a2cd-5667d4dd8d2e" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.080">
+    <testcase name="Responde dentro del umbral" time="0.080" classname="F1M01AutenticacionYRolesHuM0102Ca06ContrasenaActualIncorrecta400"/>
+    <testcase name="HTTP 400" time="0.080" classname="F1M01AutenticacionYRolesHuM0102Ca06ContrasenaActualIncorrecta400"/>
+    <testcase name="Cuerpo uniforme" time="0.080" classname="F1M01AutenticacionYRolesHuM0102Ca06ContrasenaActualIncorrecta400"/>
+    <testcase name="Mensaje literal" time="0.080" classname="F1M01AutenticacionYRolesHuM0102Ca06ContrasenaActualIncorrecta400"/>
+  </testsuite>
+  <testsuite name="F1 · M01 Autenticacion y roles / HU-M01-02 · CA07 · Contraseña nueva corta -> 400" id="0adb30a1-4183-4ac5-9a34-c4ea717e86a3" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.082">
+    <testcase name="Responde dentro del umbral" time="0.082" classname="F1M01AutenticacionYRolesHuM0102Ca07ContrasenaNuevaCorta400"/>
+    <testcase name="HTTP 400" time="0.082" classname="F1M01AutenticacionYRolesHuM0102Ca07ContrasenaNuevaCorta400"/>
+    <testcase name="Cuerpo uniforme" time="0.082" classname="F1M01AutenticacionYRolesHuM0102Ca07ContrasenaNuevaCorta400"/>
+    <testcase name="Mensaje literal" time="0.082" classname="F1M01AutenticacionYRolesHuM0102Ca07ContrasenaNuevaCorta400"/>
+  </testsuite>
+  <testsuite name="F1 · M01 Autenticacion y roles / HU-M01-02 · CA11 · Las contraseñas no coinciden -> 400" id="a772408c-97a9-47a1-bc74-87a51d2e397b" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.079">
+    <testcase name="Responde dentro del umbral" time="0.079" classname="F1M01AutenticacionYRolesHuM0102Ca11LasContrasenasNoCoinciden400"/>
+    <testcase name="HTTP 400" time="0.079" classname="F1M01AutenticacionYRolesHuM0102Ca11LasContrasenasNoCoinciden400"/>
+    <testcase name="Cuerpo uniforme" time="0.079" classname="F1M01AutenticacionYRolesHuM0102Ca11LasContrasenasNoCoinciden400"/>
+    <testcase name="Mensaje literal" time="0.079" classname="F1M01AutenticacionYRolesHuM0102Ca11LasContrasenasNoCoinciden400"/>
+  </testsuite>
+  <testsuite name="F1 · M01 Autenticacion y roles / HU-M01-02 · CA08 · Restablecer contraseña -> 200" id="3504f7eb-5766-4685-a1c5-86b923318da2" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.083">
+    <testcase name="Responde dentro del umbral" time="0.083" classname="F1M01AutenticacionYRolesHuM0102Ca08RestablecerContrasena200"/>
+    <testcase name="HTTP 200" time="0.083" classname="F1M01AutenticacionYRolesHuM0102Ca08RestablecerContrasena200"/>
+    <testcase name="Contraseña temporal de al menos 8" time="0.083" classname="F1M01AutenticacionYRolesHuM0102Ca08RestablecerContrasena200"/>
+  </testsuite>
+  <testsuite name="F1 · M01 Autenticacion y roles / HU-M01-01 · CA09 · Sesión con la contraseña temporal -> 200" id="4c8726ec-b1c3-4e0f-a337-61f4a3bfd99e" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.084">
+    <testcase name="Responde dentro del umbral" time="0.084" classname="F1M01AutenticacionYRolesHuM0101Ca09SesionConLaContrasenaTemporal200"/>
+    <testcase name="HTTP 200" time="0.084" classname="F1M01AutenticacionYRolesHuM0101Ca09SesionConLaContrasenaTemporal200"/>
+    <testcase name="Marca de cambio obligatorio" time="0.084" classname="F1M01AutenticacionYRolesHuM0101Ca09SesionConLaContrasenaTemporal200"/>
+  </testsuite>
+  <testsuite name="F1 · M01 Autenticacion y roles / HU-M01-01 · CA09 · Otra operación con la temporal -> 403" id="cbdd760f-ab04-4307-9b21-c50d04351ab1" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.009">
+    <testcase name="Responde dentro del umbral" time="0.009" classname="F1M01AutenticacionYRolesHuM0101Ca09OtraOperacionConLaTemporal403"/>
+    <testcase name="HTTP 403" time="0.009" classname="F1M01AutenticacionYRolesHuM0101Ca09OtraOperacionConLaTemporal403"/>
+    <testcase name="Cuerpo uniforme" time="0.009" classname="F1M01AutenticacionYRolesHuM0101Ca09OtraOperacionConLaTemporal403"/>
+    <testcase name="Mensaje literal" time="0.009" classname="F1M01AutenticacionYRolesHuM0101Ca09OtraOperacionConLaTemporal403"/>
+  </testsuite>
+  <testsuite name="F1 · M01 Autenticacion y roles / HU-M01-02 · CA05 · Cambio de la propia contraseña -> 200" id="6543881f-c739-4368-811a-4ba33bf209b4" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.154">
+    <testcase name="Responde dentro del umbral" time="0.154" classname="F1M01AutenticacionYRolesHuM0102Ca05CambioDeLaPropiaContrasena200"/>
+    <testcase name="HTTP 200" time="0.154" classname="F1M01AutenticacionYRolesHuM0102Ca05CambioDeLaPropiaContrasena200"/>
+    <testcase name="Mensaje" time="0.154" classname="F1M01AutenticacionYRolesHuM0102Ca05CambioDeLaPropiaContrasena200"/>
+  </testsuite>
+  <testsuite name="F1 · M01 Autenticacion y roles / HU-M01-01 · CA09 · Tras el cambio, opera normalmente -> 200" id="e16fa91e-3f89-4c2a-84e8-a6d430cb5684" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F1M01AutenticacionYRolesHuM0101Ca09TrasElCambioOperaNormalmente200"/>
+    <testcase name="HTTP 200" time="0.011" classname="F1M01AutenticacionYRolesHuM0101Ca09TrasElCambioOperaNormalmente200"/>
+  </testsuite>
+  <testsuite name="F1 · M01 Autenticacion y roles / HU-M01-03 · CA03 · Antes del cambio de rol -> 403" id="6535bcae-2973-4588-9e29-1b232ec5f438" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F1M01AutenticacionYRolesHuM0103Ca03AntesDelCambioDeRol403"/>
+    <testcase name="HTTP 403" time="0.011" classname="F1M01AutenticacionYRolesHuM0103Ca03AntesDelCambioDeRol403"/>
+    <testcase name="Cuerpo uniforme" time="0.011" classname="F1M01AutenticacionYRolesHuM0103Ca03AntesDelCambioDeRol403"/>
+    <testcase name="Mensaje literal" time="0.011" classname="F1M01AutenticacionYRolesHuM0103Ca03AntesDelCambioDeRol403"/>
+  </testsuite>
+  <testsuite name="F1 · M01 Autenticacion y roles / HU-M01-03 · CA03 · El administrador le da el rol Administrador -> 200" id="466b28c2-02d5-4bb7-99f1-7f2481eb4fd9" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.015">
+    <testcase name="Responde dentro del umbral" time="0.015" classname="F1M01AutenticacionYRolesHuM0103Ca03ElAdministradorLeDaElRolAdministrador200"/>
+    <testcase name="HTTP 200" time="0.015" classname="F1M01AutenticacionYRolesHuM0103Ca03ElAdministradorLeDaElRolAdministrador200"/>
+    <testcase name="Rol nuevo" time="0.015" classname="F1M01AutenticacionYRolesHuM0103Ca03ElAdministradorLeDaElRolAdministrador200"/>
+  </testsuite>
+  <testsuite name="F1 · M01 Autenticacion y roles / HU-M01-03 · CA03 · Siguiente acción con el mismo token -> 200" id="7cad8235-6c45-455d-ae1a-d71c8f1d78ca" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F1M01AutenticacionYRolesHuM0103Ca03SiguienteAccionConElMismoToken200"/>
+    <testcase name="HTTP 200" time="0.011" classname="F1M01AutenticacionYRolesHuM0103Ca03SiguienteAccionConElMismoToken200"/>
+  </testsuite>
+  <testsuite name="F1 · M01 Autenticacion y roles / HU-M01-02 · CA09 · Desactivar la propia cuenta -> 400" id="39897404-b5d1-4e1f-bc09-c936ada3deb5" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.009">
+    <testcase name="Responde dentro del umbral" time="0.009" classname="F1M01AutenticacionYRolesHuM0102Ca09DesactivarLaPropiaCuenta400"/>
+    <testcase name="HTTP 400" time="0.009" classname="F1M01AutenticacionYRolesHuM0102Ca09DesactivarLaPropiaCuenta400"/>
+    <testcase name="Cuerpo uniforme" time="0.009" classname="F1M01AutenticacionYRolesHuM0102Ca09DesactivarLaPropiaCuenta400"/>
+    <testcase name="Mensaje literal" time="0.009" classname="F1M01AutenticacionYRolesHuM0102Ca09DesactivarLaPropiaCuenta400"/>
+  </testsuite>
+  <testsuite name="F1 · M01 Autenticacion y roles / HU-M01-02 · CA03 · Desactivar un usuario -> 200" id="c29a5530-94d2-4c29-98ad-ec6b782b37c1" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.013">
+    <testcase name="Responde dentro del umbral" time="0.013" classname="F1M01AutenticacionYRolesHuM0102Ca03DesactivarUnUsuario200"/>
+    <testcase name="HTTP 200" time="0.013" classname="F1M01AutenticacionYRolesHuM0102Ca03DesactivarUnUsuario200"/>
+    <testcase name="Mensaje" time="0.013" classname="F1M01AutenticacionYRolesHuM0102Ca03DesactivarUnUsuario200"/>
+  </testsuite>
+  <testsuite name="F1 · M01 Autenticacion y roles / HU-M01-01 · CA04 · Cuenta inactiva -> 401" id="4912066d-61db-4a03-a07a-9ca085ab4f9c" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.088">
+    <testcase name="Responde dentro del umbral" time="0.088" classname="F1M01AutenticacionYRolesHuM0101Ca04CuentaInactiva401"/>
+    <testcase name="HTTP 401" time="0.088" classname="F1M01AutenticacionYRolesHuM0101Ca04CuentaInactiva401"/>
+    <testcase name="Cuerpo uniforme" time="0.088" classname="F1M01AutenticacionYRolesHuM0101Ca04CuentaInactiva401"/>
+    <testcase name="Mensaje literal" time="0.088" classname="F1M01AutenticacionYRolesHuM0101Ca04CuentaInactiva401"/>
+  </testsuite>
+  <testsuite name="F1 · M01 Autenticacion y roles / HU-M01-02 · CA10 · Reactivar un usuario -> 200" id="1b381b52-7c3c-4c9b-be48-11e91109173c" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.013">
+    <testcase name="Responde dentro del umbral" time="0.013" classname="F1M01AutenticacionYRolesHuM0102Ca10ReactivarUnUsuario200"/>
+    <testcase name="HTTP 200" time="0.013" classname="F1M01AutenticacionYRolesHuM0102Ca10ReactivarUnUsuario200"/>
+    <testcase name="Mensaje y rol" time="0.013" classname="F1M01AutenticacionYRolesHuM0102Ca10ReactivarUnUsuario200"/>
+  </testsuite>
+  <testsuite name="F1 · M01 Autenticacion y roles / HU-M01-01 · CA05 · Cerrar sesión -> 204" id="0e404a14-effe-472c-b8bd-735828b3a384" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.014">
+    <testcase name="Responde dentro del umbral" time="0.014" classname="F1M01AutenticacionYRolesHuM0101Ca05CerrarSesion204"/>
+    <testcase name="HTTP 204" time="0.014" classname="F1M01AutenticacionYRolesHuM0101Ca05CerrarSesion204"/>
+  </testsuite>
+  <testsuite name="F1 · M01 Autenticacion y roles / HU-M01-01 · CA05 · El refresh cerrado ya no sirve -> 401" id="cef8b922-ac18-4d45-aca6-4eaba9a68203" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.009">
+    <testcase name="Responde dentro del umbral" time="0.009" classname="F1M01AutenticacionYRolesHuM0101Ca05ElRefreshCerradoYaNoSirve401"/>
+    <testcase name="HTTP 401" time="0.009" classname="F1M01AutenticacionYRolesHuM0101Ca05ElRefreshCerradoYaNoSirve401"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / Preparación · Datos de la corrida y vehículo con tara del catálogo provisional -> 200" id="ae35a360-f70c-41c8-b9ac-1d4ff290a845" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F2M02CatalogoMaestroPreparacionDatosDeLaCorridaYVehiculoConTaraDelCatalogoProvisional200"/>
+    <testcase name="HTTP 200" time="0.011" classname="F2M02CatalogoMaestroPreparacionDatosDeLaCorridaYVehiculoConTaraDelCatalogoProvisional200"/>
+    <testcase name="El catálogo provisional está cargado" time="0.011" classname="F2M02CatalogoMaestroPreparacionDatosDeLaCorridaYVehiculoConTaraDelCatalogoProvisional200"/>
+    <testcase name="V2K-841 con tara 11.80" time="0.011" classname="F2M02CatalogoMaestroPreparacionDatosDeLaCorridaYVehiculoConTaraDelCatalogoProvisional200"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-01 · CA01 · Alta de vehículo propio -> 201" id="baff0873-de9c-4de5-95d3-ed7378b677c4" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.014">
+    <testcase name="Responde dentro del umbral" time="0.014" classname="F2M02CatalogoMaestroHuM0201Ca01AltaDeVehiculoPropio201"/>
+    <testcase name="HTTP 201" time="0.014" classname="F2M02CatalogoMaestroHuM0201Ca01AltaDeVehiculoPropio201"/>
+    <testcase name="Activo y propio, sin transportista (CA05)" time="0.014" classname="F2M02CatalogoMaestroHuM0201Ca01AltaDeVehiculoPropio201"/>
+    <testcase name="Sin tara, pendiente de destare (CA08)" time="0.014" classname="F2M02CatalogoMaestroHuM0201Ca01AltaDeVehiculoPropio201"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-01 · CA02 · Placa duplicada -> 400" id="ad03dd45-cc96-4c01-b4f9-4eb0bda03cfc" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F2M02CatalogoMaestroHuM0201Ca02PlacaDuplicada400"/>
+    <testcase name="HTTP 400" time="0.011" classname="F2M02CatalogoMaestroHuM0201Ca02PlacaDuplicada400"/>
+    <testcase name="Cuerpo uniforme" time="0.011" classname="F2M02CatalogoMaestroHuM0201Ca02PlacaDuplicada400"/>
+    <testcase name="Mensaje literal" time="0.011" classname="F2M02CatalogoMaestroHuM0201Ca02PlacaDuplicada400"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-01 · CA03 · Placa con formato inválido -> 400" id="e6e2da35-3f1f-4720-8829-b0940353b918" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.009">
+    <testcase name="Responde dentro del umbral" time="0.009" classname="F2M02CatalogoMaestroHuM0201Ca03PlacaConFormatoInvalido400"/>
+    <testcase name="HTTP 400" time="0.009" classname="F2M02CatalogoMaestroHuM0201Ca03PlacaConFormatoInvalido400"/>
+    <testcase name="Cuerpo uniforme" time="0.009" classname="F2M02CatalogoMaestroHuM0201Ca03PlacaConFormatoInvalido400"/>
+    <testcase name="Mensaje literal" time="0.009" classname="F2M02CatalogoMaestroHuM0201Ca03PlacaConFormatoInvalido400"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-01 · CA04 · Externo sin transportista -> 400" id="9765d633-e39e-4bb1-a650-64761289a403" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.010">
+    <testcase name="Responde dentro del umbral" time="0.010" classname="F2M02CatalogoMaestroHuM0201Ca04ExternoSinTransportista400"/>
+    <testcase name="HTTP 400" time="0.010" classname="F2M02CatalogoMaestroHuM0201Ca04ExternoSinTransportista400"/>
+    <testcase name="Cuerpo uniforme" time="0.010" classname="F2M02CatalogoMaestroHuM0201Ca04ExternoSinTransportista400"/>
+    <testcase name="Mensaje literal" time="0.010" classname="F2M02CatalogoMaestroHuM0201Ca04ExternoSinTransportista400"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-03 · CA01 · Alta de transportista -> 201" id="a23fe448-2208-45b4-a1d7-faa84b298f46" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.014">
+    <testcase name="Responde dentro del umbral" time="0.014" classname="F2M02CatalogoMaestroHuM0203Ca01AltaDeTransportista201"/>
+    <testcase name="HTTP 201" time="0.014" classname="F2M02CatalogoMaestroHuM0203Ca01AltaDeTransportista201"/>
+    <testcase name="Activo" time="0.014" classname="F2M02CatalogoMaestroHuM0203Ca01AltaDeTransportista201"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-03 · CA02 · RUC de diez dígitos -> 400" id="0287183c-cccf-4034-a57d-595212688178" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.009">
+    <testcase name="Responde dentro del umbral" time="0.009" classname="F2M02CatalogoMaestroHuM0203Ca02RucDeDiezDigitos400"/>
+    <testcase name="HTTP 400" time="0.009" classname="F2M02CatalogoMaestroHuM0203Ca02RucDeDiezDigitos400"/>
+    <testcase name="Cuerpo uniforme" time="0.009" classname="F2M02CatalogoMaestroHuM0203Ca02RucDeDiezDigitos400"/>
+    <testcase name="Mensaje literal" time="0.009" classname="F2M02CatalogoMaestroHuM0203Ca02RucDeDiezDigitos400"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-03 · CA04 · RUC duplicado -> 400" id="47cb814c-b154-4af8-bd17-1cd81d3ad005" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.010">
+    <testcase name="Responde dentro del umbral" time="0.010" classname="F2M02CatalogoMaestroHuM0203Ca04RucDuplicado400"/>
+    <testcase name="HTTP 400" time="0.010" classname="F2M02CatalogoMaestroHuM0203Ca04RucDuplicado400"/>
+    <testcase name="Cuerpo uniforme" time="0.010" classname="F2M02CatalogoMaestroHuM0203Ca04RucDuplicado400"/>
+    <testcase name="Mensaje literal" time="0.010" classname="F2M02CatalogoMaestroHuM0203Ca04RucDuplicado400"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-01 · CA12 · Supervisor da de alta un externo desde el registro -> 201" id="e60c982e-1d2a-47e6-8102-f66a7594c127" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.014">
+    <testcase name="Responde dentro del umbral" time="0.014" classname="F2M02CatalogoMaestroHuM0201Ca12SupervisorDaDeAltaUnExternoDesdeElRegistro201"/>
+    <testcase name="HTTP 201" time="0.014" classname="F2M02CatalogoMaestroHuM0201Ca12SupervisorDaDeAltaUnExternoDesdeElRegistro201"/>
+    <testcase name="Asociado al transportista" time="0.014" classname="F2M02CatalogoMaestroHuM0201Ca12SupervisorDaDeAltaUnExternoDesdeElRegistro201"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-01 · CA14 · Supervisor edita un vehículo -> 403" id="2b27df0d-4fe2-4cad-9ca2-fa4dadb76fbd" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F2M02CatalogoMaestroHuM0201Ca14SupervisorEditaUnVehiculo403"/>
+    <testcase name="HTTP 403" time="0.011" classname="F2M02CatalogoMaestroHuM0201Ca14SupervisorEditaUnVehiculo403"/>
+    <testcase name="Cuerpo uniforme" time="0.011" classname="F2M02CatalogoMaestroHuM0201Ca14SupervisorEditaUnVehiculo403"/>
+    <testcase name="Mensaje literal" time="0.011" classname="F2M02CatalogoMaestroHuM0201Ca14SupervisorEditaUnVehiculo403"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-01 · CA14 · Supervisor da de baja un vehículo -> 403" id="b33fd957-05a6-4d4c-8b12-22aa2f2cd5c9" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.010">
+    <testcase name="Responde dentro del umbral" time="0.010" classname="F2M02CatalogoMaestroHuM0201Ca14SupervisorDaDeBajaUnVehiculo403"/>
+    <testcase name="HTTP 403" time="0.010" classname="F2M02CatalogoMaestroHuM0201Ca14SupervisorDaDeBajaUnVehiculo403"/>
+    <testcase name="Cuerpo uniforme" time="0.010" classname="F2M02CatalogoMaestroHuM0201Ca14SupervisorDaDeBajaUnVehiculo403"/>
+    <testcase name="Mensaje literal" time="0.010" classname="F2M02CatalogoMaestroHuM0201Ca14SupervisorDaDeBajaUnVehiculo403"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-01 · CA09 · Administrativo modifica la tara -> 403" id="1d5e4191-7878-466c-8716-36d09802f40b" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.010">
+    <testcase name="Responde dentro del umbral" time="0.010" classname="F2M02CatalogoMaestroHuM0201Ca09AdministrativoModificaLaTara403"/>
+    <testcase name="HTTP 403" time="0.010" classname="F2M02CatalogoMaestroHuM0201Ca09AdministrativoModificaLaTara403"/>
+    <testcase name="Cuerpo uniforme" time="0.010" classname="F2M02CatalogoMaestroHuM0201Ca09AdministrativoModificaLaTara403"/>
+    <testcase name="Mensaje literal" time="0.010" classname="F2M02CatalogoMaestroHuM0201Ca09AdministrativoModificaLaTara403"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-01 · CA09 · La edición genérica no cambia la tara -> 200" id="6ee85ee6-8b4e-412c-98dd-fae08d6ec3c9" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.014">
+    <testcase name="Responde dentro del umbral" time="0.014" classname="F2M02CatalogoMaestroHuM0201Ca09LaEdicionGenericaNoCambiaLaTara200"/>
+    <testcase name="HTTP 200" time="0.014" classname="F2M02CatalogoMaestroHuM0201Ca09LaEdicionGenericaNoCambiaLaTara200"/>
+    <testcase name="Capacidad cambiada, tara intacta" time="0.014" classname="F2M02CatalogoMaestroHuM0201Ca09LaEdicionGenericaNoCambiaLaTara200"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-01 · CA10 · Cambio de tara sin motivo -> 400" id="e8335b51-b0d2-47c0-93b2-4bc9daed4edc" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.010">
+    <testcase name="Responde dentro del umbral" time="0.010" classname="F2M02CatalogoMaestroHuM0201Ca10CambioDeTaraSinMotivo400"/>
+    <testcase name="HTTP 400" time="0.010" classname="F2M02CatalogoMaestroHuM0201Ca10CambioDeTaraSinMotivo400"/>
+    <testcase name="Cuerpo uniforme" time="0.010" classname="F2M02CatalogoMaestroHuM0201Ca10CambioDeTaraSinMotivo400"/>
+    <testcase name="Mensaje literal" time="0.010" classname="F2M02CatalogoMaestroHuM0201Ca10CambioDeTaraSinMotivo400"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-01 · CA11 · Cambio de tara con motivo -> 200" id="0a1c0c40-bed8-4927-80ef-34473de3829c" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.013">
+    <testcase name="Responde dentro del umbral" time="0.013" classname="F2M02CatalogoMaestroHuM0201Ca11CambioDeTaraConMotivo200"/>
+    <testcase name="HTTP 200" time="0.013" classname="F2M02CatalogoMaestroHuM0201Ca11CambioDeTaraConMotivo200"/>
+    <testcase name="Tara nueva" time="0.013" classname="F2M02CatalogoMaestroHuM0201Ca11CambioDeTaraConMotivo200"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-01 · CA11 · Devuelve la tara del catálogo provisional -> 200" id="36e448a4-2b3a-4875-9475-57c7a9dc3a15" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.013">
+    <testcase name="Responde dentro del umbral" time="0.013" classname="F2M02CatalogoMaestroHuM0201Ca11DevuelveLaTaraDelCatalogoProvisional200"/>
+    <testcase name="HTTP 200" time="0.013" classname="F2M02CatalogoMaestroHuM0201Ca11DevuelveLaTaraDelCatalogoProvisional200"/>
+    <testcase name="Tara restablecida" time="0.013" classname="F2M02CatalogoMaestroHuM0201Ca11DevuelveLaTaraDelCatalogoProvisional200"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-01 · CA06 · Baja de vehículo sin ingresos -> 200" id="0785cd2f-5291-4bad-96fa-9e75bf89837f" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.015">
+    <testcase name="Responde dentro del umbral" time="0.015" classname="F2M02CatalogoMaestroHuM0201Ca06BajaDeVehiculoSinIngresos200"/>
+    <testcase name="HTTP 200" time="0.015" classname="F2M02CatalogoMaestroHuM0201Ca06BajaDeVehiculoSinIngresos200"/>
+    <testcase name="Mensaje literal" time="0.015" classname="F2M02CatalogoMaestroHuM0201Ca06BajaDeVehiculoSinIngresos200"/>
+    <testcase name="Inactivo" time="0.015" classname="F2M02CatalogoMaestroHuM0201Ca06BajaDeVehiculoSinIngresos200"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-01 · CA07 · El vehículo dado de baja no se ofrece -> 200" id="b1255c25-ad07-41c6-800a-0cd1f34f6e00" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F2M02CatalogoMaestroHuM0201Ca07ElVehiculoDadoDeBajaNoSeOfrece200"/>
+    <testcase name="HTTP 200" time="0.011" classname="F2M02CatalogoMaestroHuM0201Ca07ElVehiculoDadoDeBajaNoSeOfrece200"/>
+    <testcase name="No figura entre los vigentes" time="0.011" classname="F2M02CatalogoMaestroHuM0201Ca07ElVehiculoDadoDeBajaNoSeOfrece200"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-01 · CA14 · Supervisor reactiva un vehículo -> 403" id="c86a6ef8-7d7a-4c7c-ac5f-9d16e395814c" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F2M02CatalogoMaestroHuM0201Ca14SupervisorReactivaUnVehiculo403"/>
+    <testcase name="HTTP 403" time="0.011" classname="F2M02CatalogoMaestroHuM0201Ca14SupervisorReactivaUnVehiculo403"/>
+    <testcase name="Cuerpo uniforme" time="0.011" classname="F2M02CatalogoMaestroHuM0201Ca14SupervisorReactivaUnVehiculo403"/>
+    <testcase name="Mensaje literal" time="0.011" classname="F2M02CatalogoMaestroHuM0201Ca14SupervisorReactivaUnVehiculo403"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-01 · CA13 · Reactivar vehículo -> 200" id="7bb7dd56-9f9a-4f38-89ae-f544661a944b" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.013">
+    <testcase name="Responde dentro del umbral" time="0.013" classname="F2M02CatalogoMaestroHuM0201Ca13ReactivarVehiculo200"/>
+    <testcase name="HTTP 200" time="0.013" classname="F2M02CatalogoMaestroHuM0201Ca13ReactivarVehiculo200"/>
+    <testcase name="Mensaje literal" time="0.013" classname="F2M02CatalogoMaestroHuM0201Ca13ReactivarVehiculo200"/>
+    <testcase name="Activo de nuevo" time="0.013" classname="F2M02CatalogoMaestroHuM0201Ca13ReactivarVehiculo200"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-03 · CA03 · Baja de transportista con vehículos -> 200" id="8cc4c816-1ae6-440c-b483-475ecb9dc6be" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.013">
+    <testcase name="Responde dentro del umbral" time="0.013" classname="F2M02CatalogoMaestroHuM0203Ca03BajaDeTransportistaConVehiculos200"/>
+    <testcase name="HTTP 200" time="0.013" classname="F2M02CatalogoMaestroHuM0203Ca03BajaDeTransportistaConVehiculos200"/>
+    <testcase name="Mensaje literal" time="0.013" classname="F2M02CatalogoMaestroHuM0203Ca03BajaDeTransportistaConVehiculos200"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-03 · CA06 · Supervisor reactiva un transportista -> 403" id="8ff6d2c8-8998-40f5-87bf-79e1b5e956da" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.010">
+    <testcase name="Responde dentro del umbral" time="0.010" classname="F2M02CatalogoMaestroHuM0203Ca06SupervisorReactivaUnTransportista403"/>
+    <testcase name="HTTP 403" time="0.010" classname="F2M02CatalogoMaestroHuM0203Ca06SupervisorReactivaUnTransportista403"/>
+    <testcase name="Cuerpo uniforme" time="0.010" classname="F2M02CatalogoMaestroHuM0203Ca06SupervisorReactivaUnTransportista403"/>
+    <testcase name="Mensaje literal" time="0.010" classname="F2M02CatalogoMaestroHuM0203Ca06SupervisorReactivaUnTransportista403"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-03 · CA05 · Reactivar transportista -> 200" id="464c50ce-c39d-40cd-8a87-b1f7976b8c7c" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F2M02CatalogoMaestroHuM0203Ca05ReactivarTransportista200"/>
+    <testcase name="HTTP 200" time="0.011" classname="F2M02CatalogoMaestroHuM0203Ca05ReactivarTransportista200"/>
+    <testcase name="Activo de nuevo" time="0.011" classname="F2M02CatalogoMaestroHuM0203Ca05ReactivarTransportista200"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-02 · CA01 · Alta de tipo de mineral -> 201" id="5e2e3694-a1b2-4661-b4b1-7c632d3218f6" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.013">
+    <testcase name="Responde dentro del umbral" time="0.013" classname="F2M02CatalogoMaestroHuM0202Ca01AltaDeTipoDeMineral201"/>
+    <testcase name="HTTP 201" time="0.013" classname="F2M02CatalogoMaestroHuM0202Ca01AltaDeTipoDeMineral201"/>
+    <testcase name="Activo y en toneladas" time="0.013" classname="F2M02CatalogoMaestroHuM0202Ca01AltaDeTipoDeMineral201"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-02 · CA02 · Código duplicado -> 400" id="b4fdc071-2729-40ba-9809-c106ac15b109" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F2M02CatalogoMaestroHuM0202Ca02CodigoDuplicado400"/>
+    <testcase name="HTTP 400" time="0.011" classname="F2M02CatalogoMaestroHuM0202Ca02CodigoDuplicado400"/>
+    <testcase name="Cuerpo uniforme" time="0.011" classname="F2M02CatalogoMaestroHuM0202Ca02CodigoDuplicado400"/>
+    <testcase name="Mensaje literal" time="0.011" classname="F2M02CatalogoMaestroHuM0202Ca02CodigoDuplicado400"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-02 · CA05 · Nombre duplicado en mayúsculas -> 400" id="73f96709-d389-48e5-8f74-eeddd6d2d60e" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.010">
+    <testcase name="Responde dentro del umbral" time="0.010" classname="F2M02CatalogoMaestroHuM0202Ca05NombreDuplicadoEnMayusculas400"/>
+    <testcase name="HTTP 400" time="0.010" classname="F2M02CatalogoMaestroHuM0202Ca05NombreDuplicadoEnMayusculas400"/>
+    <testcase name="Cuerpo uniforme" time="0.010" classname="F2M02CatalogoMaestroHuM0202Ca05NombreDuplicadoEnMayusculas400"/>
+    <testcase name="Mensaje literal" time="0.010" classname="F2M02CatalogoMaestroHuM0202Ca05NombreDuplicadoEnMayusculas400"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-02 · CA06 · Código de siete caracteres -> 400" id="22823925-5af9-46b0-94cd-4dcdcb23fad8" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.010">
+    <testcase name="Responde dentro del umbral" time="0.010" classname="F2M02CatalogoMaestroHuM0202Ca06CodigoDeSieteCaracteres400"/>
+    <testcase name="HTTP 400" time="0.010" classname="F2M02CatalogoMaestroHuM0202Ca06CodigoDeSieteCaracteres400"/>
+    <testcase name="Cuerpo uniforme" time="0.010" classname="F2M02CatalogoMaestroHuM0202Ca06CodigoDeSieteCaracteres400"/>
+    <testcase name="Mensaje literal" time="0.010" classname="F2M02CatalogoMaestroHuM0202Ca06CodigoDeSieteCaracteres400"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-02 · CA07 · Alta desde el registro sin código -> 201" id="4e644ddc-e1e1-4302-9844-806767040c87" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.015">
+    <testcase name="Responde dentro del umbral" time="0.015" classname="F2M02CatalogoMaestroHuM0202Ca07AltaDesdeElRegistroSinCodigo201"/>
+    <testcase name="HTTP 201" time="0.015" classname="F2M02CatalogoMaestroHuM0202Ca07AltaDesdeElRegistroSinCodigo201"/>
+    <testcase name="Código generado de 2 a 6 caracteres" time="0.015" classname="F2M02CatalogoMaestroHuM0202Ca07AltaDesdeElRegistroSinCodigo201"/>
+    <testcase name="Activo" time="0.015" classname="F2M02CatalogoMaestroHuM0202Ca07AltaDesdeElRegistroSinCodigo201"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-02 · CA08 · Alta desde el registro sin nombre -> 400" id="1c966a88-5983-46f9-baed-8dff21f8c165" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.010">
+    <testcase name="Responde dentro del umbral" time="0.010" classname="F2M02CatalogoMaestroHuM0202Ca08AltaDesdeElRegistroSinNombre400"/>
+    <testcase name="HTTP 400" time="0.010" classname="F2M02CatalogoMaestroHuM0202Ca08AltaDesdeElRegistroSinNombre400"/>
+    <testcase name="Cuerpo uniforme" time="0.010" classname="F2M02CatalogoMaestroHuM0202Ca08AltaDesdeElRegistroSinNombre400"/>
+    <testcase name="Mensaje literal" time="0.010" classname="F2M02CatalogoMaestroHuM0202Ca08AltaDesdeElRegistroSinNombre400"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-02 · CA10 · Supervisor crea un tipo de mineral -> 403" id="0f8a5c35-b595-418e-8d55-53a188492185" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.010">
+    <testcase name="Responde dentro del umbral" time="0.010" classname="F2M02CatalogoMaestroHuM0202Ca10SupervisorCreaUnTipoDeMineral403"/>
+    <testcase name="HTTP 403" time="0.010" classname="F2M02CatalogoMaestroHuM0202Ca10SupervisorCreaUnTipoDeMineral403"/>
+    <testcase name="Cuerpo uniforme" time="0.010" classname="F2M02CatalogoMaestroHuM0202Ca10SupervisorCreaUnTipoDeMineral403"/>
+    <testcase name="Mensaje literal" time="0.010" classname="F2M02CatalogoMaestroHuM0202Ca10SupervisorCreaUnTipoDeMineral403"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-02 · CA03 · Baja de tipo de mineral -> 200" id="d22ea5b9-3408-4285-91dc-3669141c6744" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.014">
+    <testcase name="Responde dentro del umbral" time="0.014" classname="F2M02CatalogoMaestroHuM0202Ca03BajaDeTipoDeMineral200"/>
+    <testcase name="HTTP 200" time="0.014" classname="F2M02CatalogoMaestroHuM0202Ca03BajaDeTipoDeMineral200"/>
+    <testcase name="Inactivo" time="0.014" classname="F2M02CatalogoMaestroHuM0202Ca03BajaDeTipoDeMineral200"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-02 · CA04 · El tipo dado de baja no se ofrece -> 200" id="06737421-2366-49f5-aaed-3a3a03f0b51e" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.010">
+    <testcase name="Responde dentro del umbral" time="0.010" classname="F2M02CatalogoMaestroHuM0202Ca04ElTipoDadoDeBajaNoSeOfrece200"/>
+    <testcase name="HTTP 200" time="0.010" classname="F2M02CatalogoMaestroHuM0202Ca04ElTipoDadoDeBajaNoSeOfrece200"/>
+    <testcase name="No figura entre los vigentes" time="0.010" classname="F2M02CatalogoMaestroHuM0202Ca04ElTipoDadoDeBajaNoSeOfrece200"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-02 · CA10 · Supervisor reactiva un tipo de mineral -> 403" id="a6d3f3d3-781f-4626-8aa2-bf3225c0c120" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F2M02CatalogoMaestroHuM0202Ca10SupervisorReactivaUnTipoDeMineral403"/>
+    <testcase name="HTTP 403" time="0.011" classname="F2M02CatalogoMaestroHuM0202Ca10SupervisorReactivaUnTipoDeMineral403"/>
+    <testcase name="Cuerpo uniforme" time="0.011" classname="F2M02CatalogoMaestroHuM0202Ca10SupervisorReactivaUnTipoDeMineral403"/>
+    <testcase name="Mensaje literal" time="0.011" classname="F2M02CatalogoMaestroHuM0202Ca10SupervisorReactivaUnTipoDeMineral403"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-02 · CA09 · Reactivar tipo de mineral -> 200" id="0fa4a996-2e89-453f-ae67-85123a89d26b" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.013">
+    <testcase name="Responde dentro del umbral" time="0.013" classname="F2M02CatalogoMaestroHuM0202Ca09ReactivarTipoDeMineral200"/>
+    <testcase name="HTTP 200" time="0.013" classname="F2M02CatalogoMaestroHuM0202Ca09ReactivarTipoDeMineral200"/>
+    <testcase name="Activo de nuevo" time="0.013" classname="F2M02CatalogoMaestroHuM0202Ca09ReactivarTipoDeMineral200"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / RN-M02-08 · Ninguna ruta del catálogo elimina -> 405" id="a849f85a-6b30-4f9f-9de5-01d885307ce0" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.008">
+    <testcase name="Responde dentro del umbral" time="0.008" classname="F2M02CatalogoMaestroRnM0208NingunaRutaDelCatalogoElimina405"/>
+    <testcase name="HTTP 405" time="0.008" classname="F2M02CatalogoMaestroRnM0208NingunaRutaDelCatalogoElimina405"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / RN-M02-09 · La consulta histórica muestra el desactivado -> 200" id="ee7244eb-fe4b-45e3-8d97-eb067ce49d0d" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F2M02CatalogoMaestroRnM0209LaConsultaHistoricaMuestraElDesactivado200"/>
+    <testcase name="HTTP 200" time="0.011" classname="F2M02CatalogoMaestroRnM0209LaConsultaHistoricaMuestraElDesactivado200"/>
+    <testcase name="D3P-552 figura inactivo" time="0.011" classname="F2M02CatalogoMaestroRnM0209LaConsultaHistoricaMuestraElDesactivado200"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / Preparación · Localiza D3P-552, dado de baja con tara -> 200" id="5a8cb759-c6ef-4888-977b-916e2dae2ec8" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F2M02CatalogoMaestroPreparacionLocalizaD3P552DadoDeBajaConTara200"/>
+    <testcase name="HTTP 200" time="0.011" classname="F2M02CatalogoMaestroPreparacionLocalizaD3P552DadoDeBajaConTara200"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / HU-M02-01 · CA13 · Reactivar un vehículo con tara la conserva -> 200" id="5e44a253-6460-4b6d-b199-fbe2cc8bfa79" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.013">
+    <testcase name="Responde dentro del umbral" time="0.013" classname="F2M02CatalogoMaestroHuM0201Ca13ReactivarUnVehiculoConTaraLaConserva200"/>
+    <testcase name="HTTP 200" time="0.013" classname="F2M02CatalogoMaestroHuM0201Ca13ReactivarUnVehiculoConTaraLaConserva200"/>
+    <testcase name="Mensaje literal" time="0.013" classname="F2M02CatalogoMaestroHuM0201Ca13ReactivarUnVehiculoConTaraLaConserva200"/>
+    <testcase name="Misma tara (RN-M02-19)" time="0.013" classname="F2M02CatalogoMaestroHuM0201Ca13ReactivarUnVehiculoConTaraLaConserva200"/>
+  </testsuite>
+  <testsuite name="F2 · M02 Catalogo maestro / Limpieza · Devuelve D3P-552 a su baja del catálogo provisional -> 200" id="a65d7eb7-e02d-4602-8c4f-4dae716e21d6" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.014">
+    <testcase name="Responde dentro del umbral" time="0.014" classname="F2M02CatalogoMaestroLimpiezaDevuelveD3P552ASuBajaDelCatalogoProvisional200"/>
+    <testcase name="HTTP 200" time="0.014" classname="F2M02CatalogoMaestroLimpiezaDevuelveD3P552ASuBajaDelCatalogoProvisional200"/>
+    <testcase name="Mensaje literal" time="0.014" classname="F2M02CatalogoMaestroLimpiezaDevuelveD3P552ASuBajaDelCatalogoProvisional200"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / Preparación · Datos de la corrida -> 200" id="b58d597e-80f9-4920-9c88-3c54e609065e" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F3M03M04M05RegistroReconocimientoYValidacionPreparacionDatosDeLaCorrida200"/>
+    <testcase name="HTTP 200" time="0.011" classname="F3M03M04M05RegistroReconocimientoYValidacionPreparacionDatosDeLaCorrida200"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M04-01 · CA01 · Borrador con el ticket legible -> 200" id="d867848d-2b26-4876-b6b1-bf4761766782" timestamp="2026-11-27T02:12:09.987Z" tests="6" failures="1" errors="0" time="11.567">
+    <testcase name="Responde dentro del umbral" time="11.567" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0401Ca01BorradorConElTicketLegible200">
+      <failure type="AssertionFailure" message="expected 11567 to be below 2000">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: bab490db-b4a8-4e27-b77f-b5ef5d1f09ba.]]>
+        <![CDATA[Collection name: LogisticaMinera API v1.]]>
+        <![CDATA[Request name: F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M04-01 · CA01 · Borrador con el ticket legible -> 200.]]>
+        <![CDATA[Test description: Responde dentro del umbral.]]>
+        <![CDATA[Error message: expected 11567 to be below 2000.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 11567 to be below 2000
+   at Object.eval sandbox-script.js:1:78).]]>
+      </failure>
+    </testcase>
+    <testcase name="HTTP 200" time="11.567" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0401Ca01BorradorConElTicketLegible200"/>
+    <testcase name="Tres campos con su confianza entre 0 y 1" time="11.567" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0401Ca01BorradorConElTicketLegible200"/>
+    <testcase name="Motor y versión (RN-M04-04)" time="11.567" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0401Ca01BorradorConElTicketLegible200"/>
+    <testcase name="Hora del pesaje propuesta (HU-M03-01 CA10)" time="11.567" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0401Ca01BorradorConElTicketLegible200"/>
+    <testcase name="Supervisor sin alta de mineral (HU-M03-01 CA15)" time="11.567" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0401Ca01BorradorConElTicketLegible200"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M03-01 · CA07 · Archivo que no es JPG ni PNG -> 400" id="0bb01764-900e-4095-b772-ef81ef3674af" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.023">
+    <testcase name="Responde dentro del umbral" time="0.023" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca07ArchivoQueNoEsJpgNiPng400"/>
+    <testcase name="HTTP 400" time="0.023" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca07ArchivoQueNoEsJpgNiPng400"/>
+    <testcase name="Cuerpo uniforme" time="0.023" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca07ArchivoQueNoEsJpgNiPng400"/>
+    <testcase name="Mensaje literal" time="0.023" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca07ArchivoQueNoEsJpgNiPng400"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M04-01 · CA04 · Ticket ilegible -> 200" id="8218c1a8-3448-4d4d-9d0f-be0dac543e58" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.112">
+    <testcase name="Responde dentro del umbral" time="0.112" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0401Ca04TicketIlegible200"/>
+    <testcase name="HTTP 200" time="0.112" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0401Ca04TicketIlegible200"/>
+    <testcase name="Permite continuar a mano" time="0.112" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0401Ca04TicketIlegible200"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M03-01 · CA02 · Confirmar sin borrador -> 400" id="1000324b-25e9-41ec-83b5-b7845713011c" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca02ConfirmarSinBorrador400"/>
+    <testcase name="HTTP 400" time="0.011" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca02ConfirmarSinBorrador400"/>
+    <testcase name="Cuerpo uniforme" time="0.011" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca02ConfirmarSinBorrador400"/>
+    <testcase name="Mensaje literal" time="0.011" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca02ConfirmarSinBorrador400"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M03-01 · CA03 · Faltan la hora y el tipo de mineral -> 400" id="588008fa-6cf7-4c05-9dba-6c6e80aefc04" timestamp="2026-11-27T02:12:09.987Z" tests="5" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca03FaltanLaHoraYElTipoDeMineral400"/>
+    <testcase name="HTTP 400" time="0.011" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca03FaltanLaHoraYElTipoDeMineral400"/>
+    <testcase name="Cuerpo uniforme" time="0.011" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca03FaltanLaHoraYElTipoDeMineral400"/>
+    <testcase name="Mensaje literal" time="0.011" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca03FaltanLaHoraYElTipoDeMineral400"/>
+    <testcase name="Indica cuáles faltan" time="0.011" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca03FaltanLaHoraYElTipoDeMineral400"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M03-01 · CA06 · Regla bloqueante V2 -> 400" id="97f1d307-1ef6-47d8-b67f-c0006e3fe0b7" timestamp="2026-11-27T02:12:09.987Z" tests="5" failures="0" errors="0" time="0.012">
+    <testcase name="Responde dentro del umbral" time="0.012" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca06ReglaBloqueanteV2400"/>
+    <testcase name="HTTP 400" time="0.012" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca06ReglaBloqueanteV2400"/>
+    <testcase name="Cuerpo uniforme" time="0.012" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca06ReglaBloqueanteV2400"/>
+    <testcase name="Mensaje literal" time="0.012" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca06ReglaBloqueanteV2400"/>
+    <testcase name="Señala V2 (HU-M05-01 CA07)" time="0.012" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca06ReglaBloqueanteV2400"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M05-01 · CA02 · Peso fuera de rango sin justificar -> 400" id="4124dd9e-4000-46cc-a138-6ad1a0cabca2" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.012">
+    <testcase name="Responde dentro del umbral" time="0.012" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0501Ca02PesoFueraDeRangoSinJustificar400"/>
+    <testcase name="HTTP 400" time="0.012" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0501Ca02PesoFueraDeRangoSinJustificar400"/>
+    <testcase name="Cuerpo uniforme" time="0.012" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0501Ca02PesoFueraDeRangoSinJustificar400"/>
+    <testcase name="Mensaje literal" time="0.012" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0501Ca02PesoFueraDeRangoSinJustificar400"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M03-01 · CA01 · Registro con tara -> 201" id="d0bd66f4-4c39-4283-9424-9dfdcdbf6414" timestamp="2026-11-27T02:12:09.987Z" tests="5" failures="0" errors="0" time="0.026">
+    <testcase name="Responde dentro del umbral" time="0.026" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca01RegistroConTara201"/>
+    <testcase name="HTTP 201" time="0.026" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca01RegistroConTara201"/>
+    <testcase name="Mensaje con el código" time="0.026" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca01RegistroConTara201"/>
+    <testcase name="Neto = bruto − tara (CA08)" time="0.026" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca01RegistroConTara201"/>
+    <testcase name="Tres marcas distintas (CA09)" time="0.026" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca01RegistroConTara201"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / D-25 · El mismo borrador no registra dos ingresos -> 409" id="d668f5d9-e017-438a-a648-6f4cc3a1b65a" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F3M03M04M05RegistroReconocimientoYValidacionD25ElMismoBorradorNoRegistraDosIngresos409"/>
+    <testcase name="HTTP 409" time="0.011" classname="F3M03M04M05RegistroReconocimientoYValidacionD25ElMismoBorradorNoRegistraDosIngresos409"/>
+    <testcase name="Cuerpo uniforme" time="0.011" classname="F3M03M04M05RegistroReconocimientoYValidacionD25ElMismoBorradorNoRegistraDosIngresos409"/>
+    <testcase name="Nombra el ingreso ya registrado" time="0.011" classname="F3M03M04M05RegistroReconocimientoYValidacionD25ElMismoBorradorNoRegistraDosIngresos409"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M03-01 · CA09 · Detalle del ingreso -> 200" id="4bbfaaf9-3d3c-40b6-8246-f4fe85782f79" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.015">
+    <testcase name="Responde dentro del umbral" time="0.015" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca09DetalleDelIngreso200"/>
+    <testcase name="HTTP 200" time="0.015" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca09DetalleDelIngreso200"/>
+    <testcase name="Con imagen protegida (CA11)" time="0.015" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca09DetalleDelIngreso200"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M03-01 · CA11 · La imagen solo con sesión -> 401" id="ecb7015f-bf60-4375-8837-8e1ad21dd875" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Responde dentro del umbral" time="0.003" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca11LaImagenSoloConSesion401"/>
+    <testcase name="HTTP 401" time="0.003" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca11LaImagenSoloConSesion401"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M04-02 · CA04 y CA05 · Comparación para el Supervisor -> 200" id="cae37129-bd93-4ca0-b21a-435bbb516afd" timestamp="2026-11-27T02:12:09.987Z" tests="5" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0402Ca04YCa05ComparacionParaElSupervisor200"/>
+    <testcase name="HTTP 200" time="0.011" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0402Ca04YCa05ComparacionParaElSupervisor200"/>
+    <testcase name="Solo lectura" time="0.011" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0402Ca04YCa05ComparacionParaElSupervisor200"/>
+    <testcase name="Tres campos con reconocido y confirmado (CA01)" time="0.011" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0402Ca04YCa05ComparacionParaElSupervisor200"/>
+    <testcase name="Motor y versión" time="0.011" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0402Ca04YCa05ComparacionParaElSupervisor200"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M04-02 · CA06 · Sin sesión -> 401" id="04442b46-1694-4f49-a0c2-82e4b94e7f92" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="Responde dentro del umbral" time="0.002" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0402Ca06SinSesion401"/>
+    <testcase name="HTTP 401" time="0.002" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0402Ca06SinSesion401"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M05-01 · CA08 · Resultado de las cinco reglas -> 200" id="accc210a-12b3-4eaf-b3f8-766b1f44c34e" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.012">
+    <testcase name="Responde dentro del umbral" time="0.012" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0501Ca08ResultadoDeLasCincoReglas200"/>
+    <testcase name="HTTP 200" time="0.012" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0501Ca08ResultadoDeLasCincoReglas200"/>
+    <testcase name="V1 a V5" time="0.012" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0501Ca08ResultadoDeLasCincoReglas200"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M03-01 · CA16 · Borrador sin foto -> 200" id="931b0cde-8ce5-4ed3-8c0e-8d7faaf99af1" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.009">
+    <testcase name="Responde dentro del umbral" time="0.009" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca16BorradorSinFoto200"/>
+    <testcase name="HTTP 200" time="0.009" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca16BorradorSinFoto200"/>
+    <testcase name="Sin reconocimiento" time="0.009" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca16BorradorSinFoto200"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M05-01 · CA10 · Posible duplicado sin justificar -> 400" id="864a7dc5-e5c5-4342-8218-50c6609faeb8" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.013">
+    <testcase name="Responde dentro del umbral" time="0.013" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0501Ca10PosibleDuplicadoSinJustificar400"/>
+    <testcase name="HTTP 400" time="0.013" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0501Ca10PosibleDuplicadoSinJustificar400"/>
+    <testcase name="Cuerpo uniforme" time="0.013" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0501Ca10PosibleDuplicadoSinJustificar400"/>
+    <testcase name="Mensaje literal" time="0.013" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0501Ca10PosibleDuplicadoSinJustificar400"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M05-01 · CA03 · Duplicado justificado, sin foto -> 201" id="a397c121-b52b-4c6d-a478-c83aed8bb2e3" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.019">
+    <testcase name="Responde dentro del umbral" time="0.019" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0501Ca03DuplicadoJustificadoSinFoto201"/>
+    <testcase name="HTTP 201" time="0.019" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0501Ca03DuplicadoJustificadoSinFoto201"/>
+    <testcase name="Sin respaldo fotográfico con su motivo (CA17)" time="0.019" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0501Ca03DuplicadoJustificadoSinFoto201"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M03-02 · CA06 · El Supervisor no corrige -> 403" id="e540c3e0-85ad-4fd6-b989-3436c1e17784" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca06ElSupervisorNoCorrige403"/>
+    <testcase name="HTTP 403" time="0.011" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca06ElSupervisorNoCorrige403"/>
+    <testcase name="Cuerpo uniforme" time="0.011" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca06ElSupervisorNoCorrige403"/>
+    <testcase name="Mensaje literal" time="0.011" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca06ElSupervisorNoCorrige403"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M03-02 · CA02 · Corrección sin motivo -> 400" id="7f425642-4d3a-4cf1-8461-d860b59e3e51" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.013">
+    <testcase name="Responde dentro del umbral" time="0.013" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca02CorreccionSinMotivo400"/>
+    <testcase name="HTTP 400" time="0.013" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca02CorreccionSinMotivo400"/>
+    <testcase name="Cuerpo uniforme" time="0.013" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca02CorreccionSinMotivo400"/>
+    <testcase name="Mensaje literal" time="0.013" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca02CorreccionSinMotivo400"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M03-02 · CA01 · Primera corrección -> 200" id="909436c5-92d4-4808-98f2-dc5ec8e794f7" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.021">
+    <testcase name="Responde dentro del umbral" time="0.021" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca01PrimeraCorreccion200"/>
+    <testcase name="HTTP 200" time="0.021" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca01PrimeraCorreccion200"/>
+    <testcase name="Mensaje" time="0.021" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca01PrimeraCorreccion200"/>
+    <testcase name="Ignora tara y código (CA04)" time="0.021" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca01PrimeraCorreccion200"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M03-02 · CA10 · Sin cambios -> 400" id="a6373530-10aa-41df-92a3-cf28385a95a4" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.012">
+    <testcase name="Responde dentro del umbral" time="0.012" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca10SinCambios400"/>
+    <testcase name="HTTP 400" time="0.012" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca10SinCambios400"/>
+    <testcase name="Cuerpo uniforme" time="0.012" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca10SinCambios400"/>
+    <testcase name="Mensaje literal" time="0.012" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca10SinCambios400"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M03-02 · CA03 · Corrección que incumple V5 -> 400" id="910b76ca-2ff6-4728-8200-be2b8e7a4b87" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.015">
+    <testcase name="Responde dentro del umbral" time="0.015" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca03CorreccionQueIncumpleV5400"/>
+    <testcase name="HTTP 400" time="0.015" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca03CorreccionQueIncumpleV5400"/>
+    <testcase name="Cuerpo uniforme" time="0.015" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca03CorreccionQueIncumpleV5400"/>
+    <testcase name="Mensaje literal" time="0.015" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca03CorreccionQueIncumpleV5400"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M03-02 · CA01 · Segunda corrección -> 200" id="e399799f-62f9-4b43-ac93-7963702db501" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.020">
+    <testcase name="Responde dentro del umbral" time="0.020" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca01SegundaCorreccion200"/>
+    <testcase name="HTTP 200" time="0.020" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca01SegundaCorreccion200"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M03-02 · CA13 · Revertir una que no es la última -> 409" id="e57f4ac7-ed04-478d-b865-3850557d9610" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.013">
+    <testcase name="Responde dentro del umbral" time="0.013" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca13RevertirUnaQueNoEsLaUltima409"/>
+    <testcase name="HTTP 409" time="0.013" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca13RevertirUnaQueNoEsLaUltima409"/>
+    <testcase name="Cuerpo uniforme" time="0.013" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca13RevertirUnaQueNoEsLaUltima409"/>
+    <testcase name="Mensaje literal" time="0.013" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca13RevertirUnaQueNoEsLaUltima409"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M03-02 · CA12 · Revertir la última -> 200" id="b45e30cb-46fc-4b68-8870-c9fd74e1d516" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.020">
+    <testcase name="Responde dentro del umbral" time="0.020" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca12RevertirLaUltima200"/>
+    <testcase name="HTTP 200" time="0.020" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca12RevertirLaUltima200"/>
+    <testcase name="Mensaje" time="0.020" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca12RevertirLaUltima200"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M03-02 · CA14 · La reversión se revalida -> 400" id="e013c8f2-3337-4f4d-8172-5cec7a159243" timestamp="2026-11-27T02:12:09.987Z" tests="5" failures="0" errors="0" time="0.014">
+    <testcase name="Responde dentro del umbral" time="0.014" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca14LaReversionSeRevalida400"/>
+    <testcase name="HTTP 400" time="0.014" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca14LaReversionSeRevalida400"/>
+    <testcase name="Cuerpo uniforme" time="0.014" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca14LaReversionSeRevalida400"/>
+    <testcase name="Mensaje literal" time="0.014" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca14LaReversionSeRevalida400"/>
+    <testcase name="El peso restaurado coincide con el ingreso sin foto (V1)" time="0.014" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca14LaReversionSeRevalida400"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M03-02 · CA12 · Revertir también la primera -> 200" id="1c9793cb-e86b-4034-bc8b-ecc85a02f12b" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.022">
+    <testcase name="Responde dentro del umbral" time="0.022" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca12RevertirTambienLaPrimera200"/>
+    <testcase name="HTTP 200" time="0.022" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca12RevertirTambienLaPrimera200"/>
+    <testcase name="Vuelve el bruto del ticket" time="0.022" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca12RevertirTambienLaPrimera200"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M03-03 · CA04 · El Administrativo no anula -> 403" id="5fa4a6f9-1cb9-4c4e-ae48-2f594e29cd9a" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.010">
+    <testcase name="Responde dentro del umbral" time="0.010" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0303Ca04ElAdministrativoNoAnula403"/>
+    <testcase name="HTTP 403" time="0.010" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0303Ca04ElAdministrativoNoAnula403"/>
+    <testcase name="Cuerpo uniforme" time="0.010" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0303Ca04ElAdministrativoNoAnula403"/>
+    <testcase name="Mensaje literal" time="0.010" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0303Ca04ElAdministrativoNoAnula403"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M03-03 · CA02 · Anular sin motivo -> 400" id="295b9e04-976c-434b-9c3c-ae98492a8c24" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.054">
+    <testcase name="Responde dentro del umbral" time="0.054" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0303Ca02AnularSinMotivo400"/>
+    <testcase name="HTTP 400" time="0.054" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0303Ca02AnularSinMotivo400"/>
+    <testcase name="Cuerpo uniforme" time="0.054" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0303Ca02AnularSinMotivo400"/>
+    <testcase name="Mensaje literal" time="0.054" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0303Ca02AnularSinMotivo400"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M03-03 · CA01 · Anular con motivo -> 200" id="841f61e8-03fe-4894-a3ed-928bc3d4f45e" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.018">
+    <testcase name="Responde dentro del umbral" time="0.018" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0303Ca01AnularConMotivo200"/>
+    <testcase name="HTTP 200" time="0.018" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0303Ca01AnularConMotivo200"/>
+    <testcase name="Mensaje" time="0.018" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0303Ca01AnularConMotivo200"/>
+    <testcase name="Motivo y responsable (CA05)" time="0.018" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0303Ca01AnularConMotivo200"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M03-03 · CA03 · Anular otra vez -> 409" id="35a8cb3c-7453-413b-92c5-8b9f66ad1f36" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.012">
+    <testcase name="Responde dentro del umbral" time="0.012" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0303Ca03AnularOtraVez409"/>
+    <testcase name="HTTP 409" time="0.012" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0303Ca03AnularOtraVez409"/>
+    <testcase name="Cuerpo uniforme" time="0.012" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0303Ca03AnularOtraVez409"/>
+    <testcase name="Mensaje literal" time="0.012" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0303Ca03AnularOtraVez409"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M03-02 · CA05 · Corregir un anulado -> 409" id="ef8cd761-d054-4bbf-8507-a989a779f393" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.012">
+    <testcase name="Responde dentro del umbral" time="0.012" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca05CorregirUnAnulado409"/>
+    <testcase name="HTTP 409" time="0.012" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca05CorregirUnAnulado409"/>
+    <testcase name="Cuerpo uniforme" time="0.012" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca05CorregirUnAnulado409"/>
+    <testcase name="Mensaje literal" time="0.012" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0302Ca05CorregirUnAnulado409"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / Preparación · Borrador sin foto para la placa no registrada -> 200" id="15f74d2c-ea5d-4abb-8016-8578825df3aa" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.010">
+    <testcase name="Responde dentro del umbral" time="0.010" classname="F3M03M04M05RegistroReconocimientoYValidacionPreparacionBorradorSinFotoParaLaPlacaNoRegistrada200"/>
+    <testcase name="HTTP 200" time="0.010" classname="F3M03M04M05RegistroReconocimientoYValidacionPreparacionBorradorSinFotoParaLaPlacaNoRegistrada200"/>
+    <testcase name="Sin reconocimiento" time="0.010" classname="F3M03M04M05RegistroReconocimientoYValidacionPreparacionBorradorSinFotoParaLaPlacaNoRegistrada200"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M03-01 · CA04 · Placa no registrada -> 400" id="d9f54268-5367-4289-8d61-80863b3e3e73" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.013">
+    <testcase name="Responde dentro del umbral" time="0.013" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca04PlacaNoRegistrada400"/>
+    <testcase name="HTTP 400" time="0.013" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca04PlacaNoRegistrada400"/>
+    <testcase name="Cuerpo uniforme" time="0.013" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca04PlacaNoRegistrada400"/>
+    <testcase name="Mensaje literal" time="0.013" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca04PlacaNoRegistrada400"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M03-01 · CA13 · Vehículo dado de baja -> 400" id="e1a4cf56-49f7-4b0e-960b-68e9622737de" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.014">
+    <testcase name="Responde dentro del umbral" time="0.014" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca13VehiculoDadoDeBaja400"/>
+    <testcase name="HTTP 400" time="0.014" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca13VehiculoDadoDeBaja400"/>
+    <testcase name="Cuerpo uniforme" time="0.014" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca13VehiculoDadoDeBaja400"/>
+    <testcase name="Mensaje literal" time="0.014" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca13VehiculoDadoDeBaja400"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M02-01 · CA12 · Alta del vehículo desde el registro -> 201" id="2a381820-a5ba-41ee-9ba6-71fd43850e78" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.014">
+    <testcase name="Responde dentro del umbral" time="0.014" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0201Ca12AltaDelVehiculoDesdeElRegistro201"/>
+    <testcase name="HTTP 201" time="0.014" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0201Ca12AltaDelVehiculoDesdeElRegistro201"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M03-01 · CA05 · Primer viaje queda En proceso -> 201" id="a7b52fec-8324-47e5-a594-d7bda562670c" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.020">
+    <testcase name="Responde dentro del umbral" time="0.020" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca05PrimerViajeQuedaEnProceso201"/>
+    <testcase name="HTTP 201" time="0.020" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca05PrimerViajeQuedaEnProceso201"/>
+    <testcase name="Mensaje" time="0.020" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca05PrimerViajeQuedaEnProceso201"/>
+    <testcase name="Sin neto" time="0.020" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0301Ca05PrimerViajeQuedaEnProceso201"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M03-04 · CA06 · Pendientes de destare -> 200" id="39a32076-d532-4e02-b447-6cde4e81aa7b" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.012">
+    <testcase name="Responde dentro del umbral" time="0.012" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0304Ca06PendientesDeDestare200"/>
+    <testcase name="HTTP 200" time="0.012" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0304Ca06PendientesDeDestare200"/>
+    <testcase name="Lista el vehículo nuevo" time="0.012" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0304Ca06PendientesDeDestare200"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M03-04 · CA02 · Destare sin tara -> 400" id="3211d5bd-7e54-4b48-b4cf-83c7f773ee8d" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.010">
+    <testcase name="Responde dentro del umbral" time="0.010" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0304Ca02DestareSinTara400"/>
+    <testcase name="HTTP 400" time="0.010" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0304Ca02DestareSinTara400"/>
+    <testcase name="Cuerpo uniforme" time="0.010" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0304Ca02DestareSinTara400"/>
+    <testcase name="Mensaje literal" time="0.010" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0304Ca02DestareSinTara400"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M03-04 · CA03 · Tara mayor que el bruto -> 400" id="7e373d8f-01a4-420e-a295-35f3e9ca297a" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.013">
+    <testcase name="Responde dentro del umbral" time="0.013" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0304Ca03TaraMayorQueElBruto400"/>
+    <testcase name="HTTP 400" time="0.013" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0304Ca03TaraMayorQueElBruto400"/>
+    <testcase name="Cuerpo uniforme" time="0.013" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0304Ca03TaraMayorQueElBruto400"/>
+    <testcase name="Mensaje literal" time="0.013" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0304Ca03TaraMayorQueElBruto400"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M03-04 · CA09 · Destare con fecha futura -> 400" id="e1be3497-25e1-4f38-8ec6-e1252886427f" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0304Ca09DestareConFechaFutura400"/>
+    <testcase name="HTTP 400" time="0.011" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0304Ca09DestareConFechaFutura400"/>
+    <testcase name="Cuerpo uniforme" time="0.011" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0304Ca09DestareConFechaFutura400"/>
+    <testcase name="Mensaje literal" time="0.011" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0304Ca09DestareConFechaFutura400"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M03-04 · CA01 · Destare registrado -> 201" id="aedebaf9-a33a-44d0-b9a9-c294e41dc320" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.016">
+    <testcase name="Responde dentro del umbral" time="0.016" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0304Ca01DestareRegistrado201"/>
+    <testcase name="HTTP 201" time="0.016" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0304Ca01DestareRegistrado201"/>
+    <testcase name="Mensaje literal" time="0.016" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0304Ca01DestareRegistrado201"/>
+    <testcase name="Completa el ingreso (CA07)" time="0.016" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0304Ca01DestareRegistrado201"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M03-04 · CA05 · Destare repetido -> 409" id="a8b96f5d-6271-4f01-a657-889cc05bc5ac" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.010">
+    <testcase name="Responde dentro del umbral" time="0.010" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0304Ca05DestareRepetido409"/>
+    <testcase name="HTTP 409" time="0.010" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0304Ca05DestareRepetido409"/>
+    <testcase name="Cuerpo uniforme" time="0.010" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0304Ca05DestareRepetido409"/>
+    <testcase name="Mensaje literal" time="0.010" classname="F3M03M04M05RegistroReconocimientoYValidacionHuM0304Ca05DestareRepetido409"/>
+  </testsuite>
+  <testsuite name="F3 · M03 M04 M05 Registro reconocimiento y validacion / RN-M03-14 · Ningún ingreso se elimina -> 405" id="249cde7e-41af-48e2-9d0c-f4965df2950d" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="Responde dentro del umbral" time="0.010" classname="F3M03M04M05RegistroReconocimientoYValidacionRnM0314NingunIngresoSeElimina405"/>
+    <testcase name="HTTP 405" time="0.010" classname="F3M03M04M05RegistroReconocimientoYValidacionRnM0314NingunIngresoSeElimina405"/>
+  </testsuite>
+  <testsuite name="F4 · M09 Auditoria / HU-M09-03 · CA05 · El Administrativo no consulta la auditoría -> 403" id="849604b0-b2b8-4739-abc2-4e9f2af02c73" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F4M09AuditoriaHuM0903Ca05ElAdministrativoNoConsultaLaAuditoria403"/>
+    <testcase name="HTTP 403" time="0.011" classname="F4M09AuditoriaHuM0903Ca05ElAdministrativoNoConsultaLaAuditoria403"/>
+    <testcase name="Cuerpo uniforme" time="0.011" classname="F4M09AuditoriaHuM0903Ca05ElAdministrativoNoConsultaLaAuditoria403"/>
+    <testcase name="Mensaje literal" time="0.011" classname="F4M09AuditoriaHuM0903Ca05ElAdministrativoNoConsultaLaAuditoria403"/>
+  </testsuite>
+  <testsuite name="F4 · M09 Auditoria / HU-M09-03 · CA05 · El Supervisor no consulta la auditoría -> 403" id="a693bba6-9b45-445e-adc8-62a44c103c94" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.012">
+    <testcase name="Responde dentro del umbral" time="0.012" classname="F4M09AuditoriaHuM0903Ca05ElSupervisorNoConsultaLaAuditoria403"/>
+    <testcase name="HTTP 403" time="0.012" classname="F4M09AuditoriaHuM0903Ca05ElSupervisorNoConsultaLaAuditoria403"/>
+    <testcase name="Cuerpo uniforme" time="0.012" classname="F4M09AuditoriaHuM0903Ca05ElSupervisorNoConsultaLaAuditoria403"/>
+    <testcase name="Mensaje literal" time="0.012" classname="F4M09AuditoriaHuM0903Ca05ElSupervisorNoConsultaLaAuditoria403"/>
+  </testsuite>
+  <testsuite name="F4 · M09 Auditoria / HU-M09-03 · CA01 · Del más reciente al más antiguo -> 200" id="77269f63-8722-4d4d-9949-856646d9e461" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.015">
+    <testcase name="Responde dentro del umbral" time="0.015" classname="F4M09AuditoriaHuM0903Ca01DelMasRecienteAlMasAntiguo200"/>
+    <testcase name="HTTP 200" time="0.015" classname="F4M09AuditoriaHuM0903Ca01DelMasRecienteAlMasAntiguo200"/>
+    <testcase name="Orden descendente" time="0.015" classname="F4M09AuditoriaHuM0903Ca01DelMasRecienteAlMasAntiguo200"/>
+    <testcase name="Entidad, referencia y autor" time="0.015" classname="F4M09AuditoriaHuM0903Ca01DelMasRecienteAlMasAntiguo200"/>
+  </testsuite>
+  <testsuite name="F4 · M09 Auditoria / HU-M09-01 · CA01 · Registro del ingreso de F3 -> 200" id="81251306-b25a-4180-8bf9-33b78e1cb3e8" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.016">
+    <testcase name="Responde dentro del umbral" time="0.016" classname="F4M09AuditoriaHuM0901Ca01RegistroDelIngresoDeF3200"/>
+    <testcase name="HTTP 200" time="0.016" classname="F4M09AuditoriaHuM0901Ca01RegistroDelIngresoDeF3200"/>
+    <testcase name="Un evento CREAR del ingreso" time="0.016" classname="F4M09AuditoriaHuM0901Ca01RegistroDelIngresoDeF3200"/>
+    <testcase name="Lo registró el Supervisor" time="0.016" classname="F4M09AuditoriaHuM0901Ca01RegistroDelIngresoDeF3200"/>
+  </testsuite>
+  <testsuite name="F4 · M09 Auditoria / HU-M09-01 · CA05 · Reconocimiento del ticket -> 200" id="f21c29d6-7bb7-4784-9f5a-053eb587b681" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.016">
+    <testcase name="Responde dentro del umbral" time="0.016" classname="F4M09AuditoriaHuM0901Ca05ReconocimientoDelTicket200"/>
+    <testcase name="HTTP 200" time="0.016" classname="F4M09AuditoriaHuM0901Ca05ReconocimientoDelTicket200"/>
+    <testcase name="Un evento RECONOCER con motor y versión" time="0.016" classname="F4M09AuditoriaHuM0901Ca05ReconocimientoDelTicket200"/>
+  </testsuite>
+  <testsuite name="F4 · M09 Auditoria / HU-M09-03 · CA02 · Correcciones del Administrativo sobre el ingreso -> 200" id="7103996d-1a0f-4e0a-af05-75db5d4e8379" timestamp="2026-11-27T02:12:09.987Z" tests="5" failures="0" errors="0" time="0.017">
+    <testcase name="Responde dentro del umbral" time="0.017" classname="F4M09AuditoriaHuM0903Ca02CorreccionesDelAdministrativoSobreElIngreso200"/>
+    <testcase name="HTTP 200" time="0.017" classname="F4M09AuditoriaHuM0903Ca02CorreccionesDelAdministrativoSobreElIngreso200"/>
+    <testcase name="Dos correcciones y dos reversiones" time="0.017" classname="F4M09AuditoriaHuM0903Ca02CorreccionesDelAdministrativoSobreElIngreso200"/>
+    <testcase name="Corrección con anterior, nuevo y motivo (HU-M09-03 CA03)" time="0.017" classname="F4M09AuditoriaHuM0903Ca02CorreccionesDelAdministrativoSobreElIngreso200"/>
+    <testcase name="La reversión referencia la corrección (RN-M03-29)" time="0.017" classname="F4M09AuditoriaHuM0903Ca02CorreccionesDelAdministrativoSobreElIngreso200"/>
+  </testsuite>
+  <testsuite name="F4 · M09 Auditoria / HU-M09-01 · CA07 · Anulación con su motivo -> 200" id="68891a61-acba-44bc-8b2f-739d05b3ac3f" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.014">
+    <testcase name="Responde dentro del umbral" time="0.014" classname="F4M09AuditoriaHuM0901Ca07AnulacionConSuMotivo200"/>
+    <testcase name="HTTP 200" time="0.014" classname="F4M09AuditoriaHuM0901Ca07AnulacionConSuMotivo200"/>
+    <testcase name="Motivo y responsable" time="0.014" classname="F4M09AuditoriaHuM0901Ca07AnulacionConSuMotivo200"/>
+    <testcase name="Solo valores anteriores" time="0.014" classname="F4M09AuditoriaHuM0901Ca07AnulacionConSuMotivo200"/>
+  </testsuite>
+  <testsuite name="F4 · M09 Auditoria / HU-M09-01 · CA02 · Destare del vehículo nuevo -> 200" id="ffda4f8a-4e76-4bbd-a6cd-a34b7abeeccb" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.016">
+    <testcase name="Responde dentro del umbral" time="0.016" classname="F4M09AuditoriaHuM0901Ca02DestareDelVehiculoNuevo200"/>
+    <testcase name="HTTP 200" time="0.016" classname="F4M09AuditoriaHuM0901Ca02DestareDelVehiculoNuevo200"/>
+    <testcase name="Tara de nula a su valor, con los ingresos afectados" time="0.016" classname="F4M09AuditoriaHuM0901Ca02DestareDelVehiculoNuevo200"/>
+    <testcase name="El ingreso pasa a Registrado" time="0.016" classname="F4M09AuditoriaHuM0901Ca02DestareDelVehiculoNuevo200"/>
+  </testsuite>
+  <testsuite name="F4 · M09 Auditoria / RS-M09-16 · Restablecimiento de contraseña sin la contraseña -> 200" id="98367232-e945-4059-b8ba-2f507cf5396f" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.016">
+    <testcase name="Responde dentro del umbral" time="0.016" classname="F4M09AuditoriaRsM0916RestablecimientoDeContrasenaSinLaContrasena200"/>
+    <testcase name="HTTP 200" time="0.016" classname="F4M09AuditoriaRsM0916RestablecimientoDeContrasenaSinLaContrasena200"/>
+    <testcase name="Queda el restablecimiento" time="0.016" classname="F4M09AuditoriaRsM0916RestablecimientoDeContrasenaSinLaContrasena200"/>
+    <testcase name="Ninguna contraseña en los eventos" time="0.016" classname="F4M09AuditoriaRsM0916RestablecimientoDeContrasenaSinLaContrasena200"/>
+  </testsuite>
+  <testsuite name="F4 · M09 Auditoria / HU-M09-01 · CA04 · Accesos rechazados de la corrida -> 200" id="bbc181fa-b363-433b-ad4a-adfd5cb67946" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.012">
+    <testcase name="Responde dentro del umbral" time="0.012" classname="F4M09AuditoriaHuM0901Ca04AccesosRechazadosDeLaCorrida200"/>
+    <testcase name="HTTP 200" time="0.012" classname="F4M09AuditoriaHuM0901Ca04AccesosRechazadosDeLaCorrida200"/>
+    <testcase name="Con usuario y operación intentada" time="0.012" classname="F4M09AuditoriaHuM0901Ca04AccesosRechazadosDeLaCorrida200"/>
+  </testsuite>
+  <testsuite name="F4 · M09 Auditoria / HU-M09-03 · CA04 · Filtros sin resultados -> 200" id="73b2045e-debc-4da4-a361-30773c8a192c" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.014">
+    <testcase name="Responde dentro del umbral" time="0.014" classname="F4M09AuditoriaHuM0903Ca04FiltrosSinResultados200"/>
+    <testcase name="HTTP 200" time="0.014" classname="F4M09AuditoriaHuM0903Ca04FiltrosSinResultados200"/>
+    <testcase name="Mensaje literal" time="0.014" classname="F4M09AuditoriaHuM0903Ca04FiltrosSinResultados200"/>
+  </testsuite>
+  <testsuite name="F4 · M09 Auditoria / HU-M09-02 · CA01 · Historial del ingreso para el Supervisor -> 200" id="0dda8074-a38e-45c9-874d-57c677062347" timestamp="2026-11-27T02:12:09.987Z" tests="6" failures="0" errors="0" time="0.013">
+    <testcase name="Responde dentro del umbral" time="0.013" classname="F4M09AuditoriaHuM0902Ca01HistorialDelIngresoParaElSupervisor200"/>
+    <testcase name="HTTP 200" time="0.013" classname="F4M09AuditoriaHuM0902Ca01HistorialDelIngresoParaElSupervisor200"/>
+    <testcase name="Cronológico" time="0.013" classname="F4M09AuditoriaHuM0902Ca01HistorialDelIngresoParaElSupervisor200"/>
+    <testcase name="Desde el reconocimiento hasta las reversiones" time="0.013" classname="F4M09AuditoriaHuM0902Ca01HistorialDelIngresoParaElSupervisor200"/>
+    <testcase name="Sin acceso a la auditoría completa (CA05)" time="0.013" classname="F4M09AuditoriaHuM0902Ca01HistorialDelIngresoParaElSupervisor200"/>
+    <testcase name="Solo eventos del ingreso (RS-M09-15)" time="0.013" classname="F4M09AuditoriaHuM0902Ca01HistorialDelIngresoParaElSupervisor200"/>
+  </testsuite>
+  <testsuite name="F4 · M09 Auditoria / HU-M09-02 · CA04 · El mismo historial para el Administrativo -> 200" id="b933120b-7d50-4c39-b2b6-b8c2c01abe5f" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.012">
+    <testcase name="Responde dentro del umbral" time="0.012" classname="F4M09AuditoriaHuM0902Ca04ElMismoHistorialParaElAdministrativo200"/>
+    <testcase name="HTTP 200" time="0.012" classname="F4M09AuditoriaHuM0902Ca04ElMismoHistorialParaElAdministrativo200"/>
+    <testcase name="Sin acceso a la auditoría completa" time="0.012" classname="F4M09AuditoriaHuM0902Ca04ElMismoHistorialParaElAdministrativo200"/>
+  </testsuite>
+  <testsuite name="F4 · M09 Auditoria / HU-M09-02 · CA05 · El Administrador sí la tiene -> 200" id="47f80b39-dc84-43f3-a200-9f7e45c1d49b" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.012">
+    <testcase name="Responde dentro del umbral" time="0.012" classname="F4M09AuditoriaHuM0902Ca05ElAdministradorSiLaTiene200"/>
+    <testcase name="HTTP 200" time="0.012" classname="F4M09AuditoriaHuM0902Ca05ElAdministradorSiLaTiene200"/>
+    <testcase name="Ofrece la auditoría" time="0.012" classname="F4M09AuditoriaHuM0902Ca05ElAdministradorSiLaTiene200"/>
+  </testsuite>
+  <testsuite name="F4 · M09 Auditoria / RN-M09-02 · Ningún evento se crea por la API -> 405" id="10768b5b-8174-4759-90fb-88642ad7bc82" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.009">
+    <testcase name="Responde dentro del umbral" time="0.009" classname="F4M09AuditoriaRnM0902NingunEventoSeCreaPorLaApi405"/>
+    <testcase name="HTTP 405" time="0.009" classname="F4M09AuditoriaRnM0902NingunEventoSeCreaPorLaApi405"/>
+  </testsuite>
+  <testsuite name="F4 · M09 Auditoria / RN-M09-02 · Ningún evento se elimina por la API -> 405" id="34f2854e-0894-4040-81e1-f4fe1c702ba9" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.009">
+    <testcase name="Responde dentro del umbral" time="0.009" classname="F4M09AuditoriaRnM0902NingunEventoSeEliminaPorLaApi405"/>
+    <testcase name="HTTP 405" time="0.009" classname="F4M09AuditoriaRnM0902NingunEventoSeEliminaPorLaApi405"/>
+  </testsuite>
+  <testsuite name="F4 · M09 Auditoria / F4 · La auditoría sin sesión -> 401" id="05e2b0a1-8029-4c89-9be1-6e5e76fb8b41" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="Responde dentro del umbral" time="0.002" classname="F4M09AuditoriaF4LaAuditoriaSinSesion401"/>
+    <testcase name="HTTP 401" time="0.002" classname="F4M09AuditoriaF4LaAuditoriaSinSesion401"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / Preparación · Datos de la corrida y minerales -> 200" id="a7af5454-d56e-4704-b974-18bc9fe71f72" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="Responde dentro del umbral" time="0.010" classname="F5M06TrazabilidadPreparacionDatosDeLaCorridaYMinerales200"/>
+    <testcase name="HTTP 200" time="0.010" classname="F5M06TrazabilidadPreparacionDatosDeLaCorridaYMinerales200"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / Preparación · Tipo de mineral MOA -> 200" id="ac1a0fff-49bf-4e27-960d-4429df27a522" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F5M06TrazabilidadPreparacionTipoDeMineralMoa200"/>
+    <testcase name="HTTP 200" time="0.011" classname="F5M06TrazabilidadPreparacionTipoDeMineralMoa200"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / Preparación · Borrador sin foto del ingreso A -> 200" id="6f6b6b75-9edf-426d-943c-e551c28f2491" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.009">
+    <testcase name="Responde dentro del umbral" time="0.009" classname="F5M06TrazabilidadPreparacionBorradorSinFotoDelIngresoA200"/>
+    <testcase name="HTTP 200" time="0.009" classname="F5M06TrazabilidadPreparacionBorradorSinFotoDelIngresoA200"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / Preparación · Ingreso A registrado -> 201" id="bc14ac6f-c62d-46fc-aac6-06a683939df6" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.019">
+    <testcase name="Responde dentro del umbral" time="0.019" classname="F5M06TrazabilidadPreparacionIngresoARegistrado201"/>
+    <testcase name="HTTP 201" time="0.019" classname="F5M06TrazabilidadPreparacionIngresoARegistrado201"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / Preparación · Borrador sin foto del ingreso B -> 200" id="824721e3-7b7a-4e12-9fd0-06ef685e27e6" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.009">
+    <testcase name="Responde dentro del umbral" time="0.009" classname="F5M06TrazabilidadPreparacionBorradorSinFotoDelIngresoB200"/>
+    <testcase name="HTTP 200" time="0.009" classname="F5M06TrazabilidadPreparacionBorradorSinFotoDelIngresoB200"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / Preparación · Ingreso B registrado -> 201" id="d2d39cf3-e78e-4821-98a1-8f6da8d3ab88" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.019">
+    <testcase name="Responde dentro del umbral" time="0.019" classname="F5M06TrazabilidadPreparacionIngresoBRegistrado201"/>
+    <testcase name="HTTP 201" time="0.019" classname="F5M06TrazabilidadPreparacionIngresoBRegistrado201"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / Preparación · Borrador sin foto del ingreso C -> 200" id="9431b567-0057-45da-b576-daab30a40cd8" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.009">
+    <testcase name="Responde dentro del umbral" time="0.009" classname="F5M06TrazabilidadPreparacionBorradorSinFotoDelIngresoC200"/>
+    <testcase name="HTTP 200" time="0.009" classname="F5M06TrazabilidadPreparacionBorradorSinFotoDelIngresoC200"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / Preparación · Ingreso C registrado -> 201" id="117bd23f-fd6b-4a98-ab04-fe2e00aac353" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.020">
+    <testcase name="Responde dentro del umbral" time="0.020" classname="F5M06TrazabilidadPreparacionIngresoCRegistrado201"/>
+    <testcase name="HTTP 201" time="0.020" classname="F5M06TrazabilidadPreparacionIngresoCRegistrado201"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / Preparación · Borrador sin foto del ingreso D -> 200" id="04ed8570-99c0-4177-8b29-62bb899973ac" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="Responde dentro del umbral" time="0.010" classname="F5M06TrazabilidadPreparacionBorradorSinFotoDelIngresoD200"/>
+    <testcase name="HTTP 200" time="0.010" classname="F5M06TrazabilidadPreparacionBorradorSinFotoDelIngresoD200"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / Preparación · Ingreso D registrado -> 201" id="198ab06f-c43a-48a9-8da3-b82214a2df89" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.019">
+    <testcase name="Responde dentro del umbral" time="0.019" classname="F5M06TrazabilidadPreparacionIngresoDRegistrado201"/>
+    <testcase name="HTTP 201" time="0.019" classname="F5M06TrazabilidadPreparacionIngresoDRegistrado201"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / Preparación · Borrador sin foto del ingreso E -> 200" id="b1a3d1ba-e74f-4e89-abdc-55074441bc25" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.009">
+    <testcase name="Responde dentro del umbral" time="0.009" classname="F5M06TrazabilidadPreparacionBorradorSinFotoDelIngresoE200"/>
+    <testcase name="HTTP 200" time="0.009" classname="F5M06TrazabilidadPreparacionBorradorSinFotoDelIngresoE200"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / Preparación · Ingreso E registrado -> 201" id="9df43891-0799-4b6a-b8a4-0e20d7480a20" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.019">
+    <testcase name="Responde dentro del umbral" time="0.019" classname="F5M06TrazabilidadPreparacionIngresoERegistrado201"/>
+    <testcase name="HTTP 201" time="0.019" classname="F5M06TrazabilidadPreparacionIngresoERegistrado201"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / Preparación · Borrador sin foto del ingreso F -> 200" id="2426c715-98e6-4951-90b3-f44bae641290" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="Responde dentro del umbral" time="0.010" classname="F5M06TrazabilidadPreparacionBorradorSinFotoDelIngresoF200"/>
+    <testcase name="HTTP 200" time="0.010" classname="F5M06TrazabilidadPreparacionBorradorSinFotoDelIngresoF200"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / Preparación · Ingreso F registrado -> 201" id="32d156ea-99e7-4259-a7c2-edfdd15a9adf" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.020">
+    <testcase name="Responde dentro del umbral" time="0.020" classname="F5M06TrazabilidadPreparacionIngresoFRegistrado201"/>
+    <testcase name="HTTP 201" time="0.020" classname="F5M06TrazabilidadPreparacionIngresoFRegistrado201"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / Preparación · Borrador sin foto del ingreso G -> 200" id="982874dd-665d-49e9-8f73-13234b7c9ad0" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="Responde dentro del umbral" time="0.010" classname="F5M06TrazabilidadPreparacionBorradorSinFotoDelIngresoG200"/>
+    <testcase name="HTTP 200" time="0.010" classname="F5M06TrazabilidadPreparacionBorradorSinFotoDelIngresoG200"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / Preparación · Ingreso G registrado -> 201" id="53200b00-5d8d-4083-ad7d-89d0aa0e6af9" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.020">
+    <testcase name="Responde dentro del umbral" time="0.020" classname="F5M06TrazabilidadPreparacionIngresoGRegistrado201"/>
+    <testcase name="HTTP 201" time="0.020" classname="F5M06TrazabilidadPreparacionIngresoGRegistrado201"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / Preparación · Borrador sin foto del ingreso H -> 200" id="60ba4ba4-5d69-4956-bd03-49850cb62376" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="Responde dentro del umbral" time="0.010" classname="F5M06TrazabilidadPreparacionBorradorSinFotoDelIngresoH200"/>
+    <testcase name="HTTP 200" time="0.010" classname="F5M06TrazabilidadPreparacionBorradorSinFotoDelIngresoH200"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / Preparación · Ingreso H registrado -> 201" id="c762bdc3-7fbc-48a2-b1ac-1ba9ad55cabc" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.019">
+    <testcase name="Responde dentro del umbral" time="0.019" classname="F5M06TrazabilidadPreparacionIngresoHRegistrado201"/>
+    <testcase name="HTTP 201" time="0.019" classname="F5M06TrazabilidadPreparacionIngresoHRegistrado201"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-01 · CA15 · El Supervisor no abre lotes -> 403" id="12edae66-09f7-4819-b84f-05e725ce8b18" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.010">
+    <testcase name="Responde dentro del umbral" time="0.010" classname="F5M06TrazabilidadHuM0601Ca15ElSupervisorNoAbreLotes403"/>
+    <testcase name="HTTP 403" time="0.010" classname="F5M06TrazabilidadHuM0601Ca15ElSupervisorNoAbreLotes403"/>
+    <testcase name="Cuerpo uniforme" time="0.010" classname="F5M06TrazabilidadHuM0601Ca15ElSupervisorNoAbreLotes403"/>
+    <testcase name="Mensaje literal" time="0.010" classname="F5M06TrazabilidadHuM0601Ca15ElSupervisorNoAbreLotes403"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-01 · CA03 · Apertura futura -> 400" id="81e2cea9-758e-499e-8aed-b4ba3370135d" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.010">
+    <testcase name="Responde dentro del umbral" time="0.010" classname="F5M06TrazabilidadHuM0601Ca03AperturaFutura400"/>
+    <testcase name="HTTP 400" time="0.010" classname="F5M06TrazabilidadHuM0601Ca03AperturaFutura400"/>
+    <testcase name="Cuerpo uniforme" time="0.010" classname="F5M06TrazabilidadHuM0601Ca03AperturaFutura400"/>
+    <testcase name="Mensaje literal" time="0.010" classname="F5M06TrazabilidadHuM0601Ca03AperturaFutura400"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / RN-M06-09 · Rutas cerradas -> 200" id="1854dc49-6375-47e3-960a-a0290b8589ef" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.009">
+    <testcase name="Responde dentro del umbral" time="0.009" classname="F5M06TrazabilidadRnM0609RutasCerradas200"/>
+    <testcase name="HTTP 200" time="0.009" classname="F5M06TrazabilidadRnM0609RutasCerradas200"/>
+    <testcase name="Tres rutas" time="0.009" classname="F5M06TrazabilidadRnM0609RutasCerradas200"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-01 · CA01 · Abrir el lote 1 -> 201" id="05db3ce8-901b-44e4-ad8f-d62102aca99e" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.025">
+    <testcase name="Responde dentro del umbral" time="0.025" classname="F5M06TrazabilidadHuM0601Ca01AbrirElLote1201"/>
+    <testcase name="HTTP 201" time="0.025" classname="F5M06TrazabilidadHuM0601Ca01AbrirElLote1201"/>
+    <testcase name="Mensaje literal" time="0.025" classname="F5M06TrazabilidadHuM0601Ca01AbrirElLote1201"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-01 · CA02 · Nombre repetido -> 400" id="a3e7f5dc-6e2c-4abb-b8d5-2ad2e8d358e9" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.012">
+    <testcase name="Responde dentro del umbral" time="0.012" classname="F5M06TrazabilidadHuM0601Ca02NombreRepetido400"/>
+    <testcase name="HTTP 400" time="0.012" classname="F5M06TrazabilidadHuM0601Ca02NombreRepetido400"/>
+    <testcase name="Cuerpo uniforme" time="0.012" classname="F5M06TrazabilidadHuM0601Ca02NombreRepetido400"/>
+    <testcase name="Mensaje literal" time="0.012" classname="F5M06TrazabilidadHuM0601Ca02NombreRepetido400"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-02 · CA05 · Etapa con el lote abierto -> 409" id="36d5001e-df57-483c-98fe-d9d23849c269" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.014">
+    <testcase name="Responde dentro del umbral" time="0.014" classname="F5M06TrazabilidadHuM0602Ca05EtapaConElLoteAbierto409"/>
+    <testcase name="HTTP 409" time="0.014" classname="F5M06TrazabilidadHuM0602Ca05EtapaConElLoteAbierto409"/>
+    <testcase name="Cuerpo uniforme" time="0.014" classname="F5M06TrazabilidadHuM0602Ca05EtapaConElLoteAbierto409"/>
+    <testcase name="Mensaje literal" time="0.014" classname="F5M06TrazabilidadHuM0602Ca05EtapaConElLoteAbierto409"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-01 · CA11 · Iniciar sin ingresos -> 409" id="5f5fe42b-eaae-4913-9657-03208cdf8079" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.016">
+    <testcase name="Responde dentro del umbral" time="0.016" classname="F5M06TrazabilidadHuM0601Ca11IniciarSinIngresos409"/>
+    <testcase name="HTTP 409" time="0.016" classname="F5M06TrazabilidadHuM0601Ca11IniciarSinIngresos409"/>
+    <testcase name="Cuerpo uniforme" time="0.016" classname="F5M06TrazabilidadHuM0601Ca11IniciarSinIngresos409"/>
+    <testcase name="Mensaje literal" time="0.016" classname="F5M06TrazabilidadHuM0601Ca11IniciarSinIngresos409"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-01 · CA14 · Sin selección -> 400" id="05358f3c-493a-4575-a526-2a2a0e941420" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.010">
+    <testcase name="Responde dentro del umbral" time="0.010" classname="F5M06TrazabilidadHuM0601Ca14SinSeleccion400"/>
+    <testcase name="HTTP 400" time="0.010" classname="F5M06TrazabilidadHuM0601Ca14SinSeleccion400"/>
+    <testcase name="Cuerpo uniforme" time="0.010" classname="F5M06TrazabilidadHuM0601Ca14SinSeleccion400"/>
+    <testcase name="Mensaje literal" time="0.010" classname="F5M06TrazabilidadHuM0601Ca14SinSeleccion400"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-01 · CA04 · Asignar un ingreso -> 200" id="3711b5bb-c636-4e3f-b9b6-1be845f7585c" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.027">
+    <testcase name="Responde dentro del umbral" time="0.027" classname="F5M06TrazabilidadHuM0601Ca04AsignarUnIngreso200"/>
+    <testcase name="HTTP 200" time="0.027" classname="F5M06TrazabilidadHuM0601Ca04AsignarUnIngreso200"/>
+    <testcase name="Total del lote" time="0.027" classname="F5M06TrazabilidadHuM0601Ca04AsignarUnIngreso200"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-01 · CA10 · Iniciar el recorrido -> 200" id="2c81e24d-54ad-42f9-bc26-67eaf06adcd4" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.026">
+    <testcase name="Responde dentro del umbral" time="0.026" classname="F5M06TrazabilidadHuM0601Ca10IniciarElRecorrido200"/>
+    <testcase name="HTTP 200" time="0.026" classname="F5M06TrazabilidadHuM0601Ca10IniciarElRecorrido200"/>
+    <testcase name="Mensaje literal" time="0.026" classname="F5M06TrazabilidadHuM0601Ca10IniciarElRecorrido200"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-02 · CA03 · Zarandeo antes del secado -> 400" id="e34bd9d3-57ca-4e32-bfd1-21b06ad16177" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.015">
+    <testcase name="Responde dentro del umbral" time="0.015" classname="F5M06TrazabilidadHuM0602Ca03ZarandeoAntesDelSecado400"/>
+    <testcase name="HTTP 400" time="0.015" classname="F5M06TrazabilidadHuM0602Ca03ZarandeoAntesDelSecado400"/>
+    <testcase name="Cuerpo uniforme" time="0.015" classname="F5M06TrazabilidadHuM0602Ca03ZarandeoAntesDelSecado400"/>
+    <testcase name="Mensaje literal" time="0.015" classname="F5M06TrazabilidadHuM0602Ca03ZarandeoAntesDelSecado400"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-02 · CA01 · Secado -> 201" id="a9e1386c-a8d9-4b34-8f76-1552b0ef20b5" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.027">
+    <testcase name="Responde dentro del umbral" time="0.027" classname="F5M06TrazabilidadHuM0602Ca01Secado201"/>
+    <testcase name="HTTP 201" time="0.027" classname="F5M06TrazabilidadHuM0602Ca01Secado201"/>
+    <testcase name="Mensaje literal" time="0.027" classname="F5M06TrazabilidadHuM0602Ca01Secado201"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-02 · CA04 · Secado repetido -> 409" id="68bd54d4-a538-411a-ad82-960079c0b9a3" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.016">
+    <testcase name="Responde dentro del umbral" time="0.016" classname="F5M06TrazabilidadHuM0602Ca04SecadoRepetido409"/>
+    <testcase name="HTTP 409" time="0.016" classname="F5M06TrazabilidadHuM0602Ca04SecadoRepetido409"/>
+    <testcase name="Cuerpo uniforme" time="0.016" classname="F5M06TrazabilidadHuM0602Ca04SecadoRepetido409"/>
+    <testcase name="Mensaje literal" time="0.016" classname="F5M06TrazabilidadHuM0602Ca04SecadoRepetido409"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-02 · CA02 · Etapa sin elegir la ruta -> 400" id="78089f77-664a-4cdc-b4d9-7dfcfd3f9eb2" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.016">
+    <testcase name="Responde dentro del umbral" time="0.016" classname="F5M06TrazabilidadHuM0602Ca02EtapaSinElegirLaRuta400"/>
+    <testcase name="HTTP 400" time="0.016" classname="F5M06TrazabilidadHuM0602Ca02EtapaSinElegirLaRuta400"/>
+    <testcase name="Cuerpo uniforme" time="0.016" classname="F5M06TrazabilidadHuM0602Ca02EtapaSinElegirLaRuta400"/>
+    <testcase name="Mensaje literal" time="0.016" classname="F5M06TrazabilidadHuM0602Ca02EtapaSinElegirLaRuta400"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-02 · CA01 · Zarandeo eligiendo la ruta -> 201" id="8d3332bc-2ca6-4ab1-b3b5-7734530387f8" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.030">
+    <testcase name="Responde dentro del umbral" time="0.030" classname="F5M06TrazabilidadHuM0602Ca01ZarandeoEligiendoLaRuta201"/>
+    <testcase name="HTTP 201" time="0.030" classname="F5M06TrazabilidadHuM0602Ca01ZarandeoEligiendoLaRuta201"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-01 · CA23 · Retirar el único ingreso -> 409" id="0c4c355b-690c-433f-b391-e99d616da896" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.017">
+    <testcase name="Responde dentro del umbral" time="0.017" classname="F5M06TrazabilidadHuM0601Ca23RetirarElUnicoIngreso409"/>
+    <testcase name="HTTP 409" time="0.017" classname="F5M06TrazabilidadHuM0601Ca23RetirarElUnicoIngreso409"/>
+    <testcase name="Cuerpo uniforme" time="0.017" classname="F5M06TrazabilidadHuM0601Ca23RetirarElUnicoIngreso409"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-02 · CA13 · Bigbags sin ensacado -> 400" id="fb7f8aa1-60bb-41de-90fd-2f37c6e68f84" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.015">
+    <testcase name="Responde dentro del umbral" time="0.015" classname="F5M06TrazabilidadHuM0602Ca13BigbagsSinEnsacado400"/>
+    <testcase name="HTTP 400" time="0.015" classname="F5M06TrazabilidadHuM0602Ca13BigbagsSinEnsacado400"/>
+    <testcase name="Cuerpo uniforme" time="0.015" classname="F5M06TrazabilidadHuM0602Ca13BigbagsSinEnsacado400"/>
+    <testcase name="Mensaje literal" time="0.015" classname="F5M06TrazabilidadHuM0602Ca13BigbagsSinEnsacado400"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-02 · CA11 · Ensacado con bigbags -> 201" id="b368b81b-8087-487d-9490-64303e0367ed" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.030">
+    <testcase name="Responde dentro del umbral" time="0.030" classname="F5M06TrazabilidadHuM0602Ca11EnsacadoConBigbags201"/>
+    <testcase name="HTTP 201" time="0.030" classname="F5M06TrazabilidadHuM0602Ca11EnsacadoConBigbags201"/>
+    <testcase name="Peso estimado" time="0.030" classname="F5M06TrazabilidadHuM0602Ca11EnsacadoConBigbags201"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-02 · CA12 · Más bigbags sin recalcular -> 400" id="f2d486af-792f-4226-825c-c9dfe6144846" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.019">
+    <testcase name="Responde dentro del umbral" time="0.019" classname="F5M06TrazabilidadHuM0602Ca12MasBigbagsSinRecalcular400"/>
+    <testcase name="HTTP 400" time="0.019" classname="F5M06TrazabilidadHuM0602Ca12MasBigbagsSinRecalcular400"/>
+    <testcase name="Cuerpo uniforme" time="0.019" classname="F5M06TrazabilidadHuM0602Ca12MasBigbagsSinRecalcular400"/>
+    <testcase name="Mensaje literal" time="0.019" classname="F5M06TrazabilidadHuM0602Ca12MasBigbagsSinRecalcular400"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-05 · CA06 · Resumen sin pendientes -> 200" id="434aa8fa-54c4-4ab5-b8ba-fe64715aa4bc" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.019">
+    <testcase name="Responde dentro del umbral" time="0.019" classname="F5M06TrazabilidadHuM0605Ca06ResumenSinPendientes200"/>
+    <testcase name="HTTP 200" time="0.019" classname="F5M06TrazabilidadHuM0605Ca06ResumenSinPendientes200"/>
+    <testcase name="Sin pendientes y con estimación" time="0.019" classname="F5M06TrazabilidadHuM0605Ca06ResumenSinPendientes200"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-05 · CA05 · El Administrativo no cierra -> 403" id="3829b0f4-42be-47d0-9b1a-99e7a10ce530" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.010">
+    <testcase name="Responde dentro del umbral" time="0.010" classname="F5M06TrazabilidadHuM0605Ca05ElAdministrativoNoCierra403"/>
+    <testcase name="HTTP 403" time="0.010" classname="F5M06TrazabilidadHuM0605Ca05ElAdministrativoNoCierra403"/>
+    <testcase name="Cuerpo uniforme" time="0.010" classname="F5M06TrazabilidadHuM0605Ca05ElAdministrativoNoCierra403"/>
+    <testcase name="Mensaje literal" time="0.010" classname="F5M06TrazabilidadHuM0605Ca05ElAdministrativoNoCierra403"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-05 · CA03 · Cierre sin destino -> 400" id="46105ce0-5b1f-43f6-a7ca-1774a1304e12" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.017">
+    <testcase name="Responde dentro del umbral" time="0.017" classname="F5M06TrazabilidadHuM0605Ca03CierreSinDestino400"/>
+    <testcase name="HTTP 400" time="0.017" classname="F5M06TrazabilidadHuM0605Ca03CierreSinDestino400"/>
+    <testcase name="Cuerpo uniforme" time="0.017" classname="F5M06TrazabilidadHuM0605Ca03CierreSinDestino400"/>
+    <testcase name="Mensaje literal" time="0.017" classname="F5M06TrazabilidadHuM0605Ca03CierreSinDestino400"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-05 · CA01 · Cierre con destino -> 200" id="0d669cc7-19e4-42eb-84df-91436a55b44c" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.028">
+    <testcase name="Responde dentro del umbral" time="0.028" classname="F5M06TrazabilidadHuM0605Ca01CierreConDestino200"/>
+    <testcase name="HTTP 200" time="0.028" classname="F5M06TrazabilidadHuM0605Ca01CierreConDestino200"/>
+    <testcase name="Mensaje literal" time="0.028" classname="F5M06TrazabilidadHuM0605Ca01CierreConDestino200"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-05 · CA04 · Cerrar de nuevo -> 409" id="3ee22463-8c1e-4b55-8b78-74396e39ce23" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.016">
+    <testcase name="Responde dentro del umbral" time="0.016" classname="F5M06TrazabilidadHuM0605Ca04CerrarDeNuevo409"/>
+    <testcase name="HTTP 409" time="0.016" classname="F5M06TrazabilidadHuM0605Ca04CerrarDeNuevo409"/>
+    <testcase name="Cuerpo uniforme" time="0.016" classname="F5M06TrazabilidadHuM0605Ca04CerrarDeNuevo409"/>
+    <testcase name="Mensaje literal" time="0.016" classname="F5M06TrazabilidadHuM0605Ca04CerrarDeNuevo409"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-02 · CA15 · Etapa en un lote cerrado -> 409" id="940a980d-2b9c-4523-9785-303940976b8b" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.016">
+    <testcase name="Responde dentro del umbral" time="0.016" classname="F5M06TrazabilidadHuM0602Ca15EtapaEnUnLoteCerrado409"/>
+    <testcase name="HTTP 409" time="0.016" classname="F5M06TrazabilidadHuM0602Ca15EtapaEnUnLoteCerrado409"/>
+    <testcase name="Cuerpo uniforme" time="0.016" classname="F5M06TrazabilidadHuM0602Ca15EtapaEnUnLoteCerrado409"/>
+    <testcase name="Mensaje literal" time="0.016" classname="F5M06TrazabilidadHuM0602Ca15EtapaEnUnLoteCerrado409"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-03 · CA08 · Trazabilidad con destino -> 200" id="65182cc2-7475-4bd1-9396-c56554b860c0" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.017">
+    <testcase name="Responde dentro del umbral" time="0.017" classname="F5M06TrazabilidadHuM0603Ca08TrazabilidadConDestino200"/>
+    <testcase name="HTTP 200" time="0.017" classname="F5M06TrazabilidadHuM0603Ca08TrazabilidadConDestino200"/>
+    <testcase name="Completo, con destino" time="0.017" classname="F5M06TrazabilidadHuM0603Ca08TrazabilidadConDestino200"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-01 · CA01 · Abrir el lote 2 -> 201" id="4353e5f9-862b-4ac8-a470-51fb505f3d3d" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.022">
+    <testcase name="Responde dentro del umbral" time="0.022" classname="F5M06TrazabilidadHuM0601Ca01AbrirElLote2201"/>
+    <testcase name="HTTP 201" time="0.022" classname="F5M06TrazabilidadHuM0601Ca01AbrirElLote2201"/>
+    <testcase name="Mensaje literal" time="0.022" classname="F5M06TrazabilidadHuM0601Ca01AbrirElLote2201"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-01 · CA04 · Tres ingresos -> 200" id="1cd0b063-1557-477a-b458-bc71122fa225" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.026">
+    <testcase name="Responde dentro del umbral" time="0.026" classname="F5M06TrazabilidadHuM0601Ca04TresIngresos200"/>
+    <testcase name="HTTP 200" time="0.026" classname="F5M06TrazabilidadHuM0601Ca04TresIngresos200"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / Recorrido · Iniciar el lote 2 -> 200" id="c7493da2-6934-43f1-b5b1-a207352eae71" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.026">
+    <testcase name="Responde dentro del umbral" time="0.026" classname="F5M06TrazabilidadRecorridoIniciarElLote2200"/>
+    <testcase name="HTTP 200" time="0.026" classname="F5M06TrazabilidadRecorridoIniciarElLote2200"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / Recorrido · Secado del lote 2 -> 201" id="f0605fd1-f97f-43b5-9560-1d387e9f093d" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.029">
+    <testcase name="Responde dentro del umbral" time="0.029" classname="F5M06TrazabilidadRecorridoSecadoDelLote2201"/>
+    <testcase name="HTTP 201" time="0.029" classname="F5M06TrazabilidadRecorridoSecadoDelLote2201"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-01 · CA22 · Retiro tras el secado -> 200" id="65d0c43a-0498-4175-9081-453395dffb99" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.029">
+    <testcase name="Responde dentro del umbral" time="0.029" classname="F5M06TrazabilidadHuM0601Ca22RetiroTrasElSecado200"/>
+    <testcase name="HTTP 200" time="0.029" classname="F5M06TrazabilidadHuM0601Ca22RetiroTrasElSecado200"/>
+    <testcase name="Mensaje literal" time="0.029" classname="F5M06TrazabilidadHuM0601Ca22RetiroTrasElSecado200"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / Recorrido · Zarandeo del lote 2 -> 201" id="63298559-c813-4c84-8937-6b98bd4f5310" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.029">
+    <testcase name="Responde dentro del umbral" time="0.029" classname="F5M06TrazabilidadRecorridoZarandeoDelLote2201"/>
+    <testcase name="HTTP 201" time="0.029" classname="F5M06TrazabilidadRecorridoZarandeoDelLote2201"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-01 · CA09 · Retiro tras el zarandeo -> 409" id="640e9808-fd04-4da7-b61d-f2b1053beec0" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.018">
+    <testcase name="Responde dentro del umbral" time="0.018" classname="F5M06TrazabilidadHuM0601Ca09RetiroTrasElZarandeo409"/>
+    <testcase name="HTTP 409" time="0.018" classname="F5M06TrazabilidadHuM0601Ca09RetiroTrasElZarandeo409"/>
+    <testcase name="Cuerpo uniforme" time="0.018" classname="F5M06TrazabilidadHuM0601Ca09RetiroTrasElZarandeo409"/>
+    <testcase name="Mensaje literal" time="0.018" classname="F5M06TrazabilidadHuM0601Ca09RetiroTrasElZarandeo409"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-01 · CA01 · Abrir el lote 3 -> 201" id="a08861be-4692-4bb0-9dbb-0cd58bbdf1e8" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.021">
+    <testcase name="Responde dentro del umbral" time="0.021" classname="F5M06TrazabilidadHuM0601Ca01AbrirElLote3201"/>
+    <testcase name="HTTP 201" time="0.021" classname="F5M06TrazabilidadHuM0601Ca01AbrirElLote3201"/>
+    <testcase name="Mensaje literal" time="0.021" classname="F5M06TrazabilidadHuM0601Ca01AbrirElLote3201"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / Composición · Un ingreso de MOA -> 200" id="1e71fb44-0bf6-4c5a-a8cd-4778b37c7645" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.027">
+    <testcase name="Responde dentro del umbral" time="0.027" classname="F5M06TrazabilidadComposicionUnIngresoDeMoa200"/>
+    <testcase name="HTTP 200" time="0.027" classname="F5M06TrazabilidadComposicionUnIngresoDeMoa200"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-01 · CA17 · Agregar otro mineral -> 200" id="6e0799e4-0d52-42a1-8f05-dbec62b19f19" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.026">
+    <testcase name="Responde dentro del umbral" time="0.026" classname="F5M06TrazabilidadHuM0601Ca17AgregarOtroMineral200"/>
+    <testcase name="HTTP 200" time="0.026" classname="F5M06TrazabilidadHuM0601Ca17AgregarOtroMineral200"/>
+    <testcase name="Mensaje literal" time="0.026" classname="F5M06TrazabilidadHuM0601Ca17AgregarOtroMineral200"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-01 · CA18 · Agregarlo de nuevo -> 409" id="2a155d1f-0243-4593-9547-31157fb98741" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.016">
+    <testcase name="Responde dentro del umbral" time="0.016" classname="F5M06TrazabilidadHuM0601Ca18AgregarloDeNuevo409"/>
+    <testcase name="HTTP 409" time="0.016" classname="F5M06TrazabilidadHuM0601Ca18AgregarloDeNuevo409"/>
+    <testcase name="Cuerpo uniforme" time="0.016" classname="F5M06TrazabilidadHuM0601Ca18AgregarloDeNuevo409"/>
+    <testcase name="Mensaje literal" time="0.016" classname="F5M06TrazabilidadHuM0601Ca18AgregarloDeNuevo409"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / RN-M06-23 · Quitar el mineral sin ingresos -> 200" id="362d9999-b71c-46bd-b1a8-7d498dcb8c3d" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.029">
+    <testcase name="Responde dentro del umbral" time="0.029" classname="F5M06TrazabilidadRnM0623QuitarElMineralSinIngresos200"/>
+    <testcase name="HTTP 200" time="0.029" classname="F5M06TrazabilidadRnM0623QuitarElMineralSinIngresos200"/>
+    <testcase name="Mensaje literal" time="0.029" classname="F5M06TrazabilidadRnM0623QuitarElMineralSinIngresos200"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-01 · CA19 · Quitar un mineral con ingresos -> 409" id="7d73f717-ffda-4232-97ba-ba547b884fe2" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.016">
+    <testcase name="Responde dentro del umbral" time="0.016" classname="F5M06TrazabilidadHuM0601Ca19QuitarUnMineralConIngresos409"/>
+    <testcase name="HTTP 409" time="0.016" classname="F5M06TrazabilidadHuM0601Ca19QuitarUnMineralConIngresos409"/>
+    <testcase name="Cuerpo uniforme" time="0.016" classname="F5M06TrazabilidadHuM0601Ca19QuitarUnMineralConIngresos409"/>
+    <testcase name="Mensaje literal" time="0.016" classname="F5M06TrazabilidadHuM0601Ca19QuitarUnMineralConIngresos409"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-01 · CA05 · Otro mineral se ofrece aparte -> 200" id="8b7f7a09-fc7c-4085-96a0-9878557a902f" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.014">
+    <testcase name="Responde dentro del umbral" time="0.014" classname="F5M06TrazabilidadHuM0601Ca05OtroMineralSeOfreceAparte200"/>
+    <testcase name="HTTP 200" time="0.014" classname="F5M06TrazabilidadHuM0601Ca05OtroMineralSeOfreceAparte200"/>
+    <testcase name="En «Agregar de otro tipo de mineral»" time="0.014" classname="F5M06TrazabilidadHuM0601Ca05OtroMineralSeOfreceAparte200"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-01 · CA20 · Otro mineral sin autorización -> 400" id="dc040a14-4d64-4892-9f5b-84b472cbc7df" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.017">
+    <testcase name="Responde dentro del umbral" time="0.017" classname="F5M06TrazabilidadHuM0601Ca20OtroMineralSinAutorizacion400"/>
+    <testcase name="HTTP 400" time="0.017" classname="F5M06TrazabilidadHuM0601Ca20OtroMineralSinAutorizacion400"/>
+    <testcase name="Cuerpo uniforme" time="0.017" classname="F5M06TrazabilidadHuM0601Ca20OtroMineralSinAutorizacion400"/>
+    <testcase name="Mensaje literal" time="0.017" classname="F5M06TrazabilidadHuM0601Ca20OtroMineralSinAutorizacion400"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-01 · CA21 · Otro mineral con autorización -> 200" id="f791d7ed-5b4b-4172-9009-4d9edd3df1f7" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.028">
+    <testcase name="Responde dentro del umbral" time="0.028" classname="F5M06TrazabilidadHuM0601Ca21OtroMineralConAutorizacion200"/>
+    <testcase name="HTTP 200" time="0.028" classname="F5M06TrazabilidadHuM0601Ca21OtroMineralConAutorizacion200"/>
+    <testcase name="Marcado Otro mineral" time="0.028" classname="F5M06TrazabilidadHuM0601Ca21OtroMineralConAutorizacion200"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-01 · CA01 · Abrir el lote 4 -> 201" id="40e7a5df-196d-4bb2-9e8c-21392be97ad2" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.023">
+    <testcase name="Responde dentro del umbral" time="0.023" classname="F5M06TrazabilidadHuM0601Ca01AbrirElLote4201"/>
+    <testcase name="HTTP 201" time="0.023" classname="F5M06TrazabilidadHuM0601Ca01AbrirElLote4201"/>
+    <testcase name="Mensaje literal" time="0.023" classname="F5M06TrazabilidadHuM0601Ca01AbrirElLote4201"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / Composición · Ingreso del lote 4 -> 200" id="d877b104-bb11-4e05-81c4-39ce8455fbb5" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.026">
+    <testcase name="Responde dentro del umbral" time="0.026" classname="F5M06TrazabilidadComposicionIngresoDelLote4200"/>
+    <testcase name="HTTP 200" time="0.026" classname="F5M06TrazabilidadComposicionIngresoDelLote4200"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / Recorrido · Iniciar el lote 4 -> 200" id="6f40eeeb-632c-4571-b08b-a4e01d901b29" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.025">
+    <testcase name="Responde dentro del umbral" time="0.025" classname="F5M06TrazabilidadRecorridoIniciarElLote4200"/>
+    <testcase name="HTTP 200" time="0.025" classname="F5M06TrazabilidadRecorridoIniciarElLote4200"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / Recorrido · Secado del lote 4 -> 201" id="5bd6f523-e79e-4eb3-962d-06009dda3759" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.027">
+    <testcase name="Responde dentro del umbral" time="0.027" classname="F5M06TrazabilidadRecorridoSecadoDelLote4201"/>
+    <testcase name="HTTP 201" time="0.027" classname="F5M06TrazabilidadRecorridoSecadoDelLote4201"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-04 · CA04 · Fracciones que no suman -> 400" id="28bd9731-68ab-4445-ba0d-ade89123089c" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.017">
+    <testcase name="Responde dentro del umbral" time="0.017" classname="F5M06TrazabilidadHuM0604Ca04FraccionesQueNoSuman400"/>
+    <testcase name="HTTP 400" time="0.017" classname="F5M06TrazabilidadHuM0604Ca04FraccionesQueNoSuman400"/>
+    <testcase name="Cuerpo uniforme" time="0.017" classname="F5M06TrazabilidadHuM0604Ca04FraccionesQueNoSuman400"/>
+    <testcase name="Mensaje literal" time="0.017" classname="F5M06TrazabilidadHuM0604Ca04FraccionesQueNoSuman400"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-04 · CA10 · El Supervisor no divide -> 403" id="d86e0358-79ae-4e42-a1db-fadcc3911080" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F5M06TrazabilidadHuM0604Ca10ElSupervisorNoDivide403"/>
+    <testcase name="HTTP 403" time="0.011" classname="F5M06TrazabilidadHuM0604Ca10ElSupervisorNoDivide403"/>
+    <testcase name="Cuerpo uniforme" time="0.011" classname="F5M06TrazabilidadHuM0604Ca10ElSupervisorNoDivide403"/>
+    <testcase name="Mensaje literal" time="0.011" classname="F5M06TrazabilidadHuM0604Ca10ElSupervisorNoDivide403"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-04 · CA01 · División en 1/3 y 2/3 -> 201" id="2bf8f4a2-1f10-4b9a-934e-f8ab280e06c8" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.028">
+    <testcase name="Responde dentro del umbral" time="0.028" classname="F5M06TrazabilidadHuM0604Ca01DivisionEn13Y23201"/>
+    <testcase name="HTTP 201" time="0.028" classname="F5M06TrazabilidadHuM0604Ca01DivisionEn13Y23201"/>
+    <testcase name="Mensaje literal" time="0.028" classname="F5M06TrazabilidadHuM0604Ca01DivisionEn13Y23201"/>
+    <testcase name="Toneladas estimadas (CA08)" time="0.028" classname="F5M06TrazabilidadHuM0604Ca01DivisionEn13Y23201"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-01 · CA13 · Tardío después del secado -> 200" id="0e8edaac-f87a-4f0e-974e-1b8d930eaac2" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.028">
+    <testcase name="Responde dentro del umbral" time="0.028" classname="F5M06TrazabilidadHuM0601Ca13TardioDespuesDelSecado200"/>
+    <testcase name="HTTP 200" time="0.028" classname="F5M06TrazabilidadHuM0601Ca13TardioDespuesDelSecado200"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-04 · CA09 · Reparto que no suma -> 400" id="6baf4599-5639-4291-a1e8-ebe81a8ea6cd" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.016">
+    <testcase name="Responde dentro del umbral" time="0.016" classname="F5M06TrazabilidadHuM0604Ca09RepartoQueNoSuma400"/>
+    <testcase name="HTTP 400" time="0.016" classname="F5M06TrazabilidadHuM0604Ca09RepartoQueNoSuma400"/>
+    <testcase name="Cuerpo uniforme" time="0.016" classname="F5M06TrazabilidadHuM0604Ca09RepartoQueNoSuma400"/>
+    <testcase name="Mensaje literal" time="0.016" classname="F5M06TrazabilidadHuM0604Ca09RepartoQueNoSuma400"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-02 · CA14 · Secado propio del tardío -> 201" id="ae650a8f-0136-4d57-9d42-998bd4ea6b18" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.030">
+    <testcase name="Responde dentro del umbral" time="0.030" classname="F5M06TrazabilidadHuM0602Ca14SecadoPropioDelTardio201"/>
+    <testcase name="HTTP 201" time="0.030" classname="F5M06TrazabilidadHuM0602Ca14SecadoPropioDelTardio201"/>
+    <testcase name="Mensaje literal" time="0.030" classname="F5M06TrazabilidadHuM0602Ca14SecadoPropioDelTardio201"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / Recorrido · Molienda de la parte Molino -> 201" id="d89735db-407c-4c21-981f-bea428245d6b" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.031">
+    <testcase name="Responde dentro del umbral" time="0.031" classname="F5M06TrazabilidadRecorridoMoliendaDeLaParteMolino201"/>
+    <testcase name="HTTP 201" time="0.031" classname="F5M06TrazabilidadRecorridoMoliendaDeLaParteMolino201"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / Recorrido · Ensacado de Molino -> 201" id="b4e0273b-c48c-4163-bc4a-1706742ec1ec" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.031">
+    <testcase name="Responde dentro del umbral" time="0.031" classname="F5M06TrazabilidadRecorridoEnsacadoDeMolino201"/>
+    <testcase name="HTTP 201" time="0.031" classname="F5M06TrazabilidadRecorridoEnsacadoDeMolino201"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / Recorrido · Zarandeo de Zaranda -> 201" id="96440a4a-7539-4484-b6b2-067076451798" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.033">
+    <testcase name="Responde dentro del umbral" time="0.033" classname="F5M06TrazabilidadRecorridoZarandeoDeZaranda201"/>
+    <testcase name="HTTP 201" time="0.033" classname="F5M06TrazabilidadRecorridoZarandeoDeZaranda201"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / Recorrido · Ensacado de Zaranda -> 201" id="c8d8acac-bcc9-488f-8511-b41a2b5e2ced" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.030">
+    <testcase name="Responde dentro del umbral" time="0.030" classname="F5M06TrazabilidadRecorridoEnsacadoDeZaranda201"/>
+    <testcase name="HTTP 201" time="0.030" classname="F5M06TrazabilidadRecorridoEnsacadoDeZaranda201"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-03 · CA06 · CP07: cuatro etapas de cuatro -> 200" id="a638963e-91df-4e4e-bf3d-bf213094d61b" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.018">
+    <testcase name="Responde dentro del umbral" time="0.018" classname="F5M06TrazabilidadHuM0603Ca06Cp07CuatroEtapasDeCuatro200"/>
+    <testcase name="HTTP 200" time="0.018" classname="F5M06TrazabilidadHuM0603Ca06Cp07CuatroEtapasDeCuatro200"/>
+    <testcase name="Unión de las rutas de las partes" time="0.018" classname="F5M06TrazabilidadHuM0603Ca06Cp07CuatroEtapasDeCuatro200"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M06-05 · CA02 · Pendientes del tardío -> 409" id="e52fd18c-4ad6-4b79-b48e-02d7266356aa" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.018">
+    <testcase name="Responde dentro del umbral" time="0.018" classname="F5M06TrazabilidadHuM0605Ca02PendientesDelTardio409"/>
+    <testcase name="HTTP 409" time="0.018" classname="F5M06TrazabilidadHuM0605Ca02PendientesDelTardio409"/>
+    <testcase name="Cuerpo uniforme" time="0.018" classname="F5M06TrazabilidadHuM0605Ca02PendientesDelTardio409"/>
+    <testcase name="Lista las porciones del tardío" time="0.018" classname="F5M06TrazabilidadHuM0605Ca02PendientesDelTardio409"/>
+  </testsuite>
+  <testsuite name="F5 · M06 Trazabilidad / HU-M09-02 · CA03 · El historial del ingreso muestra su lote -> 200" id="974ad9b9-575f-42a4-a501-d36e282aa46c" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.014">
+    <testcase name="Responde dentro del umbral" time="0.014" classname="F5M06TrazabilidadHuM0902Ca03ElHistorialDelIngresoMuestraSuLote200"/>
+    <testcase name="HTTP 200" time="0.014" classname="F5M06TrazabilidadHuM0902Ca03ElHistorialDelIngresoMuestraSuLote200"/>
+    <testcase name="Asignación, inicio, etapas y división" time="0.014" classname="F5M06TrazabilidadHuM0902Ca03ElHistorialDelIngresoMuestraSuLote200"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / Preparación · Datos de la corrida -> 200" id="7ace4102-4fdd-4584-a618-3539f12eb096" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F6M07ConsultaPreparacionDatosDeLaCorrida200"/>
+    <testcase name="HTTP 200" time="0.011" classname="F6M07ConsultaPreparacionDatosDeLaCorrida200"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / Preparación · Vehículo nuevo sin tara -> 201" id="ba8536ea-2540-452f-8ea0-35efb2ff2fd8" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.014">
+    <testcase name="Responde dentro del umbral" time="0.014" classname="F6M07ConsultaPreparacionVehiculoNuevoSinTara201"/>
+    <testcase name="HTTP 201" time="0.014" classname="F6M07ConsultaPreparacionVehiculoNuevoSinTara201"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / Preparación · Borrador sin foto a -> 200" id="d8ff3977-9cea-4a86-9e41-e1e97c008dec" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.009">
+    <testcase name="Responde dentro del umbral" time="0.009" classname="F6M07ConsultaPreparacionBorradorSinFotoA200"/>
+    <testcase name="HTTP 200" time="0.009" classname="F6M07ConsultaPreparacionBorradorSinFotoA200"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / Preparación · Ingreso a -> 201" id="5bd4b432-652e-4a4b-9b5a-9e71ede5939e" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.019">
+    <testcase name="Responde dentro del umbral" time="0.019" classname="F6M07ConsultaPreparacionIngresoA201"/>
+    <testcase name="HTTP 201" time="0.019" classname="F6M07ConsultaPreparacionIngresoA201"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / Preparación · Borrador sin foto b -> 200" id="1e2fbafd-5c9d-4d93-95d1-45a285ce44e4" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="Responde dentro del umbral" time="0.010" classname="F6M07ConsultaPreparacionBorradorSinFotoB200"/>
+    <testcase name="HTTP 200" time="0.010" classname="F6M07ConsultaPreparacionBorradorSinFotoB200"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / Preparación · Ingreso b -> 201" id="1b54a3bd-f3cb-4318-931a-bf75789d007a" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.018">
+    <testcase name="Responde dentro del umbral" time="0.018" classname="F6M07ConsultaPreparacionIngresoB201"/>
+    <testcase name="HTTP 201" time="0.018" classname="F6M07ConsultaPreparacionIngresoB201"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / Preparación · Borrador sin foto c -> 200" id="a36bbbd9-1624-471e-9655-6119d7c41048" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F6M07ConsultaPreparacionBorradorSinFotoC200"/>
+    <testcase name="HTTP 200" time="0.011" classname="F6M07ConsultaPreparacionBorradorSinFotoC200"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / Preparación · Ingreso c -> 201" id="d4f4fca8-f1bd-4c82-882c-f1462a441a77" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.020">
+    <testcase name="Responde dentro del umbral" time="0.020" classname="F6M07ConsultaPreparacionIngresoC201"/>
+    <testcase name="HTTP 201" time="0.020" classname="F6M07ConsultaPreparacionIngresoC201"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / Preparación · Anular el ingreso C -> 200" id="f137c0dd-2c0e-441c-8258-c78af6cf7a6d" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.065">
+    <testcase name="Responde dentro del umbral" time="0.065" classname="F6M07ConsultaPreparacionAnularElIngresoC200"/>
+    <testcase name="HTTP 200" time="0.065" classname="F6M07ConsultaPreparacionAnularElIngresoC200"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / HU-M07-01 · CA06 · Búsqueda sin criterios -> 400" id="6c7acad2-efcc-475a-8b5f-ffc8caf7959e" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.010">
+    <testcase name="Responde dentro del umbral" time="0.010" classname="F6M07ConsultaHuM0701Ca06BusquedaSinCriterios400"/>
+    <testcase name="HTTP 400" time="0.010" classname="F6M07ConsultaHuM0701Ca06BusquedaSinCriterios400"/>
+    <testcase name="Cuerpo uniforme" time="0.010" classname="F6M07ConsultaHuM0701Ca06BusquedaSinCriterios400"/>
+    <testcase name="Mensaje literal" time="0.010" classname="F6M07ConsultaHuM0701Ca06BusquedaSinCriterios400"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / HU-M07-01 · CA12 · Rango inverso -> 400" id="063d953e-f981-44cf-9d30-2535624641f1" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.009">
+    <testcase name="Responde dentro del umbral" time="0.009" classname="F6M07ConsultaHuM0701Ca12RangoInverso400"/>
+    <testcase name="HTTP 400" time="0.009" classname="F6M07ConsultaHuM0701Ca12RangoInverso400"/>
+    <testcase name="Cuerpo uniforme" time="0.009" classname="F6M07ConsultaHuM0701Ca12RangoInverso400"/>
+    <testcase name="Mensaje literal" time="0.009" classname="F6M07ConsultaHuM0701Ca12RangoInverso400"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / HU-M07-01 · CA02 y CA08 · Placa parcial con un ingreso En proceso -> 200" id="1b0c93e0-73f2-48a5-b346-31f7102e49f9" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.016">
+    <testcase name="Responde dentro del umbral" time="0.016" classname="F6M07ConsultaHuM0701Ca02YCa08PlacaParcialConUnIngresoEnProceso200"/>
+    <testcase name="HTTP 200" time="0.016" classname="F6M07ConsultaHuM0701Ca02YCa08PlacaParcialConUnIngresoEnProceso200"/>
+    <testcase name="El ingreso En proceso, sin neto" time="0.016" classname="F6M07ConsultaHuM0701Ca02YCa08PlacaParcialConUnIngresoEnProceso200"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / HU-M07-01 · CA05 · El anulado aparece con su motivo -> 200" id="4f982e60-6b64-4e7c-abb1-c4ae201c21c5" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.016">
+    <testcase name="Responde dentro del umbral" time="0.016" classname="F6M07ConsultaHuM0701Ca05ElAnuladoApareceConSuMotivo200"/>
+    <testcase name="HTTP 200" time="0.016" classname="F6M07ConsultaHuM0701Ca05ElAnuladoApareceConSuMotivo200"/>
+    <testcase name="Anulado con motivo" time="0.016" classname="F6M07ConsultaHuM0701Ca05ElAnuladoApareceConSuMotivo200"/>
+    <testcase name="Del más reciente al más antiguo (CA01)" time="0.016" classname="F6M07ConsultaHuM0701Ca05ElAnuladoApareceConSuMotivo200"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / HU-M07-01 · CA04 · Sin resultados -> 200" id="d9b788bf-e0fb-4d08-aebc-de71e29a4889" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.013">
+    <testcase name="Responde dentro del umbral" time="0.013" classname="F6M07ConsultaHuM0701Ca04SinResultados200"/>
+    <testcase name="HTTP 200" time="0.013" classname="F6M07ConsultaHuM0701Ca04SinResultados200"/>
+    <testcase name="Mensaje literal" time="0.013" classname="F6M07ConsultaHuM0701Ca04SinResultados200"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / HU-M07-02 · CA03 · El anulado no suma -> 200" id="cbf9ce5b-1c3d-47a4-93d3-d6ba9d18c000" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.014">
+    <testcase name="Responde dentro del umbral" time="0.014" classname="F6M07ConsultaHuM0702Ca03ElAnuladoNoSuma200"/>
+    <testcase name="HTTP 200" time="0.014" classname="F6M07ConsultaHuM0702Ca03ElAnuladoNoSuma200"/>
+    <testcase name="Cuenta, no suma" time="0.014" classname="F6M07ConsultaHuM0702Ca03ElAnuladoNoSuma200"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / HU-M07-02 · CA10 · Búsqueda por código -> 200" id="cea1e6f7-7dfd-476b-8bb1-0beb3810e8fc" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.014">
+    <testcase name="Responde dentro del umbral" time="0.014" classname="F6M07ConsultaHuM0702Ca10BusquedaPorCodigo200"/>
+    <testcase name="HTTP 200" time="0.014" classname="F6M07ConsultaHuM0702Ca10BusquedaPorCodigo200"/>
+    <testcase name="Encuentra el ingreso y suma su neto" time="0.014" classname="F6M07ConsultaHuM0702Ca10BusquedaPorCodigo200"/>
+    <testcase name="Sin respaldo, señalado en la lista (CA09)" time="0.014" classname="F6M07ConsultaHuM0702Ca10BusquedaPorCodigo200"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / HU-M07-02 · CA11 · Listado sin resultados -> 200" id="e875e98b-7346-46d3-bd2a-9a0415cc567b" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.013">
+    <testcase name="Responde dentro del umbral" time="0.013" classname="F6M07ConsultaHuM0702Ca11ListadoSinResultados200"/>
+    <testcase name="HTTP 200" time="0.013" classname="F6M07ConsultaHuM0702Ca11ListadoSinResultados200"/>
+    <testcase name="Mensaje literal" time="0.013" classname="F6M07ConsultaHuM0702Ca11ListadoSinResultados200"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / HU-M07-02 · CA04 a CA06 · Detalle completo -> 200" id="48989b29-a817-48dd-a8d7-d997803b453f" timestamp="2026-11-27T02:12:09.987Z" tests="6" failures="0" errors="0" time="0.017">
+    <testcase name="Responde dentro del umbral" time="0.017" classname="F6M07ConsultaHuM0702Ca04ACa06DetalleCompleto200"/>
+    <testcase name="HTTP 200" time="0.017" classname="F6M07ConsultaHuM0702Ca04ACa06DetalleCompleto200"/>
+    <testcase name="Tres marcas distintas" time="0.017" classname="F6M07ConsultaHuM0702Ca04ACa06DetalleCompleto200"/>
+    <testcase name="Sin foto con su motivo (HU-M07-01 CA09)" time="0.017" classname="F6M07ConsultaHuM0702Ca04ACa06DetalleCompleto200"/>
+    <testcase name="Bloques presentes o ausentes, nunca omitidos" time="0.017" classname="F6M07ConsultaHuM0702Ca04ACa06DetalleCompleto200"/>
+    <testcase name="Espera en cancha (HU-M07-01 CA11)" time="0.017" classname="F6M07ConsultaHuM0702Ca04ACa06DetalleCompleto200"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / RN-M07-06 · El ticket sin sesión -> 401" id="d8b442c9-7e88-4859-aa02-a9766db551a8" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="Responde dentro del umbral" time="0.002" classname="F6M07ConsultaRnM0706ElTicketSinSesion401"/>
+    <testcase name="HTTP 401" time="0.002" classname="F6M07ConsultaRnM0706ElTicketSinSesion401"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / HU-M07-01 · CA03 · El ticket con sesión -> 200" id="48a152c1-ba33-48ab-ad22-2fe181ae639e" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.010">
+    <testcase name="Responde dentro del umbral" time="0.010" classname="F6M07ConsultaHuM0701Ca03ElTicketConSesion200"/>
+    <testcase name="HTTP 200" time="0.010" classname="F6M07ConsultaHuM0701Ca03ElTicketConSesion200"/>
+    <testcase name="Es una imagen" time="0.010" classname="F6M07ConsultaHuM0701Ca03ElTicketConSesion200"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / HU-M07-02 · CA15 · El Supervisor no exporta -> 403" id="b3da360d-74ff-4db6-a749-25064c53f81e" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F6M07ConsultaHuM0702Ca15ElSupervisorNoExporta403"/>
+    <testcase name="HTTP 403" time="0.011" classname="F6M07ConsultaHuM0702Ca15ElSupervisorNoExporta403"/>
+    <testcase name="Cuerpo uniforme" time="0.011" classname="F6M07ConsultaHuM0702Ca15ElSupervisorNoExporta403"/>
+    <testcase name="Mensaje literal" time="0.011" classname="F6M07ConsultaHuM0702Ca15ElSupervisorNoExporta403"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / HU-M07-02 · CA14 · Nada que exportar -> 400" id="50a85623-3c5b-4288-8390-ddf0fd395bb3" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.029">
+    <testcase name="Responde dentro del umbral" time="0.029" classname="F6M07ConsultaHuM0702Ca14NadaQueExportar400"/>
+    <testcase name="HTTP 400" time="0.029" classname="F6M07ConsultaHuM0702Ca14NadaQueExportar400"/>
+    <testcase name="Cuerpo uniforme" time="0.029" classname="F6M07ConsultaHuM0702Ca14NadaQueExportar400"/>
+    <testcase name="Mensaje literal" time="0.029" classname="F6M07ConsultaHuM0702Ca14NadaQueExportar400"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / HU-M07-02 · CA13 · Exportar a CSV -> 200" id="c36b4c7e-60a2-426a-b0d7-d6486450efb4" timestamp="2026-11-27T02:12:09.987Z" tests="5" failures="0" errors="0" time="0.017">
+    <testcase name="Responde dentro del umbral" time="0.017" classname="F6M07ConsultaHuM0702Ca13ExportarACsv200"/>
+    <testcase name="HTTP 200" time="0.017" classname="F6M07ConsultaHuM0702Ca13ExportarACsv200"/>
+    <testcase name="text/csv" time="0.017" classname="F6M07ConsultaHuM0702Ca13ExportarACsv200"/>
+    <testcase name="Encabezado y punto y coma" time="0.017" classname="F6M07ConsultaHuM0702Ca13ExportarACsv200"/>
+    <testcase name="Incluye el anulado con su estado (RN-M07-16)" time="0.017" classname="F6M07ConsultaHuM0702Ca13ExportarACsv200"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / HU-M09-01 · CA06 · La exportación queda en auditoría -> 200" id="960961ee-2561-4ae3-8e94-b58af30a03e4" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.016">
+    <testcase name="Responde dentro del umbral" time="0.016" classname="F6M07ConsultaHuM0901Ca06LaExportacionQuedaEnAuditoria200"/>
+    <testcase name="HTTP 200" time="0.016" classname="F6M07ConsultaHuM0901Ca06LaExportacionQuedaEnAuditoria200"/>
+    <testcase name="Con el criterio y el número" time="0.016" classname="F6M07ConsultaHuM0901Ca06LaExportacionQuedaEnAuditoria200"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / HU-M07-02 · CA16 · Cabecera con los dígitos finales -> 200" id="1c5325ad-b7be-4c26-9f8f-ed643346042d" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F6M07ConsultaHuM0702Ca16CabeceraConLosDigitosFinales200"/>
+    <testcase name="HTTP 200" time="0.011" classname="F6M07ConsultaHuM0702Ca16CabeceraConLosDigitosFinales200"/>
+    <testcase name="Abre el detalle" time="0.011" classname="F6M07ConsultaHuM0702Ca16CabeceraConLosDigitosFinales200"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / HU-M07-02 · CA17 · Cabecera sin código es placa -> 200" id="35909e73-382e-4bfa-bbed-f2c4b3815e67" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.010">
+    <testcase name="Responde dentro del umbral" time="0.010" classname="F6M07ConsultaHuM0702Ca17CabeceraSinCodigoEsPlaca200"/>
+    <testcase name="HTTP 200" time="0.010" classname="F6M07ConsultaHuM0702Ca17CabeceraSinCodigoEsPlaca200"/>
+    <testcase name="Deriva a la placa" time="0.010" classname="F6M07ConsultaHuM0702Ca17CabeceraSinCodigoEsPlaca200"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / HU-M07-03 · CA01 a CA04 · Calendario del día del pesaje -> 200" id="5c5a7596-12e6-4041-8cdb-d89a64d1b42c" timestamp="2026-11-27T02:12:09.987Z" tests="5" failures="0" errors="0" time="0.013">
+    <testcase name="Responde dentro del umbral" time="0.013" classname="F6M07ConsultaHuM0703Ca01ACa04CalendarioDelDiaDelPesaje200"/>
+    <testcase name="HTTP 200" time="0.013" classname="F6M07ConsultaHuM0703Ca01ACa04CalendarioDelDiaDelPesaje200"/>
+    <testcase name="Marcas de En proceso y anulados" time="0.013" classname="F6M07ConsultaHuM0703Ca01ACa04CalendarioDelDiaDelPesaje200"/>
+    <testcase name="El día lista los ingresos de la corrida" time="0.013" classname="F6M07ConsultaHuM0703Ca01ACa04CalendarioDelDiaDelPesaje200"/>
+    <testcase name="Resumen del mes" time="0.013" classname="F6M07ConsultaHuM0703Ca01ACa04CalendarioDelDiaDelPesaje200"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / HU-M07-04 · CA11 · Inicio del Supervisor sin enlace a la consolidación -> 200" id="070c5c00-4186-4dac-a388-00f904e50ae6" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.021">
+    <testcase name="Responde dentro del umbral" time="0.021" classname="F6M07ConsultaHuM0704Ca11InicioDelSupervisorSinEnlaceALaConsolidacion200"/>
+    <testcase name="HTTP 200" time="0.021" classname="F6M07ConsultaHuM0704Ca11InicioDelSupervisorSinEnlaceALaConsolidacion200"/>
+    <testcase name="Cifra sin enlace" time="0.021" classname="F6M07ConsultaHuM0704Ca11InicioDelSupervisorSinEnlaceALaConsolidacion200"/>
+    <testcase name="Siete días" time="0.021" classname="F6M07ConsultaHuM0704Ca11InicioDelSupervisorSinEnlaceALaConsolidacion200"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / HU-M07-04 · CA01 · Inicio del Administrativo -> 200" id="02139042-48ed-4715-a66d-4e1dd5eee5ff" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.020">
+    <testcase name="Responde dentro del umbral" time="0.020" classname="F6M07ConsultaHuM0704Ca01InicioDelAdministrativo200"/>
+    <testcase name="HTTP 200" time="0.020" classname="F6M07ConsultaHuM0704Ca01InicioDelAdministrativo200"/>
+    <testcase name="Con enlace" time="0.020" classname="F6M07ConsultaHuM0704Ca01InicioDelAdministrativo200"/>
+    <testcase name="Pendientes de destare con la placa nueva" time="0.020" classname="F6M07ConsultaHuM0704Ca01InicioDelAdministrativo200"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / HU-M07-04 · CA06 y CA08 · Avisos del Supervisor -> 200" id="9cdb0757-8600-4cc7-af4f-26e5ead24b39" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.018">
+    <testcase name="Responde dentro del umbral" time="0.018" classname="F6M07ConsultaHuM0704Ca06YCa08AvisosDelSupervisor200"/>
+    <testcase name="HTTP 200" time="0.018" classname="F6M07ConsultaHuM0704Ca06YCa08AvisosDelSupervisor200"/>
+    <testcase name="Aviso de destare del ingreso B" time="0.018" classname="F6M07ConsultaHuM0704Ca06YCa08AvisosDelSupervisor200"/>
+    <testcase name="Sin cierre ni ingresos sin lote" time="0.018" classname="F6M07ConsultaHuM0704Ca06YCa08AvisosDelSupervisor200"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / HU-M07-04 · Avisos del Administrativo -> 200" id="b83a41af-9567-41ec-bb1a-79ed68489e64" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.020">
+    <testcase name="Responde dentro del umbral" time="0.020" classname="F6M07ConsultaHuM0704AvisosDelAdministrativo200"/>
+    <testcase name="HTTP 200" time="0.020" classname="F6M07ConsultaHuM0704AvisosDelAdministrativo200"/>
+    <testcase name="Ingresos sin lote" time="0.020" classname="F6M07ConsultaHuM0704AvisosDelAdministrativo200"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / Preparación · Destare del vehículo nuevo -> 201" id="0b81fe4c-5af7-41b9-8da7-eee7734faa5d" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.016">
+    <testcase name="Responde dentro del umbral" time="0.016" classname="F6M07ConsultaPreparacionDestareDelVehiculoNuevo201"/>
+    <testcase name="HTTP 201" time="0.016" classname="F6M07ConsultaPreparacionDestareDelVehiculoNuevo201"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / HU-M07-04 · CA10 · El aviso desaparece con el destare -> 200" id="8cd8bbe3-bb8f-40f4-99dc-8876a8395b79" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.018">
+    <testcase name="Responde dentro del umbral" time="0.018" classname="F6M07ConsultaHuM0704Ca10ElAvisoDesapareceConElDestare200"/>
+    <testcase name="HTTP 200" time="0.018" classname="F6M07ConsultaHuM0704Ca10ElAvisoDesapareceConElDestare200"/>
+    <testcase name="Ya no avisa el ingreso B" time="0.018" classname="F6M07ConsultaHuM0704Ca10ElAvisoDesapareceConElDestare200"/>
+  </testsuite>
+  <testsuite name="F6 · M07 Consulta / F6 · La consulta sin sesión -> 401" id="09368d31-3830-4da9-aaf0-09f4f71bd80c" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="Responde dentro del umbral" time="0.002" classname="F6M07ConsultaF6LaConsultaSinSesion401"/>
+    <testcase name="HTTP 401" time="0.002" classname="F6M07ConsultaF6LaConsultaSinSesion401"/>
+  </testsuite>
+  <testsuite name="F7 · M08 Consolidacion / Preparación · Periodos de la corrida -> 200" id="e861725b-247e-42ab-961c-19a682b3f5ca" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.021">
+    <testcase name="Responde dentro del umbral" time="0.021" classname="F7M08ConsolidacionPreparacionPeriodosDeLaCorrida200"/>
+    <testcase name="HTTP 200" time="0.021" classname="F7M08ConsolidacionPreparacionPeriodosDeLaCorrida200"/>
+  </testsuite>
+  <testsuite name="F7 · M08 Consolidacion / HU-M08-01 · CA06 · El Supervisor no consolida -> 403" id="9f13a818-86b9-461a-9731-a4d269fb0d07" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F7M08ConsolidacionHuM0801Ca06ElSupervisorNoConsolida403"/>
+    <testcase name="HTTP 403" time="0.011" classname="F7M08ConsolidacionHuM0801Ca06ElSupervisorNoConsolida403"/>
+    <testcase name="Cuerpo uniforme" time="0.011" classname="F7M08ConsolidacionHuM0801Ca06ElSupervisorNoConsolida403"/>
+    <testcase name="Mensaje literal" time="0.011" classname="F7M08ConsolidacionHuM0801Ca06ElSupervisorNoConsolida403"/>
+  </testsuite>
+  <testsuite name="F7 · M08 Consolidacion / HU-M08-01 · CA04 · Periodo futuro -> 400" id="6ca4d1e0-1f0f-46a3-9e74-c344ae8aaec9" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.009">
+    <testcase name="Responde dentro del umbral" time="0.009" classname="F7M08ConsolidacionHuM0801Ca04PeriodoFuturo400"/>
+    <testcase name="HTTP 400" time="0.009" classname="F7M08ConsolidacionHuM0801Ca04PeriodoFuturo400"/>
+    <testcase name="Cuerpo uniforme" time="0.009" classname="F7M08ConsolidacionHuM0801Ca04PeriodoFuturo400"/>
+    <testcase name="Mensaje literal" time="0.009" classname="F7M08ConsolidacionHuM0801Ca04PeriodoFuturo400"/>
+  </testsuite>
+  <testsuite name="F7 · M08 Consolidacion / HU-M08-01 · CA03 · Mes sin ingresos -> 200" id="15e7f1a5-14d8-45c7-93c0-6d3a9a81b8c3" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.013">
+    <testcase name="Responde dentro del umbral" time="0.013" classname="F7M08ConsolidacionHuM0801Ca03MesSinIngresos200"/>
+    <testcase name="HTTP 200" time="0.013" classname="F7M08ConsolidacionHuM0801Ca03MesSinIngresos200"/>
+    <testcase name="Mensaje literal" time="0.013" classname="F7M08ConsolidacionHuM0801Ca03MesSinIngresos200"/>
+    <testcase name="Sin filas, sin error" time="0.013" classname="F7M08ConsolidacionHuM0801Ca03MesSinIngresos200"/>
+  </testsuite>
+  <testsuite name="F7 · M08 Consolidacion / HU-M08-01 · CA01 y CA07 · Consolidado del mes de los ingresos de la corrida -> 200" id="decc9bd5-68a8-42b7-b6e9-52d3f084e701" timestamp="2026-11-27T02:12:09.987Z" tests="5" failures="0" errors="0" time="0.012">
+    <testcase name="Responde dentro del umbral" time="0.012" classname="F7M08ConsolidacionHuM0801Ca01YCa07ConsolidadoDelMesDeLosIngresosDeLaCorrida200"/>
+    <testcase name="HTTP 200" time="0.012" classname="F7M08ConsolidacionHuM0801Ca01YCa07ConsolidadoDelMesDeLosIngresosDeLaCorrida200"/>
+    <testcase name="Por tipo de mineral, con participación" time="0.012" classname="F7M08ConsolidacionHuM0801Ca01YCa07ConsolidadoDelMesDeLosIngresosDeLaCorrida200"/>
+    <testcase name="La suma por tipo es el total (RNF-M08-03)" time="0.012" classname="F7M08ConsolidacionHuM0801Ca01YCa07ConsolidadoDelMesDeLosIngresosDeLaCorrida200"/>
+    <testcase name="Anulados excluidos informados (CA02)" time="0.012" classname="F7M08ConsolidacionHuM0801Ca01YCa07ConsolidadoDelMesDeLosIngresosDeLaCorrida200"/>
+  </testsuite>
+  <testsuite name="F7 · M08 Consolidacion / RNF-M07-12 · El calendario del mes coincide con el consolidado -> 200" id="8408a86f-827e-4b9a-9efb-f1c3a5130798" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F7M08ConsolidacionRnfM0712ElCalendarioDelMesCoincideConElConsolidado200"/>
+    <testcase name="HTTP 200" time="0.011" classname="F7M08ConsolidacionRnfM0712ElCalendarioDelMesCoincideConElConsolidado200"/>
+    <testcase name="Mismo total exacto" time="0.011" classname="F7M08ConsolidacionRnfM0712ElCalendarioDelMesCoincideConElConsolidado200"/>
+  </testsuite>
+  <testsuite name="F7 · M08 Consolidacion / HU-M08-01 · CA09 · El mes en curso al corte de hoy -> 200" id="1fa08080-cf89-4aff-81ca-08a97214fa21" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.012">
+    <testcase name="Responde dentro del umbral" time="0.012" classname="F7M08ConsolidacionHuM0801Ca09ElMesEnCursoAlCorteDeHoy200"/>
+    <testcase name="HTTP 200" time="0.012" classname="F7M08ConsolidacionHuM0801Ca09ElMesEnCursoAlCorteDeHoy200"/>
+    <testcase name="Indica el corte" time="0.012" classname="F7M08ConsolidacionHuM0801Ca09ElMesEnCursoAlCorteDeHoy200"/>
+  </testsuite>
+  <testsuite name="F7 · M08 Consolidacion / HU-M08-02 · CA04 · El Supervisor no exporta -> 403" id="ab007ae6-d95b-47eb-bfa7-a8196a1da372" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F7M08ConsolidacionHuM0802Ca04ElSupervisorNoExporta403"/>
+    <testcase name="HTTP 403" time="0.011" classname="F7M08ConsolidacionHuM0802Ca04ElSupervisorNoExporta403"/>
+    <testcase name="Cuerpo uniforme" time="0.011" classname="F7M08ConsolidacionHuM0802Ca04ElSupervisorNoExporta403"/>
+    <testcase name="Mensaje literal" time="0.011" classname="F7M08ConsolidacionHuM0802Ca04ElSupervisorNoExporta403"/>
+  </testsuite>
+  <testsuite name="F7 · M08 Consolidacion / HU-M08-02 · CA02 · Exportar un mes sin ingresos -> 400" id="50187fd9-c437-4368-b423-cafa5b95d988" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.011">
+    <testcase name="Responde dentro del umbral" time="0.011" classname="F7M08ConsolidacionHuM0802Ca02ExportarUnMesSinIngresos400"/>
+    <testcase name="HTTP 400" time="0.011" classname="F7M08ConsolidacionHuM0802Ca02ExportarUnMesSinIngresos400"/>
+    <testcase name="Cuerpo uniforme" time="0.011" classname="F7M08ConsolidacionHuM0802Ca02ExportarUnMesSinIngresos400"/>
+    <testcase name="Mensaje literal" time="0.011" classname="F7M08ConsolidacionHuM0802Ca02ExportarUnMesSinIngresos400"/>
+  </testsuite>
+  <testsuite name="F7 · M08 Consolidacion / HU-M08-02 · CA01 · Exportar a XLSX -> 200" id="866bbe52-4d85-44bf-865b-6483ae52a886" timestamp="2026-11-27T02:12:09.987Z" tests="4" failures="0" errors="0" time="0.020">
+    <testcase name="Responde dentro del umbral" time="0.020" classname="F7M08ConsolidacionHuM0802Ca01ExportarAXlsx200"/>
+    <testcase name="HTTP 200" time="0.020" classname="F7M08ConsolidacionHuM0802Ca01ExportarAXlsx200"/>
+    <testcase name="Hoja de cálculo" time="0.020" classname="F7M08ConsolidacionHuM0802Ca01ExportarAXlsx200"/>
+    <testcase name="Nombre del archivo con el periodo" time="0.020" classname="F7M08ConsolidacionHuM0802Ca01ExportarAXlsx200"/>
+  </testsuite>
+  <testsuite name="F7 · M08 Consolidacion / HU-M08-02 · CA05 · La exportación queda en auditoría -> 200" id="cc142365-3416-44ea-843a-0577f07b4bb9" timestamp="2026-11-27T02:12:09.987Z" tests="3" failures="0" errors="0" time="0.015">
+    <testcase name="Responde dentro del umbral" time="0.015" classname="F7M08ConsolidacionHuM0802Ca05LaExportacionQuedaEnAuditoria200"/>
+    <testcase name="HTTP 200" time="0.015" classname="F7M08ConsolidacionHuM0802Ca05LaExportacionQuedaEnAuditoria200"/>
+    <testcase name="Con el periodo exportado" time="0.015" classname="F7M08ConsolidacionHuM0802Ca05LaExportacionQuedaEnAuditoria200"/>
+  </testsuite>
+  <testsuite name="F7 · M08 Consolidacion / F7 · Consolidado sin sesión -> 401" id="aee08563-ba78-4d64-8ad9-f34990c5567a" timestamp="2026-11-27T02:12:09.987Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Responde dentro del umbral" time="0.003" classname="F7M08ConsolidacionF7ConsolidadoSinSesion401"/>
+    <testcase name="HTTP 401" time="0.003" classname="F7M08ConsolidacionF7ConsolidadoSinSesion401"/>
+  </testsuite>
+</testsuites>

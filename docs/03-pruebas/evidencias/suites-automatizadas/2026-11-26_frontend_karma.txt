@@ -1,0 +1,58 @@
+Corrida: 2026-11-26  Frontend LogisticaMineraFront commit 92367bf  Comando: npm run test:ci (Karma, ChromeHeadlessCI)
+
+> mineria-logistica@0.0.0 test:ci
+> ng test --watch=false --browsers=ChromeHeadlessCI --code-coverage
+
+- Generating browser application bundles (phase: setup)...
+✔ Browser application bundle generation complete.
+26 11 2026 21:28:12.702:INFO [karma-server]: Karma v6.4.4 server started at http://localhost:9876/
+26 11 2026 21:28:12.705:INFO [launcher]: Launching browsers ChromeHeadlessCI with concurrency unlimited
+26 11 2026 21:28:12.709:INFO [launcher]: Starting browser ChromeHeadless
+26 11 2026 21:28:15.976:INFO [Chrome Headless 158.0.0.0 (Windows 10)]: Connected on socket kpwMlIufYxU4UzJWAAAA with id 53533594
+WARN: 'Navigation triggered outside Angular zone, did you forget to call 'ngZone.run()'?'
+WARN: 'Navigation triggered outside Angular zone, did you forget to call 'ngZone.run()'?'
+WARN: 'Navigation triggered outside Angular zone, did you forget to call 'ngZone.run()'?'
+WARN: 'Navigation triggered outside Angular zone, did you forget to call 'ngZone.run()'?'
+WARN: 'Spec 'IngresosApiService arma cada operación sobre un ingreso con su método y ruta (§4)' has no expectations.'
+WARN: 'Spec 'IngresosApiService arma cada operación sobre un ingreso con su método y ruta (§4)' has no expectations.'
+WARN: 'Spec 'data-access de trazabilidad LotesApiService arma cada ruta y método del contrato (§5.2)' has no expectations.'
+WARN: 'Spec 'data-access de trazabilidad LotesApiService arma cada ruta y método del contrato (§5.2)' has no expectations.'
+WARN: 'Spec 'ConsultaCabeceraApiService busca con `q` y pide los avisos (docs/contrato-api.md §6)' has no expectations.'
+WARN: 'Spec 'ConsultaCabeceraApiService busca con `q` y pide los avisos (docs/contrato-api.md §6)' has no expectations.'
+WARN: 'Spec 'ConsultaApiService (docs/contrato-api.md §6) la búsqueda envía la clave `placa` aunque esté vacía: es lo que la distingue del listado' has no expectations.'
+WARN: 'Spec 'ConsultaApiService (docs/contrato-api.md §6) la búsqueda envía la clave `placa` aunque esté vacía: es lo que la distingue del listado' has no expectations.'
+WARN: 'Spec 'ConsultaApiService (docs/contrato-api.md §6) la búsqueda sin ningún criterio también envía `placa`, para que el servidor responda su mensaje (CA06)' has no expectations.'
+WARN: 'Spec 'ConsultaApiService (docs/contrato-api.md §6) la búsqueda sin ningún criterio también envía `placa`, para que el servidor responda su mensaje (CA06)' has no expectations.'
+WARN: 'Spec 'ConsultaApiService (docs/contrato-api.md §6) la búsqueda combina placa parcial, fecha y fecha final, sin espacios' has no expectations.'
+WARN: 'Spec 'ConsultaApiService (docs/contrato-api.md §6) la búsqueda combina placa parcial, fecha y fecha final, sin espacios' has no expectations.'
+WARN: 'Spec 'ConsultaApiService (docs/contrato-api.md §6) el calendario pide el mes y, si se elige, el día' has no expectations.'
+WARN: 'Spec 'ConsultaApiService (docs/contrato-api.md §6) el calendario pide el mes y, si se elige, el día' has no expectations.'
+WARN: 'Spec 'ConsultaApiService (docs/contrato-api.md §6) el listado no envía `placa` ni `fecha` (sería una búsqueda) y omite los filtros vacíos' has no expectations.'
+WARN: 'Spec 'ConsultaApiService (docs/contrato-api.md §6) el listado no envía `placa` ni `fecha` (sería una búsqueda) y omite los filtros vacíos' has no expectations.'
+WARN: 'Spec 'ConsultaApiService (docs/contrato-api.md §6) el listado envía los filtros combinados (HU-M07-02 CA02)' has no expectations.'
+WARN: 'Spec 'ConsultaApiService (docs/contrato-api.md §6) el listado envía los filtros combinados (HU-M07-02 CA02)' has no expectations.'
+WARN: 'Spec 'data-access de auth UsuariosApiService arma cada ruta y método del contrato (§2.2)' has no expectations.'
+WARN: 'Spec 'data-access de auth UsuariosApiService arma cada ruta y método del contrato (§2.2)' has no expectations.'
+WARN: 'Spec 'AuditoriaApiService omite los filtros vacíos y pide la primera página' has no expectations.'
+WARN: 'Spec 'AuditoriaApiService omite los filtros vacíos y pide la primera página' has no expectations.'
+WARN: 'Spec 'data-access del catálogo crea, edita, obtiene y reactiva con las rutas del contrato (§3)' has no expectations.'
+WARN: 'Spec 'data-access del catálogo crea, edita, obtiene y reactiva con las rutas del contrato (§3)' has no expectations.'
+WARN: 'Spec 'data-access del catálogo lista con filtros e incluir_inactivos' has no expectations.'
+WARN: 'Spec 'data-access del catálogo lista con filtros e incluir_inactivos' has no expectations.'
+WARN: 'Spec 'data-access del catálogo si la carga de vigentes falla, no queda cacheado el error' has no expectations.'
+WARN: 'Spec 'data-access del catálogo si la carga de vigentes falla, no queda cacheado el error' has no expectations.'
+Chrome Headless 158.0.0.0 (Windows 10): Executed 540 of 540 SUCCESS (2.349 secs / 2.178 secs)
+TOTAL: 540 SUCCESS
+✔ Browser application bundle generation complete.
+
+=============================== Coverage summary ===============================
+Statements   : 94.1% ( 2536/2695 )
+Branches     : 85.64% ( 734/857 )
+Functions    : 91.41% ( 926/1013 )
+Lines        : 94.12% ( 2325/2470 )
+================================================================================
+✔ Browser application bundle generation complete.
+
+real	0m12.135s
+user	0m0.076s
+sys	0m0.030s
