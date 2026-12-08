@@ -1,0 +1,781 @@
+{
+ "caso": "CP08",
+ "titulo": "Consulta por placa y fecha con presentación del ticket (RF08)",
+ "estado": "Aprobado",
+ "parcial": null,
+ "resultado_obtenido": [
+  "ING-2026-00001 se encontró con la placa «V2K» y la fecha 2026-11-25; búsqueda, detalle e imagen en 54 ms por la API",
+  "ING-2026-00007: señalado sin respaldo fotográfico, motivo «Ticket extraviado o dañado»; ticket responde 400",
+  "Interfaz: búsqueda, ticket ampliado y marca sin respaldo; ver 2026-11-26_CP08_interfaz.md"
+ ],
+ "verificaciones": [
+  {
+   "descripcion": "Búsqueda por placa parcial y fecha (con foto) devuelve el ingreso",
+   "cumple": true,
+   "detalle": "V2K 2026-11-25: 2 resultados"
+  },
+  {
+   "descripcion": "Detalle del ingreso con foto",
+   "cumple": true,
+   "detalle": "200"
+  },
+  {
+   "descripcion": "El ticket de respaldo se entrega como imagen",
+   "cumple": true,
+   "detalle": "200 image/jpeg"
+  },
+  {
+   "descripcion": "Búsqueda por placa parcial y fecha (sin foto) devuelve el ingreso",
+   "cumple": true,
+   "detalle": "V2K 2026-11-24: 10 resultados"
+  },
+  {
+   "descripcion": "Detalle del ingreso sin foto",
+   "cumple": true,
+   "detalle": "200"
+  },
+  {
+   "descripcion": "El ingreso sin foto aparece señalado como sin respaldo fotográfico, con su motivo",
+   "cumple": true,
+   "detalle": "(True, 'Ticket extraviado o dañado')"
+  }
+ ],
+ "error": null,
+ "peticiones": [
+  {
+   "metodo": "GET",
+   "ruta": "/consulta/ingresos/?placa=V2K&fecha=2026-11-25",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 15,
+   "tipo": "application/json",
+   "json": {
+    "count": 2,
+    "next": null,
+    "previous": null,
+    "results": [
+     {
+      "id": 19,
+      "codigo": "ING-2026-00019",
+      "fecha_hora_pesaje": "2026-11-25T16:00:00Z",
+      "placa": "V2K-841",
+      "tipo_vehiculo": "PROPIO",
+      "tipo_mineral": "Mineral óxido tipo B",
+      "peso_bruto_tn": "24.58",
+      "peso_neto_tn": "12.78",
+      "pendiente_destare": false,
+      "estado": "REGISTRADO",
+      "estado_texto": "Registrado",
+      "motivo_anulacion": null,
+      "sin_respaldo_fotografico": false,
+      "motivo_sin_respaldo": null
+     },
+     {
+      "id": 1,
+      "codigo": "ING-2026-00001",
+      "fecha_hora_pesaje": "2026-11-25T11:50:00Z",
+      "placa": "V2K-841",
+      "tipo_vehiculo": "PROPIO",
+      "tipo_mineral": "Mineral óxido Pingüino",
+      "peso_bruto_tn": "24.41",
+      "peso_neto_tn": "12.61",
+      "pendiente_destare": false,
+      "estado": "REGISTRADO",
+      "estado_texto": "Registrado",
+      "motivo_anulacion": null,
+      "sin_respaldo_fotografico": false,
+      "motivo_sin_respaldo": null
+     }
+    ],
+    "totales": {
+     "ingresos": 2,
+     "registrados": 2,
+     "en_proceso": 0,
+     "anulados": 0,
+     "toneladas": "25.39"
+    },
+    "filtros": {
+     "fecha_desde": "2026-11-25",
+     "fecha_hasta": "2026-11-25"
+    },
+    "mensaje": null
+   },
+   "bytes": 959
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/consulta/ingresos/1/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 28,
+   "tipo": "application/json",
+   "json": {
+    "id": 1,
+    "codigo": "ING-2026-00001",
+    "estado": "REGISTRADO",
+    "placa": "V2K-841",
+    "vehiculo": 1,
+    "tipo_vehiculo": "PROPIO",
+    "tipo_mineral": 1,
+    "tipo_mineral_codigo": "MOA",
+    "tipo_mineral_nombre": "Mineral óxido Pingüino",
+    "fecha_hora_pesaje": "2026-11-25T06:50:00-05:00",
+    "hora_inicio_registro": "2026-11-26T21:38:31.337108-05:00",
+    "hora_fin_registro": "2026-11-26T21:38:41.130896-05:00",
+    "peso_bruto_tn": "24.41",
+    "tara_tn": "11.80",
+    "peso_neto_tn": "12.61",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": "",
+    "motivo_sin_respaldo_texto": "",
+    "imagen_url": "/api/v1/ingresos/1/imagen/",
+    "registrado_por": "supervisor.prueba",
+    "motivo_anulacion": null,
+    "anulado_por": null,
+    "reconocimiento": {
+     "disponible": false,
+     "mensaje": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente"
+    },
+    "correccion_revertible": null,
+    "respaldo": {
+     "tipo": "IMAGEN",
+     "url": "/api/v1/consulta/ingresos/1/ticket/"
+    },
+    "validaciones": {
+     "disponible": true,
+     "resultados": [
+      {
+       "id": 1,
+       "regla": "V1",
+       "momento": "CONFIRMACION",
+       "cumple": true,
+       "detalle": "",
+       "resolucion": "NO_APLICA",
+       "justificacion": "",
+       "fecha_hora": "2026-11-26T21:38:41.130896-05:00"
+      },
+      {
+       "id": 2,
+       "regla": "V2",
+       "momento": "CONFIRMACION",
+       "cumple": true,
+       "detalle": "",
+       "resolucion": "NO_APLICA",
+       "justificacion": "",
+       "fecha_hora": "2026-11-26T21:38:41.130896-05:00"
+      },
+      {
+       "id": 3,
+       "regla": "V3",
+       "momento": "CONFIRMACION",
+       "cumple": true,
+       "detalle": "",
+       "resolucion": "NO_APLICA",
+       "justificacion": "",
+       "fecha_hora": "2026-11-26T21:38:41.130896-05:00"
+      },
+      {
+       "id": 4,
+       "regla": "V4",
+       "momento": "CONFIRMACION",
+       "cumple": true,
+       "detalle": "",
+       "resolucion": "NO_APLICA",
+       "justificacion": "",
+       "fecha_hora": "2026-11-26T21:38:41.130896-05:00"
+      },
+      {
+       "id": 5,
+       "regla": "V5",
+       "momento": "CONFIRMACION",
+       "cumple": true,
+       "detalle": "",
+       "resolucion": "NO_APLICA",
+       "justificacion": "",
+       "fecha_hora": "2026-11-26T21:38:41.130896-05:00"
+      }
+     ]
+    },
+    "trazabilidad": {
+     "ingreso": "ING-2026-00001",
+     "anulado": false,
+     "lote": null,
+     "mensaje": "El mineral espera en cancha: aún no tiene lote ni ha recorrido ninguna etapa",
+     "lineas": [],
+     "etapas_recorridas": 0,
+     "etapas_totales": 0,
+     "ruta_por_decidir": false,
+     "proceso_completo": false
+    },
+    "historial": [
+     {
+      "id": 4,
+      "fecha_hora": "2026-11-26T21:38:41.138416-05:00",
+      "accion": "RECONOCER",
+      "accion_texto": "Reconocer",
+      "operacion": null,
+      "entidad": "Ingreso",
+      "id_entidad": 1,
+      "referencia": "ING-2026-00001",
+      "usuario": "supervisor.prueba",
+      "cambios": [
+       {
+        "campo": "exito",
+        "anterior": null,
+        "nuevo": false
+       },
+       {
+        "campo": "motor",
+        "anterior": null,
+        "nuevo": "trocr-ticket"
+       },
+       {
+        "campo": "version_motor",
+        "anterior": null,
+        "nuevo": "v1-35598224867a"
+       },
+       {
+        "campo": "reconocimiento",
+        "anterior": null,
+        "nuevo": 1
+       }
+      ],
+      "valores_anteriores": null,
+      "valores_nuevos": {
+       "exito": false,
+       "motor": "trocr-ticket",
+       "version_motor": "v1-35598224867a",
+       "reconocimiento": 1
+      },
+      "motivo": "",
+      "direccion_ip": "172.20.0.1",
+      "ingresos_relacionados": []
+     },
+     {
+      "id": 5,
+      "fecha_hora": "2026-11-26T21:38:41.139178-05:00",
+      "accion": "CORREGIR_DATO",
+      "accion_texto": "Corregir dato",
+      "operacion": null,
+      "entidad": "Ingreso",
+      "id_entidad": 1,
+      "referencia": "ING-2026-00001",
+      "usuario": "supervisor.prueba",
+      "cambios": [
+       {
+        "campo": "FECHA",
+        "anterior": null,
+        "nuevo": "2026-11-25"
+       },
+       {
+        "campo": "PLACA",
+        "anterior": null,
+        "nuevo": "V2K-841"
+       },
+       {
+        "campo": "PESO_BRUTO",
+        "anterior": null,
+        "nuevo": "24.41"
+       }
+      ],
+      "valores_anteriores": {
+       "FECHA": null,
+       "PLACA": null,
+       "PESO_BRUTO": null
+      },
+      "valores_nuevos": {
+       "FECHA": "2026-11-25",
+       "PLACA": "V2K-841",
+       "PESO_BRUTO": "24.41"
+      },
+      "motivo": "",
+      "direccion_ip": "172.20.0.1",
+      "ingresos_relacionados": []
+     },
+     {
+      "id": 6,
+      "fecha_hora": "2026-11-26T21:38:41.140467-05:00",
+      "accion": "CREAR",
+      "accion_texto": "Crear",
+      "operacion": null,
+      "entidad": "Ingreso",
+      "id_entidad": 1,
+      "referencia": "ING-2026-00001",
+      "usuario": "supervisor.prueba",
+      "cambios": [
+       {
+        "campo": "placa",
+        "anterior": null,
+        "nuevo": "V2K-841"
+       },
+       {
+        "campo": "codigo",
+        "anterior": null,
+        "nuevo": "ING-2026-00001"
+       },
+       {
+        "campo": "estado",
+        "anterior": null,
+        "nuevo": "REGISTRADO"
+       },
+       {
+        "campo": "tara_tn",
+        "anterior": null,
+        "nuevo": "11.80"
+       },
+       {
+        "campo": "peso_neto_tn",
+        "anterior": null,
+        "nuevo": "12.61"
+       },
+       {
+        "campo": "tipo_mineral",
+        "anterior": null,
+        "nuevo": 1
+       },
+       {
+        "campo": "peso_bruto_tn",
+        "anterior": null,
+        "nuevo": "24.41"
+       },
+       {
+        "campo": "fecha_hora_pesaje",
+        "anterior": null,
+        "nuevo": "2026-11-25T06:50:00-05:00"
+       },
+       {
+        "campo": "motivo_sin_respaldo",
+        "anterior": null,
+        "nuevo": ""
+       },
+       {
+        "campo": "sin_respaldo_fotografico",
+        "anterior": null,
+        "nuevo": false
+       }
+      ],
+      "valores_anteriores": null,
+      "valores_nuevos": {
+       "placa": "V2K-841",
+       "codigo": "ING-2026-00001",
+       "estado": "REGISTRADO",
+       "tara_tn": "11.80",
+       "peso_neto_tn": "12.61",
+       "tipo_mineral": 1,
+       "peso_bruto_tn": "24.41",
+       "fecha_hora_pesaje": "2026-11-25T06:50:00-05:00",
+       "motivo_sin_respaldo": "",
+       "sin_respaldo_fotografico": false
+      },
+      "motivo": "",
+      "direccion_ip": "172.20.0.1",
+      "ingresos_relacionados": []
+     }
+    ]
+   },
+   "bytes": 4494
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/consulta/ingresos/1/ticket/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 11,
+   "tipo": "image/jpeg",
+   "json": null,
+   "bytes": 77472
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/consulta/ingresos/?placa=V2K&fecha=2026-11-24",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 34,
+   "tipo": "application/json",
+   "json": {
+    "count": 10,
+    "next": null,
+    "previous": null,
+    "results": [
+     {
+      "id": 16,
+      "codigo": "ING-2026-00016",
+      "fecha_hora_pesaje": "2026-11-24T20:05:00Z",
+      "placa": "V2K-841",
+      "tipo_vehiculo": "PROPIO",
+      "tipo_mineral": "Mineral óxido Pingüino",
+      "peso_bruto_tn": "24.55",
+      "peso_neto_tn": "12.75",
+      "pendiente_destare": false,
+      "estado": "REGISTRADO",
+      "estado_texto": "Registrado",
+      "motivo_anulacion": null,
+      "sin_respaldo_fotografico": true,
+      "motivo_sin_respaldo": "Ticket extraviado o dañado"
+     },
+     {
+      "id": 15,
+      "codigo": "ING-2026-00015",
+      "fecha_hora_pesaje": "2026-11-24T19:05:00Z",
+      "placa": "V2K-841",
+      "tipo_vehiculo": "PROPIO",
+      "tipo_mineral": "Mineral óxido Pingüino",
+      "peso_bruto_tn": "24.54",
+      "peso_neto_tn": "12.74",
+      "pendiente_destare": false,
+      "estado": "REGISTRADO",
+      "estado_texto": "Registrado",
+      "motivo_anulacion": null,
+      "sin_respaldo_fotografico": true,
+      "motivo_sin_respaldo": "Ticket extraviado o dañado"
+     },
+     {
+      "id": 14,
+      "codigo": "ING-2026-00014",
+      "fecha_hora_pesaje": "2026-11-24T18:05:00Z",
+      "placa": "V2K-841",
+      "tipo_vehiculo": "PROPIO",
+      "tipo_mineral": "Mineral óxido Pingüino",
+      "peso_bruto_tn": "24.53",
+      "peso_neto_tn": "12.73",
+      "pendiente_destare": false,
+      "estado": "REGISTRADO",
+      "estado_texto": "Registrado",
+      "motivo_anulacion": null,
+      "sin_respaldo_fotografico": true,
+      "motivo_sin_respaldo": "Ticket extraviado o dañado"
+     },
+     {
+      "id": 13,
+      "codigo": "ING-2026-00013",
+      "fecha_hora_pesaje": "2026-11-24T17:05:00Z",
+      "placa": "V2K-841",
+      "tipo_vehiculo": "PROPIO",
+      "tipo_mineral": "Mineral óxido Pingüino",
+      "peso_bruto_tn": "24.52",
+      "peso_neto_tn": "12.72",
+      "pendiente_destare": false,
+      "estado": "REGISTRADO",
+      "estado_texto": "Registrado",
+      "motivo_anulacion": null,
+      "sin_respaldo_fotografico": true,
+      "motivo_sin_respaldo": "Ticket extraviado o dañado"
+     },
+     {
+      "id": 12,
+      "codigo": "ING-2026-00012",
+      "fecha_hora_pesaje": "2026-11-24T16:05:00Z",
+      "placa": "V2K-841",
+      "tipo_vehiculo": "PROPIO",
+      "tipo_mineral": "Mineral óxido Pingüino",
+      "peso_bruto_tn": "24.51",
+      "peso_neto_tn": "12.71",
+      "pendiente_destare": false,
+      "estado": "REGISTRADO",
+      "estado_texto": "Registrado",
+      "motivo_anulacion": null,
+      "sin_respaldo_fotografico": true,
+      "motivo_sin_respaldo": "Ticket extraviado o dañado"
+     },
+     {
+      "id": 11,
+      "codigo": "ING-2026-00011",
+      "fecha_hora_pesaje": "2026-11-24T15:05:00Z",
+      "placa": "V2K-841",
+      "tipo_vehiculo": "PROPIO",
+      "tipo_mineral": "Mineral óxido Pingüino",
+      "peso_bruto_tn": "24.50",
+      "peso_neto_tn": "12.70",
+      "pendiente_destare": false,
+      "estado": "REGISTRADO",
+      "estado_texto": "Registrado",
+      "motivo_anulacion": null,
+      "sin_respaldo_fotografico": true,
+      "motivo_sin_respaldo": "Ticket extraviado o dañado"
+     },
+     {
+      "id": 10,
+      "codigo": "ING-2026-00010",
+      "fecha_hora_pesaje": "2026-11-24T14:05:00Z",
+      "placa": "V2K-841",
+      "tipo_vehiculo": "PROPIO",
+      "tipo_mineral": "Mineral óxido Pingüino",
+      "peso_bruto_tn": "24.49",
+      "peso_neto_tn": "12.69",
+      "pendiente_destare": false,
+      "estado": "REGISTRADO",
+      "estado_texto": "Registrado",
+      "motivo_anulacion": null,
+      "sin_respaldo_fotografico": true,
+      "motivo_sin_respaldo": "Ticket extraviado o dañado"
+     },
+     {
+      "id": 9,
+      "codigo": "ING-2026-00009",
+      "fecha_hora_pesaje": "2026-11-24T13:05:00Z",
+      "placa": "V2K-841",
+      "tipo_vehiculo": "PROPIO",
+      "tipo_mineral": "Mineral óxido Pingüino",
+      "peso_bruto_tn": "24.48",
+      "peso_neto_tn": "12.68",
+      "pendiente_destare": false,
+      "estado": "REGISTRADO",
+      "estado_texto": "Registrado",
+      "motivo_anulacion": null,
+      "sin_respaldo_fotografico": true,
+      "motivo_sin_respaldo": "Ticket extraviado o dañado"
+     },
+     {
+      "id": 8,
+      "codigo": "ING-2026-00008",
+      "fecha_hora_pesaje": "2026-11-24T12:05:00Z",
+      "placa": "V2K-841",
+      "tipo_vehiculo": "PROPIO",
+      "tipo_mineral": "Mineral óxido Pingüino",
+      "peso_bruto_tn": "24.47",
+      "peso_neto_tn": "12.67",
+      "pendiente_destare": false,
+      "estado": "REGISTRADO",
+      "estado_texto": "Registrado",
+      "motivo_anulacion": null,
+      "sin_respaldo_fotografico": true,
+      "motivo_sin_respaldo": "Ticket extraviado o dañado"
+     },
+     {
+      "id": 7,
+      "codigo": "ING-2026-00007",
+      "fecha_hora_pesaje": "2026-11-24T11:05:00Z",
+      "placa": "V2K-841",
+      "tipo_vehiculo": "PROPIO",
+      "tipo_mineral": "Mineral óxido Pingüino",
+      "peso_bruto_tn": "24.46",
+      "peso_neto_tn": "12.66",
+      "pendiente_destare": false,
+      "estado": "REGISTRADO",
+      "estado_texto": "Registrado",
+      "motivo_anulacion": null,
+      "sin_respaldo_fotografico": true,
+      "motivo_sin_respaldo": "Ticket extraviado o dañado"
+     }
+    ],
+    "totales": {
+     "ingresos": 10,
+     "registrados": 10,
+     "en_proceso": 0,
+     "anulados": 0,
+     "toneladas": "127.05"
+    },
+    "filtros": {
+     "fecha_desde": "2026-11-24",
+     "fecha_hasta": "2026-11-24"
+    },
+    "mensaje": null
+   },
+   "bytes": 4172
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/consulta/ingresos/7/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 33,
+   "tipo": "application/json",
+   "json": {
+    "id": 7,
+    "codigo": "ING-2026-00007",
+    "estado": "REGISTRADO",
+    "placa": "V2K-841",
+    "vehiculo": 1,
+    "tipo_vehiculo": "PROPIO",
+    "tipo_mineral": 1,
+    "tipo_mineral_codigo": "MOA",
+    "tipo_mineral_nombre": "Mineral óxido Pingüino",
+    "fecha_hora_pesaje": "2026-11-24T06:05:00-05:00",
+    "hora_inicio_registro": "2026-11-26T21:38:43.018766-05:00",
+    "hora_fin_registro": "2026-11-26T21:38:43.050270-05:00",
+    "peso_bruto_tn": "24.46",
+    "tara_tn": "11.80",
+    "peso_neto_tn": "12.66",
+    "sin_respaldo_fotografico": true,
+    "motivo_sin_respaldo": "TICKET_EXTRAVIADO",
+    "motivo_sin_respaldo_texto": "Ticket extraviado o dañado",
+    "imagen_url": null,
+    "registrado_por": "supervisor.prueba",
+    "motivo_anulacion": null,
+    "anulado_por": null,
+    "reconocimiento": {
+     "disponible": false,
+     "mensaje": "Registrado sin fotografía del ticket"
+    },
+    "correccion_revertible": null,
+    "respaldo": {
+     "tipo": "SIN_RESPALDO_FOTOGRAFICO",
+     "motivo": "Ticket extraviado o dañado",
+     "url": null
+    },
+    "validaciones": {
+     "disponible": true,
+     "resultados": [
+      {
+       "id": 31,
+       "regla": "V1",
+       "momento": "CONFIRMACION",
+       "cumple": true,
+       "detalle": "",
+       "resolucion": "NO_APLICA",
+       "justificacion": "",
+       "fecha_hora": "2026-11-26T21:38:43.050270-05:00"
+      },
+      {
+       "id": 32,
+       "regla": "V2",
+       "momento": "CONFIRMACION",
+       "cumple": true,
+       "detalle": "",
+       "resolucion": "NO_APLICA",
+       "justificacion": "",
+       "fecha_hora": "2026-11-26T21:38:43.050270-05:00"
+      },
+      {
+       "id": 33,
+       "regla": "V3",
+       "momento": "CONFIRMACION",
+       "cumple": true,
+       "detalle": "",
+       "resolucion": "NO_APLICA",
+       "justificacion": "",
+       "fecha_hora": "2026-11-26T21:38:43.050270-05:00"
+      },
+      {
+       "id": 34,
+       "regla": "V4",
+       "momento": "CONFIRMACION",
+       "cumple": true,
+       "detalle": "",
+       "resolucion": "NO_APLICA",
+       "justificacion": "",
+       "fecha_hora": "2026-11-26T21:38:43.050270-05:00"
+      },
+      {
+       "id": 35,
+       "regla": "V5",
+       "momento": "CONFIRMACION",
+       "cumple": true,
+       "detalle": "",
+       "resolucion": "NO_APLICA",
+       "justificacion": "",
+       "fecha_hora": "2026-11-26T21:38:43.050270-05:00"
+      }
+     ]
+    },
+    "trazabilidad": {
+     "ingreso": "ING-2026-00007",
+     "anulado": false,
+     "lote": null,
+     "mensaje": "El mineral espera en cancha: aún no tiene lote ni ha recorrido ninguna etapa",
+     "lineas": [],
+     "etapas_recorridas": 0,
+     "etapas_totales": 0,
+     "ruta_por_decidir": false,
+     "proceso_completo": false
+    },
+    "historial": [
+     {
+      "id": 25,
+      "fecha_hora": "2026-11-26T21:38:43.054835-05:00",
+      "accion": "CREAR",
+      "accion_texto": "Crear",
+      "operacion": null,
+      "entidad": "Ingreso",
+      "id_entidad": 7,
+      "referencia": "ING-2026-00007",
+      "usuario": "supervisor.prueba",
+      "cambios": [
+       {
+        "campo": "placa",
+        "anterior": null,
+        "nuevo": "V2K-841"
+       },
+       {
+        "campo": "codigo",
+        "anterior": null,
+        "nuevo": "ING-2026-00007"
+       },
+       {
+        "campo": "estado",
+        "anterior": null,
+        "nuevo": "REGISTRADO"
+       },
+       {
+        "campo": "tara_tn",
+        "anterior": null,
+        "nuevo": "11.80"
+       },
+       {
+        "campo": "peso_neto_tn",
+        "anterior": null,
+        "nuevo": "12.66"
+       },
+       {
+        "campo": "tipo_mineral",
+        "anterior": null,
+        "nuevo": 1
+       },
+       {
+        "campo": "peso_bruto_tn",
+        "anterior": null,
+        "nuevo": "24.46"
+       },
+       {
+        "campo": "fecha_hora_pesaje",
+        "anterior": null,
+        "nuevo": "2026-11-24T06:05:00-05:00"
+       },
+       {
+        "campo": "motivo_sin_respaldo",
+        "anterior": null,
+        "nuevo": "TICKET_EXTRAVIADO"
+       },
+       {
+        "campo": "sin_respaldo_fotografico",
+        "anterior": null,
+        "nuevo": true
+       }
+      ],
+      "valores_anteriores": null,
+      "valores_nuevos": {
+       "placa": "V2K-841",
+       "codigo": "ING-2026-00007",
+       "estado": "REGISTRADO",
+       "tara_tn": "11.80",
+       "peso_neto_tn": "12.66",
+       "tipo_mineral": 1,
+       "peso_bruto_tn": "24.46",
+       "fecha_hora_pesaje": "2026-11-24T06:05:00-05:00",
+       "motivo_sin_respaldo": "TICKET_EXTRAVIADO",
+       "sin_respaldo_fotografico": true
+      },
+      "motivo": "Ticket extraviado o dañado",
+      "direccion_ip": "172.20.0.1",
+      "ingresos_relacionados": []
+     }
+    ]
+   },
+   "bytes": 3281
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/consulta/ingresos/7/ticket/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 400,
+   "ms": 23,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "SIN_RESPALDO_FOTOGRAFICO",
+    "mensaje": "Ticket extraviado o dañado",
+    "detalles": {}
+   },
+   "bytes": 91
+  }
+ ]
+}

@@ -1,0 +1,339 @@
+{
+ "caso": "R06",
+ "titulo": "Anulación y exclusión de los totales sin salir del histórico",
+ "estado": "Aprobado",
+ "parcial": null,
+ "resultado_obtenido": [
+  "ING-2026-00006: el total pasó de 74,20 a 85,45 t y volvió a 74,20 t al anularlo; sigue en la consulta como anulado"
+ ],
+ "verificaciones": [
+  {
+   "descripcion": "Anulación aceptada",
+   "cumple": true,
+   "detalle": ""
+  },
+  {
+   "descripcion": "El total vuelve al valor sin el ingreso",
+   "cumple": true,
+   "detalle": "74.20 → 85.45 → 74.20"
+  },
+  {
+   "descripcion": "Sigue en el histórico como anulado",
+   "cumple": true,
+   "detalle": "ANULADO"
+  }
+ ],
+ "error": null,
+ "peticiones": [
+  {
+   "metodo": "GET",
+   "ruta": "/consolidacion/mensual/?anio=2026&mes=11",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 30,
+   "tipo": "application/json",
+   "json": {
+    "anio": 2026,
+    "mes": 11,
+    "tipos_mineral": [
+     {
+      "tipo_mineral": 1,
+      "codigo": "MOA",
+      "nombre": "Mineral óxido Pingüino",
+      "ingresos": 5,
+      "toneladas": "74.20",
+      "participacion": "100.00"
+     }
+    ],
+    "total_toneladas": "74.20",
+    "total_ingresos": 5,
+    "en_proceso": {
+     "cantidad": 0,
+     "codigos": []
+    },
+    "anulados_excluidos": 0,
+    "mensaje": null,
+    "en_proceso_mensaje": null,
+    "al_corte": "Total al corte de hoy, 27/11/2026"
+   },
+   "bytes": 365
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 91,
+   "tipo": "application/json",
+   "json": {
+    "borrador": ".eJyVjl1rgzA…",
+    "hora_inicio_registro": "2026-11-27T11:35:41.765757Z",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": null,
+    "reconocimiento": {
+     "exito": false,
+     "motor": "trocr-ticket",
+     "version_motor": "v1-35598224867a",
+     "umbral_confianza": 0.8,
+     "aviso": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente",
+     "campos": [
+      {
+       "nombre": "PLACA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "FECHA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "PESO_BRUTO",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      }
+     ]
+    },
+    "propuesta": {
+     "placa": null,
+     "fecha": null,
+     "peso_bruto_tn": null,
+     "hora": "06:35",
+     "hora_es_propuesta": true
+    },
+    "vehiculo": null,
+    "aviso_placa": null,
+    "inconsistencias": [],
+    "puede_agregar_tipo_mineral": false,
+    "aviso_tipo_mineral": "Si no está en la lista, pida a un administrativo que lo registre"
+   },
+   "bytes": 1257,
+   "archivos": {
+    "imagen": "ticket_legible.jpg"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "rol": "SUPERVISOR",
+   "codigo": 201,
+   "ms": 25,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Ingreso registrado con el código ING-2026-00006",
+    "id": 6,
+    "codigo": "ING-2026-00006",
+    "estado": "REGISTRADO",
+    "placa": "A7M-309",
+    "vehiculo": 2,
+    "tipo_vehiculo": "PROPIO",
+    "tipo_mineral": 1,
+    "tipo_mineral_codigo": "MOA",
+    "tipo_mineral_nombre": "Mineral óxido Pingüino",
+    "fecha_hora_pesaje": "2026-11-26T06:30:00-05:00",
+    "hora_inicio_registro": "2026-11-27T06:35:41.765757-05:00",
+    "hora_fin_registro": "2026-11-27T06:35:41.859292-05:00",
+    "peso_bruto_tn": "22.45",
+    "tara_tn": "11.20",
+    "peso_neto_tn": "11.25",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": "",
+    "motivo_sin_respaldo_texto": "",
+    "imagen_url": "/api/v1/ingresos/6/imagen/",
+    "registrado_por": "supervisor.prueba",
+    "motivo_anulacion": null,
+    "anulado_por": null,
+    "reconocimiento": {
+     "id": 5,
+     "hubo_reconocimiento": false,
+     "motivo": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente"
+    },
+    "correccion_revertible": null
+   },
+   "bytes": 888,
+   "enviado": {
+    "borrador": ".eJyVjl1rgzA…",
+    "placa": "A7M-309",
+    "fecha": "2026-11-26",
+    "hora": "06:30",
+    "peso_bruto_tn": "22.45",
+    "tipo_mineral": 1
+   }
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/consolidacion/mensual/?anio=2026&mes=11",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 38,
+   "tipo": "application/json",
+   "json": {
+    "anio": 2026,
+    "mes": 11,
+    "tipos_mineral": [
+     {
+      "tipo_mineral": 1,
+      "codigo": "MOA",
+      "nombre": "Mineral óxido Pingüino",
+      "ingresos": 6,
+      "toneladas": "85.45",
+      "participacion": "100.00"
+     }
+    ],
+    "total_toneladas": "85.45",
+    "total_ingresos": 6,
+    "en_proceso": {
+     "cantidad": 0,
+     "codigos": []
+    },
+    "anulados_excluidos": 0,
+    "mensaje": null,
+    "en_proceso_mensaje": null,
+    "al_corte": "Total al corte de hoy, 27/11/2026"
+   },
+   "bytes": 365
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/ingresos/6/anular/",
+   "rol": "ADMINISTRADOR",
+   "codigo": 200,
+   "ms": 38,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Ingreso ING-2026-00006 anulado",
+    "id": 6,
+    "codigo": "ING-2026-00006",
+    "estado": "ANULADO",
+    "placa": "A7M-309",
+    "vehiculo": 2,
+    "tipo_vehiculo": "PROPIO",
+    "tipo_mineral": 1,
+    "tipo_mineral_codigo": "MOA",
+    "tipo_mineral_nombre": "Mineral óxido Pingüino",
+    "fecha_hora_pesaje": "2026-11-26T06:30:00-05:00",
+    "hora_inicio_registro": "2026-11-27T06:35:41.765757-05:00",
+    "hora_fin_registro": "2026-11-27T06:35:41.859292-05:00",
+    "peso_bruto_tn": "22.45",
+    "tara_tn": "11.20",
+    "peso_neto_tn": "11.25",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": "",
+    "motivo_sin_respaldo_texto": "",
+    "imagen_url": "/api/v1/ingresos/6/imagen/",
+    "registrado_por": "supervisor.prueba",
+    "motivo_anulacion": "Prueba de regresión",
+    "anulado_por": "admin.prueba",
+    "reconocimiento": {
+     "id": 5,
+     "hubo_reconocimiento": false,
+     "motivo": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente"
+    },
+    "correccion_revertible": null
+   },
+   "bytes": 895,
+   "enviado": {
+    "motivo": "Prueba de regresión"
+   }
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/consolidacion/mensual/?anio=2026&mes=11",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 24,
+   "tipo": "application/json",
+   "json": {
+    "anio": 2026,
+    "mes": 11,
+    "tipos_mineral": [
+     {
+      "tipo_mineral": 1,
+      "codigo": "MOA",
+      "nombre": "Mineral óxido Pingüino",
+      "ingresos": 5,
+      "toneladas": "74.20",
+      "participacion": "100.00"
+     }
+    ],
+    "total_toneladas": "74.20",
+    "total_ingresos": 5,
+    "en_proceso": {
+     "cantidad": 0,
+     "codigos": []
+    },
+    "anulados_excluidos": 1,
+    "mensaje": null,
+    "en_proceso_mensaje": null,
+    "al_corte": "Total al corte de hoy, 27/11/2026"
+   },
+   "bytes": 365
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/consulta/ingresos/?placa=A7M&fecha=2026-11-26",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 16,
+   "tipo": "application/json",
+   "json": {
+    "count": 2,
+    "next": null,
+    "previous": null,
+    "results": [
+     {
+      "id": 6,
+      "codigo": "ING-2026-00006",
+      "fecha_hora_pesaje": "2026-11-26T11:30:00Z",
+      "placa": "A7M-309",
+      "tipo_vehiculo": "PROPIO",
+      "tipo_mineral": "Mineral óxido Pingüino",
+      "peso_bruto_tn": "22.45",
+      "peso_neto_tn": "11.25",
+      "pendiente_destare": false,
+      "estado": "ANULADO",
+      "estado_texto": "Anulado",
+      "motivo_anulacion": "Prueba de regresión",
+      "sin_respaldo_fotografico": false,
+      "motivo_sin_respaldo": null
+     },
+     {
+      "id": 2,
+      "codigo": "ING-2026-00002",
+      "fecha_hora_pesaje": "2026-11-26T10:50:00Z",
+      "placa": "A7M-309",
+      "tipo_vehiculo": "PROPIO",
+      "tipo_mineral": "Mineral óxido Pingüino",
+      "peso_bruto_tn": "22.42",
+      "peso_neto_tn": "11.22",
+      "pendiente_destare": false,
+      "estado": "REGISTRADO",
+      "estado_texto": "Registrado",
+      "motivo_anulacion": null,
+      "sin_respaldo_fotografico": true,
+      "motivo_sin_respaldo": "Ticket extraviado o dañado"
+     }
+    ],
+    "totales": {
+     "ingresos": 2,
+     "registrados": 1,
+     "en_proceso": 0,
+     "anulados": 1,
+     "toneladas": "11.22"
+    },
+    "filtros": {
+     "fecha_desde": "2026-11-26",
+     "fecha_hasta": "2026-11-26"
+    },
+    "mensaje": null
+   },
+   "bytes": 997
+  }
+ ]
+}

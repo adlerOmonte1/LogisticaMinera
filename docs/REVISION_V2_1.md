@@ -6,7 +6,7 @@
 | Alcance | Todo `docs/`, `skills/contexto-tesis`, `skills/requisitos-modulo`, `skills/solid-proyecto`, `scripts/generar_pdf_requerimientos.py` y `Mockup/index.html`; el cierre del modelo C4 se registra en la sección 8 |
 | Propósito | Cerrar la versión 2.1 de la documentación del sistema: contrastarla con la maqueta validada por el autor, resolver las divergencias y dejarla lista como base de la documentación requerida por la tesis y de la implementación |
 | Resultado | **Documentación revisada y validada.** Sin hallazgos en las comprobaciones automáticas ni divergencias abiertas entre la documentación y la maqueta |
-| Antecedente | [`REVISION_TECNICA_V2.md`](REVISION_TECNICA_V2.md), revisión técnica del 21/10/2026 y sus resoluciones del 22/10/2026 |
+| Antecedente | Revisión técnica del 21/10/2026 y sus resoluciones del 22/10/2026 |
 | Índice de archivos | [`INDICE.md`](INDICE.md), generado por `scripts/indexar_docs.py` |
 
 ---

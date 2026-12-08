@@ -1,0 +1,187 @@
+{
+ "caso": "R15",
+ "titulo": "Restablecimiento de contraseña con cambio obligatorio y reactivación de usuario y vehículo",
+ "estado": "Aprobado",
+ "parcial": null,
+ "resultado_obtenido": [
+  "Contraseña temporal emitida; con ella, 403 «Debe cambiar la contraseña temporal antes de continuar» hasta el cambio; usuario y vehículo F7T-615 desactivados y reactivados"
+ ],
+ "verificaciones": [
+  {
+   "descripcion": "Usuario de prueba creado",
+   "cumple": true,
+   "detalle": "(201, 'regresion.r15 | Usuario | Regresion | SUPERVISOR | 2026-11-27T06:35:45.112828-05:00')"
+  },
+  {
+   "descripcion": "Restablecimiento devuelve una contraseña temporal",
+   "cumple": true,
+   "detalle": ""
+  },
+  {
+   "descripcion": "Con la temporal, otra operación se rechaza hasta cambiarla",
+   "cumple": true,
+   "detalle": "(403, 'Debe cambiar la contraseña temporal antes de continuar')"
+  },
+  {
+   "descripcion": "Cambio obligatorio aceptado",
+   "cumple": true,
+   "detalle": "200"
+  },
+  {
+   "descripcion": "Usuario desactivado y reactivado",
+   "cumple": true,
+   "detalle": "(200, 200)"
+  },
+  {
+   "descripcion": "Vehículo desactivado y reactivado",
+   "cumple": true,
+   "detalle": "(200, 'El vehículo se desactivó porque tiene ingresos registrados', 200, 'Vehículo reactivado')"
+  }
+ ],
+ "error": null,
+ "peticiones": [
+  {
+   "metodo": "POST",
+   "ruta": "/usuarios/",
+   "rol": "ADMINISTRADOR",
+   "codigo": 201,
+   "ms": 112,
+   "tipo": "application/json",
+   "json": {
+    "id": 4,
+    "username": "regresion.r15",
+    "nombres": "Usuario",
+    "apellidos": "Regresion",
+    "rol": "SUPERVISOR",
+    "is_active": true,
+    "date_joined": "2026-11-27T06:35:45.112828-05:00"
+   },
+   "bytes": 164,
+   "enviado": {
+    "username": "regresion.r15",
+    "nombres": "Usuario",
+    "apellidos": "Regresion",
+    "password": "[oculto]",
+    "rol": "SUPERVISOR"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/usuarios/4/restablecer-clave/",
+   "rol": "ADMINISTRADOR",
+   "codigo": 200,
+   "ms": 114,
+   "tipo": "application/json",
+   "json": {
+    "username": "regresion.r15",
+    "clave_temporal": "[oculto]"
+   },
+   "bytes": 60,
+   "enviado": {}
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/catalogo/tipos-mineral/",
+   "rol": "TEMP",
+   "codigo": 403,
+   "ms": 33,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "CLAVE_TEMPORAL_PENDIENTE",
+    "mensaje": "Debe cambiar la contraseña temporal antes de continuar",
+    "detalles": {}
+   },
+   "bytes": 119
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/usuarios/4/desactivar/",
+   "rol": "ADMINISTRADOR",
+   "codigo": 200,
+   "ms": 36,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Usuario desactivado",
+    "id": 4,
+    "username": "regresion.r15",
+    "nombres": "Usuario",
+    "apellidos": "Regresion",
+    "rol": "SUPERVISOR",
+    "is_active": false,
+    "date_joined": "2026-11-27T06:35:45.112828-05:00"
+   },
+   "bytes": 197,
+   "enviado": {}
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/usuarios/4/reactivar/",
+   "rol": "ADMINISTRADOR",
+   "codigo": 200,
+   "ms": 31,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Usuario reactivado",
+    "id": 4,
+    "username": "regresion.r15",
+    "nombres": "Usuario",
+    "apellidos": "Regresion",
+    "rol": "SUPERVISOR",
+    "is_active": true,
+    "date_joined": "2026-11-27T06:35:45.112828-05:00"
+   },
+   "bytes": 195,
+   "enviado": {}
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/catalogo/vehiculos/7/desactivar/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 34,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "El vehículo se desactivó porque tiene ingresos registrados",
+    "id": 7,
+    "placa": "F7T-615",
+    "titularidad": "EXTERNO",
+    "capacidad_tn": "19.00",
+    "transportista": 1,
+    "transportista_nombre": "Transportes Huallaga",
+    "tara_tn": "12.80",
+    "fecha_destare": "2026-11-27T06:35:29.928658-05:00",
+    "usuario_destare": "supervisor.prueba",
+    "pendiente_destare": false,
+    "activo": false
+   },
+   "bytes": 358,
+   "enviado": {
+    "motivo": "Prueba"
+   }
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/catalogo/vehiculos/7/reactivar/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 14,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Vehículo reactivado",
+    "id": 7,
+    "placa": "F7T-615",
+    "titularidad": "EXTERNO",
+    "capacidad_tn": "19.00",
+    "transportista": 1,
+    "transportista_nombre": "Transportes Huallaga",
+    "tara_tn": "12.80",
+    "fecha_destare": "2026-11-27T06:35:29.928658-05:00",
+    "usuario_destare": "supervisor.prueba",
+    "pendiente_destare": false,
+    "activo": true
+   },
+   "bytes": 317,
+   "enviado": {}
+  }
+ ]
+}

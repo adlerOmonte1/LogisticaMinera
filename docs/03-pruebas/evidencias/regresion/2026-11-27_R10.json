@@ -1,0 +1,730 @@
+{
+ "caso": "R10",
+ "titulo": "Acceso denegado a cada acción restringida, con cada rol",
+ "estado": "Aprobado",
+ "parcial": null,
+ "resultado_obtenido": [
+  "45 de 45 intentos fuera de rol, sobre todas las rutas con permiso declarado, rechazados con 403; el de la tara, con su mensaje propio «Solo el Administrador puede modificar la tara del vehículo»"
+ ],
+ "verificaciones": [
+  {
+   "descripcion": "Cada acción restringida rechaza a los roles sin permiso con 403 y código ACCION_NO_AUTORIZADA",
+   "cumple": true,
+   "detalle": "[]"
+  }
+ ],
+ "error": null,
+ "peticiones": [
+  {
+   "metodo": "GET",
+   "ruta": "/usuarios/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 403,
+   "ms": 27,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "nota": "permitido a ['ADMINISTRADOR']"
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/usuarios/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 10,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "nota": "permitido a ['ADMINISTRADOR']"
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/usuarios/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 403,
+   "ms": 37,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR']"
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/usuarios/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 29,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR']"
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/usuarios/1/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 403,
+   "ms": 31,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "nota": "permitido a ['ADMINISTRADOR']"
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/usuarios/1/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 31,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "nota": "permitido a ['ADMINISTRADOR']"
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/usuarios/1/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 403,
+   "ms": 11,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR']"
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/usuarios/1/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 11,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR']"
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/usuarios/1/desactivar/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 403,
+   "ms": 11,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR']"
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/usuarios/1/desactivar/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 28,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR']"
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/usuarios/1/reactivar/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 403,
+   "ms": 31,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR']"
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/usuarios/1/reactivar/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 11,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR']"
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/usuarios/1/restablecer-clave/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 403,
+   "ms": 34,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR']"
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/usuarios/1/restablecer-clave/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 10,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR']"
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/catalogo/tipos-mineral/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 21,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR', 'ADMINISTRATIVO']"
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/catalogo/tipos-mineral/1/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 12,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR', 'ADMINISTRATIVO']"
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/catalogo/tipos-mineral/1/desactivar/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 11,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR', 'ADMINISTRATIVO']"
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/catalogo/tipos-mineral/1/reactivar/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 10,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR', 'ADMINISTRATIVO']"
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/catalogo/vehiculos/1/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 31,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR', 'ADMINISTRATIVO']"
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/catalogo/vehiculos/1/desactivar/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 11,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR', 'ADMINISTRATIVO']"
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/catalogo/vehiculos/1/reactivar/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 34,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR', 'ADMINISTRATIVO']"
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/catalogo/vehiculos/1/tara/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 403,
+   "ms": 30,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Solo el Administrador puede modificar la tara del vehículo",
+    "detalles": {}
+   },
+   "bytes": 119,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR']"
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/catalogo/vehiculos/1/tara/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 31,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Solo el Administrador puede modificar la tara del vehículo",
+    "detalles": {}
+   },
+   "bytes": 119,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR']"
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/catalogo/transportistas/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 11,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR', 'ADMINISTRATIVO']"
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/catalogo/transportistas/1/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 35,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR', 'ADMINISTRATIVO']"
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/catalogo/transportistas/1/desactivar/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 32,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR', 'ADMINISTRATIVO']"
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/catalogo/transportistas/1/reactivar/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 12,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR', 'ADMINISTRATIVO']"
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/ingresos/1/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 35,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR', 'ADMINISTRATIVO']"
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/ingresos/1/anular/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 403,
+   "ms": 11,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR']"
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/ingresos/1/anular/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 34,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR']"
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/1/revertir-correccion/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 30,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR', 'ADMINISTRATIVO']"
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/lotes/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 30,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR', 'ADMINISTRATIVO']"
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/lotes/1/cerrar/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 403,
+   "ms": 30,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR']"
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/lotes/1/cerrar/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 31,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR']"
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/lotes/1/division/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 11,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR', 'ADMINISTRATIVO']"
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/lotes/1/ingresos/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 11,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR', 'ADMINISTRATIVO']"
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/lotes/1/iniciar-recorrido/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 24,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR', 'ADMINISTRATIVO']"
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/lotes/1/minerales/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 11,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR', 'ADMINISTRATIVO']"
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/lotes/1/minerales/1/quitar/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 36,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR', 'ADMINISTRATIVO']"
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/lotes/1/ingresos/1/retirar/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 31,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {},
+   "nota": "permitido a ['ADMINISTRADOR', 'ADMINISTRATIVO']"
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/consulta/ingresos/exportar/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 11,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "nota": "permitido a ['ADMINISTRADOR', 'ADMINISTRATIVO']"
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/consolidacion/mensual/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 35,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "nota": "permitido a ['ADMINISTRADOR', 'ADMINISTRATIVO']"
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/consolidacion/mensual/exportar/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 11,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "nota": "permitido a ['ADMINISTRADOR', 'ADMINISTRATIVO']"
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/auditoria/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 403,
+   "ms": 11,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "nota": "permitido a ['ADMINISTRADOR']"
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/auditoria/",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 23,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "nota": "permitido a ['ADMINISTRADOR']"
+  }
+ ]
+}

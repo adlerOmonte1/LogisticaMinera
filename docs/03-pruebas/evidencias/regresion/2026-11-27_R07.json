@@ -1,0 +1,78 @@
+{
+ "caso": "R07",
+ "titulo": "Consulta por placa y fecha con la imagen de respaldo",
+ "estado": "Aprobado",
+ "parcial": null,
+ "resultado_obtenido": [
+  "ING-2026-00001 encontrado y su imagen entregada (77472 bytes)"
+ ],
+ "verificaciones": [
+  {
+   "descripcion": "Encontrado por placa y fecha",
+   "cumple": true,
+   "detalle": ""
+  },
+  {
+   "descripcion": "Imagen de respaldo entregada",
+   "cumple": true,
+   "detalle": "image/jpeg"
+  }
+ ],
+ "error": null,
+ "peticiones": [
+  {
+   "metodo": "GET",
+   "ruta": "/consulta/ingresos/?placa=V2K&fecha=2026-11-26",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 33,
+   "tipo": "application/json",
+   "json": {
+    "count": 1,
+    "next": null,
+    "previous": null,
+    "results": [
+     {
+      "id": 1,
+      "codigo": "ING-2026-00001",
+      "fecha_hora_pesaje": "2026-11-26T10:40:00Z",
+      "placa": "V2K-841",
+      "tipo_vehiculo": "PROPIO",
+      "tipo_mineral": "Mineral óxido Pingüino",
+      "peso_bruto_tn": "24.41",
+      "peso_neto_tn": "12.61",
+      "pendiente_destare": false,
+      "estado": "REGISTRADO",
+      "estado_texto": "Registrado",
+      "motivo_anulacion": null,
+      "sin_respaldo_fotografico": false,
+      "motivo_sin_respaldo": null
+     }
+    ],
+    "totales": {
+     "ingresos": 1,
+     "registrados": 1,
+     "en_proceso": 0,
+     "anulados": 0,
+     "toneladas": "12.61"
+    },
+    "filtros": {
+     "fecha_desde": "2026-11-26",
+     "fecha_hasta": "2026-11-26"
+    },
+    "mensaje": null
+   },
+   "bytes": 591
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/consulta/ingresos/1/ticket/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 13,
+   "tipo": "image/jpeg",
+   "json": null,
+   "bytes": 77472
+  }
+ ]
+}

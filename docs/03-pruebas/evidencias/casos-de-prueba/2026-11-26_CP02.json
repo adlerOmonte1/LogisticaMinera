@@ -1,0 +1,94 @@
+{
+ "caso": "CP02",
+ "titulo": "Reconocimiento de la placa, la fecha y el peso bruto con su confianza (RF02)",
+ "estado": "No ejecutado (parcial)",
+ "parcial": "El motor configurado (trocr) no leyó el ticket sintético de postman/archivos; el conjunto de tickets reales del plan (§4.1) no está en el repositorio y D-12 sigue provisional. Los valores con su confianza y el resaltado de los dudosos no pudieron verificarse",
+ "resultado_obtenido": [
+  "El borrador presentó los tres campos con su confianza, la hora propuesta y ni tara ni neto. El motor trocr-ticket v1-35598224867a (umbral 0,80) terminó sin lectura: «No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente»; respuesta en 109 ms"
+ ],
+ "verificaciones": [
+  {
+   "descripcion": "Se presentan los tres campos: placa, fecha y peso bruto",
+   "cumple": true,
+   "detalle": "['PLACA', 'FECHA', 'PESO_BRUTO']"
+  },
+  {
+   "descripcion": "Cada campo trae su nivel de confianza",
+   "cumple": true,
+   "detalle": ""
+  },
+  {
+   "descripcion": "La hora del pesaje se propone y es editable",
+   "cumple": true,
+   "detalle": ""
+  },
+  {
+   "descripcion": "La tara y el peso neto no se proponen",
+   "cumple": true,
+   "detalle": "['placa', 'fecha', 'peso_bruto_tn', 'hora', 'hora_es_propuesta']"
+  }
+ ],
+ "error": null,
+ "peticiones": [
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 109,
+   "tipo": "application/json",
+   "json": {
+    "borrador": ".eJyVjstOwzA…",
+    "hora_inicio_registro": "2026-11-27T02:38:41.467387Z",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": null,
+    "reconocimiento": {
+     "exito": false,
+     "motor": "trocr-ticket",
+     "version_motor": "v1-35598224867a",
+     "umbral_confianza": 0.8,
+     "aviso": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente",
+     "campos": [
+      {
+       "nombre": "PLACA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "FECHA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "PESO_BRUTO",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      }
+     ]
+    },
+    "propuesta": {
+     "placa": null,
+     "fecha": null,
+     "peso_bruto_tn": null,
+     "hora": "21:38",
+     "hora_es_propuesta": true
+    },
+    "vehiculo": null,
+    "aviso_placa": null,
+    "inconsistencias": [],
+    "puede_agregar_tipo_mineral": false,
+    "aviso_tipo_mineral": "Si no está en la lista, pida a un administrativo que lo registre"
+   },
+   "bytes": 1260,
+   "archivos": {
+    "imagen": "ticket_legible.jpg"
+   }
+  }
+ ]
+}

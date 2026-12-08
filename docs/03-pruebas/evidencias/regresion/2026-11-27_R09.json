@@ -1,0 +1,115 @@
+{
+ "caso": "R09",
+ "titulo": "Consolidado de un mes con ingresos y de un mes vacío, y su exportación",
+ "estado": "Aprobado",
+ "parcial": null,
+ "resultado_obtenido": [
+  "Noviembre: 114,31 t y XLSX; enero de 2001: «No hay ingresos registrados para el periodo indicado»; su exportación: «No hay ingresos registrados para el periodo indicado»"
+ ],
+ "verificaciones": [
+  {
+   "descripcion": "Mes con ingresos",
+   "cumple": true,
+   "detalle": "114.31"
+  },
+  {
+   "descripcion": "Mes sin ingresos responde con su mensaje",
+   "cumple": true,
+   "detalle": "No hay ingresos registrados para el periodo indicado"
+  },
+  {
+   "descripcion": "Exportación del mes con ingresos",
+   "cumple": true,
+   "detalle": ""
+  },
+  {
+   "descripcion": "Exportación del mes vacío rechazada con su mensaje",
+   "cumple": true,
+   "detalle": "(400, 'No hay ingresos registrados para el periodo indicado')"
+  }
+ ],
+ "error": null,
+ "peticiones": [
+  {
+   "metodo": "GET",
+   "ruta": "/consolidacion/mensual/?anio=2026&mes=11",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 33,
+   "tipo": "application/json",
+   "json": {
+    "anio": 2026,
+    "mes": 11,
+    "tipos_mineral": [
+     {
+      "tipo_mineral": 1,
+      "codigo": "MOA",
+      "nombre": "Mineral óxido Pingüino",
+      "ingresos": 8,
+      "toneladas": "114.31",
+      "participacion": "100.00"
+     }
+    ],
+    "total_toneladas": "114.31",
+    "total_ingresos": 8,
+    "en_proceso": {
+     "cantidad": 0,
+     "codigos": []
+    },
+    "anulados_excluidos": 1,
+    "mensaje": null,
+    "en_proceso_mensaje": null,
+    "al_corte": "Total al corte de hoy, 27/11/2026"
+   },
+   "bytes": 367
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/consolidacion/mensual/?anio=2001&mes=1",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 13,
+   "tipo": "application/json",
+   "json": {
+    "anio": 2001,
+    "mes": 1,
+    "tipos_mineral": [],
+    "total_toneladas": "0.00",
+    "total_ingresos": 0,
+    "en_proceso": {
+     "cantidad": 0,
+     "codigos": []
+    },
+    "anulados_excluidos": 0,
+    "mensaje": "No hay ingresos registrados para el periodo indicado",
+    "en_proceso_mensaje": null,
+    "al_corte": null
+   },
+   "bytes": 255
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/consolidacion/mensual/exportar/?anio=2026&mes=11",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 37,
+   "tipo": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "json": null,
+   "bytes": 5247
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/consolidacion/mensual/exportar/?anio=2001&mes=1",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 400,
+   "ms": 11,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "SIN_INGRESOS",
+    "mensaje": "No hay ingresos registrados para el periodo indicado",
+    "detalles": {}
+   },
+   "bytes": 104
+  }
+ ]
+}

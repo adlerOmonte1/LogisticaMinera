@@ -2,7 +2,7 @@
 """Convierte un documento Markdown de docs/ en PDF, con Chromium sin interfaz.
 
 Uso:
-    python3 scripts/md_a_pdf.py docs/REVISION_TECNICA_V2.md [salida.pdf]
+    python3 scripts/md_a_pdf.py docs/REVISION_V2_1.md [salida.pdf]
 
 Requiere el paquete `markdown` (pip install markdown) y Chrome o Chromium. El
 navegador se toma de la variable CHROME o de las rutas habituales. Sin salida

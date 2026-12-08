@@ -1,0 +1,33 @@
+{
+ "caso": "R16",
+ "titulo": "Restauración del último respaldo en un entorno limpio",
+ "estado": "Aprobado",
+ "parcial": null,
+ "resultado_obtenido": [
+  "Ingresos e imágenes: 13 y 7 antes; 0 con la base borrada; 13 y 7 tras restaurar; ticket de ING-2026-00001 disponible"
+ ],
+ "verificaciones": [
+  {
+   "descripcion": "respaldo.sh terminó sin error",
+   "cumple": true,
+   "detalle": "Respaldo creado: C:\\Users\\USER\\ProyectosDesarrolloSoftware\\LogisticaMinera\\docs\\05-unidad-IV\\evidencias\\regresion\\respaldo/base-20261127-063546.dump y C:\\Users\\USER\\ProyectosDesarrolloSoftware\\LogisticaMinera\\docs\\05-unidad-IV\\evidencias\\regresion\\respaldo/media-20261127-063546.tar.gz\n"
+  },
+  {
+   "descripcion": "restaurar.sh terminó sin error en el entorno limpio",
+   "cumple": true,
+   "detalle": "Restaurados C:\\Users\\USER\\ProyectosDesarrolloSoftware\\LogisticaMinera\\docs\\05-unidad-IV\\evidencias\\regresion\\respaldo\\base-20261127-063546.dump y C:\\Users\\USER\\ProyectosDesarrolloSoftware\\LogisticaMinera\\docs\\05-unidad-IV\\evidencias\\regresion\\respaldo\\media-20261127-063546.tar.gz\n"
+  },
+  {
+   "descripcion": "Mismo número de ingresos e imágenes que antes del respaldo",
+   "cumple": true,
+   "detalle": "antes=('13', '7') vacío=('', '0') después=('13', '7')"
+  },
+  {
+   "descripcion": "La imagen de un ingreso se entrega tras restaurar",
+   "cumple": true,
+   "detalle": "200"
+  }
+ ],
+ "error": null,
+ "peticiones": []
+}

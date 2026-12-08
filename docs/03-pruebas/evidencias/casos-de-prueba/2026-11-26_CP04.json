@@ -1,0 +1,180 @@
+{
+ "caso": "CP04",
+ "titulo": "Corrección manual de un dato reconocido (RF04)",
+ "estado": "No ejecutado (parcial)",
+ "parcial": "Sin un ticket que el motor lea no hay campo de baja confianza que corregir antes de confirmar (precondición del caso). Se verificó la separación entre valor reconocido y confirmado con los campos vacíos completados a mano",
+ "resultado_obtenido": [
+  "El reconocimiento guardó cada campo con su valor reconocido y su valor confirmado por separado: PLACA, reconocido sin valor y confirmado F7T-615; FECHA, reconocido sin valor y confirmado 2026-11-25; PESO_BRUTO, reconocido sin valor y confirmado 26,15"
+ ],
+ "verificaciones": [
+  {
+   "descripcion": "Ingreso confirmado con los datos digitados",
+   "cumple": true,
+   "detalle": "201"
+  },
+  {
+   "descripcion": "El reconocimiento guarda por separado el valor reconocido y el confirmado",
+   "cumple": true,
+   "detalle": "[('PLACA', None, 'F7T-615'), ('FECHA', None, '2026-11-25'), ('PESO_BRUTO', None, '26.15')]"
+  }
+ ],
+ "error": null,
+ "peticiones": [
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 106,
+   "tipo": "application/json",
+   "json": {
+    "borrador": ".eJyVjstOwzA…",
+    "hora_inicio_registro": "2026-11-27T02:38:42.832720Z",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": null,
+    "reconocimiento": {
+     "exito": false,
+     "motor": "trocr-ticket",
+     "version_motor": "v1-35598224867a",
+     "umbral_confianza": 0.8,
+     "aviso": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente",
+     "campos": [
+      {
+       "nombre": "PLACA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "FECHA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "PESO_BRUTO",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      }
+     ]
+    },
+    "propuesta": {
+     "placa": null,
+     "fecha": null,
+     "peso_bruto_tn": null,
+     "hora": "21:38",
+     "hora_es_propuesta": true
+    },
+    "vehiculo": null,
+    "aviso_placa": null,
+    "inconsistencias": [],
+    "puede_agregar_tipo_mineral": false,
+    "aviso_tipo_mineral": "Si no está en la lista, pida a un administrativo que lo registre"
+   },
+   "bytes": 1259,
+   "archivos": {
+    "imagen": "ticket_legible.jpg"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "rol": "SUPERVISOR",
+   "codigo": 201,
+   "ms": 45,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Ingreso registrado con el código ING-2026-00006",
+    "id": 6,
+    "codigo": "ING-2026-00006",
+    "estado": "REGISTRADO",
+    "placa": "F7T-615",
+    "vehiculo": 7,
+    "tipo_vehiculo": "EXTERNO",
+    "tipo_mineral": 1,
+    "tipo_mineral_codigo": "MOA",
+    "tipo_mineral_nombre": "Mineral óxido Pingüino",
+    "fecha_hora_pesaje": "2026-11-25T10:15:00-05:00",
+    "hora_inicio_registro": "2026-11-26T21:38:42.832720-05:00",
+    "hora_fin_registro": "2026-11-26T21:38:42.943632-05:00",
+    "peso_bruto_tn": "26.15",
+    "tara_tn": "12.80",
+    "peso_neto_tn": "13.35",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": "",
+    "motivo_sin_respaldo_texto": "",
+    "imagen_url": "/api/v1/ingresos/6/imagen/",
+    "registrado_por": "supervisor.prueba",
+    "motivo_anulacion": null,
+    "anulado_por": null,
+    "reconocimiento": {
+     "id": 6,
+     "hubo_reconocimiento": false,
+     "motivo": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente"
+    },
+    "correccion_revertible": null
+   },
+   "bytes": 889,
+   "enviado": {
+    "borrador": ".eJyVjstOwzA…",
+    "placa": "F7T-615",
+    "fecha": "2026-11-25",
+    "hora": "10:15",
+    "peso_bruto_tn": "26.15",
+    "tipo_mineral": 1
+   }
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/reconocimientos/6/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 35,
+   "tipo": "application/json",
+   "json": {
+    "id": 6,
+    "ingreso": 6,
+    "codigo_ingreso": "ING-2026-00006",
+    "motor": "trocr-ticket",
+    "version_motor": "v1-35598224867a",
+    "fecha_proceso": "2026-11-26T21:38:42.832720-05:00",
+    "umbral_confianza": "0.80",
+    "exito": false,
+    "causa_fallo": "ILEGIBLE",
+    "motivo_fallo": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente",
+    "campos": [
+     {
+      "nombre_campo": "PLACA",
+      "valor_reconocido": null,
+      "valor_confirmado": "F7T-615",
+      "confianza": null,
+      "fue_corregido": true,
+      "dudoso": false
+     },
+     {
+      "nombre_campo": "FECHA",
+      "valor_reconocido": null,
+      "valor_confirmado": "2026-11-25",
+      "confianza": null,
+      "fue_corregido": true,
+      "dudoso": false
+     },
+     {
+      "nombre_campo": "PESO_BRUTO",
+      "valor_reconocido": null,
+      "valor_confirmado": "26.15",
+      "confianza": null,
+      "fue_corregido": true,
+      "dudoso": false
+     }
+    ],
+    "puede_corregir_ingreso": true
+   },
+   "bytes": 774
+  }
+ ]
+}

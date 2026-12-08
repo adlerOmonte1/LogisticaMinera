@@ -1,0 +1,27 @@
+Fecha: 2026-11-27  Commit: 4ea05a1
+== 1 FloatField en modelos (debe ser 0)
+0
+== 1b DecimalField en modelos
+9
+== 2 Paginacion por defecto
+142:    "PAGE_SIZE": 25,
+145:    "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
+== 3 Indices declarados en modelos (models.Index o db_index)
+11
+== 4 Pruebas con conteo de consultas (N+1)
+apps/consulta/tests/test_reglas.py
+apps/trazabilidad/tests/test_reglas.py
+== 5 Borrado fisico en services o views (.delete())
+(fin)
+== 6 Escrituras en repositories (.save( .create( .update()
+0
+== 7 Commits de codigo de la rama actual con historia referenciada
+26
+23
+== 8 Rutas fuera de /api/v1/ en el inventario
+0
+== 9 Metodos DELETE o PUT
+0
+== 10 Pruebas RN de no persistir sin confirmacion
+name="test_rn_m03_02_nada_se_persiste_antes_de_confirmar"
+name="test_rn_m04_02_lo_leido_y_lo_confirmado_son_columnas_distintas"

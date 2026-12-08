@@ -1,0 +1,137 @@
+{
+ "caso": "R01",
+ "titulo": "Registro desde la imagen con la hora propuesta y ajustada, y tres marcas de tiempo distintas",
+ "estado": "Aprobado",
+ "parcial": null,
+ "resultado_obtenido": [
+  "ING-2026-00001: propuesta 06:35, ajustada a 05:40; pesaje, inicio y fin distintos"
+ ],
+ "verificaciones": [
+  {
+   "descripcion": "Hora propuesta por el sistema",
+   "cumple": true,
+   "detalle": "06:35"
+  },
+  {
+   "descripcion": "Hora ajustada a 05:40",
+   "cumple": true,
+   "detalle": "2026-11-26T05:40:00-05:00"
+  },
+  {
+   "descripcion": "Tres marcas de tiempo distintas",
+   "cumple": true,
+   "detalle": "{'2026-11-26T05:40:00-05:00', '2026-11-27T06:35:40.919518-05:00', '2026-11-27T06:35:30.889890-05:00'}"
+  }
+ ],
+ "error": null,
+ "peticiones": [
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 10051,
+   "tipo": "application/json",
+   "json": {
+    "borrador": ".eJyVkEtLw0A…",
+    "hora_inicio_registro": "2026-11-27T11:35:30.889890Z",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": null,
+    "reconocimiento": {
+     "exito": false,
+     "motor": "trocr-ticket",
+     "version_motor": "v1-35598224867a",
+     "umbral_confianza": 0.8,
+     "aviso": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente",
+     "campos": [
+      {
+       "nombre": "PLACA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "FECHA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "PESO_BRUTO",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      }
+     ]
+    },
+    "propuesta": {
+     "placa": null,
+     "fecha": null,
+     "peso_bruto_tn": null,
+     "hora": "06:35",
+     "hora_es_propuesta": true
+    },
+    "vehiculo": null,
+    "aviso_placa": null,
+    "inconsistencias": [],
+    "puede_agregar_tipo_mineral": false,
+    "aviso_tipo_mineral": "Si no está en la lista, pida a un administrativo que lo registre"
+   },
+   "bytes": 1260,
+   "archivos": {
+    "imagen": "ticket_legible.jpg"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "rol": "SUPERVISOR",
+   "codigo": 201,
+   "ms": 37,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Ingreso registrado con el código ING-2026-00001",
+    "id": 1,
+    "codigo": "ING-2026-00001",
+    "estado": "REGISTRADO",
+    "placa": "V2K-841",
+    "vehiculo": 1,
+    "tipo_vehiculo": "PROPIO",
+    "tipo_mineral": 1,
+    "tipo_mineral_codigo": "MOA",
+    "tipo_mineral_nombre": "Mineral óxido Pingüino",
+    "fecha_hora_pesaje": "2026-11-26T05:40:00-05:00",
+    "hora_inicio_registro": "2026-11-27T06:35:30.889890-05:00",
+    "hora_fin_registro": "2026-11-27T06:35:40.919518-05:00",
+    "peso_bruto_tn": "24.41",
+    "tara_tn": "11.80",
+    "peso_neto_tn": "12.61",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": "",
+    "motivo_sin_respaldo_texto": "",
+    "imagen_url": "/api/v1/ingresos/1/imagen/",
+    "registrado_por": "supervisor.prueba",
+    "motivo_anulacion": null,
+    "anulado_por": null,
+    "reconocimiento": {
+     "id": 1,
+     "hubo_reconocimiento": false,
+     "motivo": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente"
+    },
+    "correccion_revertible": null
+   },
+   "bytes": 888,
+   "enviado": {
+    "borrador": ".eJyVkEtLw0A…",
+    "placa": "V2K-841",
+    "fecha": "2026-11-26",
+    "hora": "05:40",
+    "peso_bruto_tn": "24.41",
+    "tipo_mineral": 1
+   }
+  }
+ ]
+}

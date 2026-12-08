@@ -1,0 +1,371 @@
+{
+ "caso": "CP09",
+ "titulo": "Total acumulado mensual y su exportación (RF09)",
+ "estado": "Aprobado",
+ "parcial": null,
+ "resultado_obtenido": [
+  "Consolidado en pantalla: MOA 289,30 t, MOB 12,78 t; archivo XLSX con las mismas cifras; anulado y En proceso fuera del total"
+ ],
+ "verificaciones": [
+  {
+   "descripcion": "Ingreso anulado para el caso",
+   "cumple": true,
+   "detalle": "200"
+  },
+  {
+   "descripcion": "Ingreso En proceso para el caso",
+   "cumple": true,
+   "detalle": "EN_PROCESO"
+  },
+  {
+   "descripcion": "Consolidado del mes responde 200",
+   "cumple": true,
+   "detalle": "200"
+  },
+  {
+   "descripcion": "Total por tipo de mineral igual al calculado sin anulados ni En proceso",
+   "cumple": true,
+   "detalle": "pantalla={'MOA': Decimal('289.30'), 'MOB': Decimal('12.78')} esperado={'MOA': Decimal('289.30'), 'MOB': Decimal('12.78')}"
+  },
+  {
+   "descripcion": "Informa el ingreso pendiente del destare",
+   "cumple": true,
+   "detalle": "Hay 1 ingresos en proceso en el periodo, pendientes del destare"
+  },
+  {
+   "descripcion": "Un anulado excluido del total",
+   "cumple": true,
+   "detalle": "1"
+  },
+  {
+   "descripcion": "Exportación XLSX responde 200",
+   "cumple": true,
+   "detalle": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  },
+  {
+   "descripcion": "El archivo exportado coincide con la consulta, fila por fila y en el total",
+   "cumple": true,
+   "detalle": "archivo={'MOA': Decimal('289.30'), 'MOB': Decimal('12.78')} total=302.08 pantalla={'MOA': Decimal('289.30'), 'MOB': Decimal('12.78')} total=302.08"
+  },
+  {
+   "descripcion": "Anulados excluidos y En proceso informados también en el archivo",
+   "cumple": true,
+   "detalle": ""
+  }
+ ],
+ "error": null,
+ "peticiones": [
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 149,
+   "tipo": "application/json",
+   "json": {
+    "borrador": ".eJyVjl1PgzA…",
+    "hora_inicio_registro": "2026-11-27T02:38:44.944192Z",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": null,
+    "reconocimiento": {
+     "exito": false,
+     "motor": "trocr-ticket",
+     "version_motor": "v1-35598224867a",
+     "umbral_confianza": 0.8,
+     "aviso": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente",
+     "campos": [
+      {
+       "nombre": "PLACA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "FECHA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "PESO_BRUTO",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      }
+     ]
+    },
+    "propuesta": {
+     "placa": null,
+     "fecha": null,
+     "peso_bruto_tn": null,
+     "hora": "21:38",
+     "hora_es_propuesta": true
+    },
+    "vehiculo": null,
+    "aviso_placa": null,
+    "inconsistencias": [],
+    "puede_agregar_tipo_mineral": false,
+    "aviso_tipo_mineral": "Si no está en la lista, pida a un administrativo que lo registre"
+   },
+   "bytes": 1259,
+   "archivos": {
+    "imagen": "ticket_legible.jpg"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "rol": "SUPERVISOR",
+   "codigo": 201,
+   "ms": 35,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Ingreso registrado con el código ING-2026-00024",
+    "id": 24,
+    "codigo": "ING-2026-00024",
+    "estado": "REGISTRADO",
+    "placa": "A7M-309",
+    "vehiculo": 2,
+    "tipo_vehiculo": "PROPIO",
+    "tipo_mineral": 1,
+    "tipo_mineral_codigo": "MOA",
+    "tipo_mineral_nombre": "Mineral óxido Pingüino",
+    "fecha_hora_pesaje": "2026-11-24T18:40:00-05:00",
+    "hora_inicio_registro": "2026-11-26T21:38:44.944192-05:00",
+    "hora_fin_registro": "2026-11-26T21:38:45.085181-05:00",
+    "peso_bruto_tn": "22.63",
+    "tara_tn": "11.20",
+    "peso_neto_tn": "11.43",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": "",
+    "motivo_sin_respaldo_texto": "",
+    "imagen_url": "/api/v1/ingresos/24/imagen/",
+    "registrado_por": "supervisor.prueba",
+    "motivo_anulacion": null,
+    "anulado_por": null,
+    "reconocimiento": {
+     "id": 9,
+     "hubo_reconocimiento": false,
+     "motivo": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente"
+    },
+    "correccion_revertible": null
+   },
+   "bytes": 890,
+   "enviado": {
+    "borrador": ".eJyVjl1PgzA…",
+    "placa": "A7M-309",
+    "fecha": "2026-11-24",
+    "hora": "18:40",
+    "peso_bruto_tn": "22.63",
+    "tipo_mineral": 1
+   }
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/ingresos/24/anular/",
+   "rol": "ADMINISTRADOR",
+   "codigo": 200,
+   "ms": 42,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Ingreso ING-2026-00024 anulado",
+    "id": 24,
+    "codigo": "ING-2026-00024",
+    "estado": "ANULADO",
+    "placa": "A7M-309",
+    "vehiculo": 2,
+    "tipo_vehiculo": "PROPIO",
+    "tipo_mineral": 1,
+    "tipo_mineral_codigo": "MOA",
+    "tipo_mineral_nombre": "Mineral óxido Pingüino",
+    "fecha_hora_pesaje": "2026-11-24T18:40:00-05:00",
+    "hora_inicio_registro": "2026-11-26T21:38:44.944192-05:00",
+    "hora_fin_registro": "2026-11-26T21:38:45.085181-05:00",
+    "peso_bruto_tn": "22.63",
+    "tara_tn": "11.20",
+    "peso_neto_tn": "11.43",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": "",
+    "motivo_sin_respaldo_texto": "",
+    "imagen_url": "/api/v1/ingresos/24/imagen/",
+    "registrado_por": "supervisor.prueba",
+    "motivo_anulacion": "Registro de prueba anulado (CP09)",
+    "anulado_por": "admin.prueba",
+    "reconocimiento": {
+     "id": 9,
+     "hubo_reconocimiento": false,
+     "motivo": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente"
+    },
+    "correccion_revertible": null
+   },
+   "bytes": 910,
+   "enviado": {
+    "motivo": "Registro de prueba anulado (CP09)"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 125,
+   "tipo": "application/json",
+   "json": {
+    "borrador": ".eJyVjktPg0A…",
+    "hora_inicio_registro": "2026-11-27T02:38:45.175663Z",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": null,
+    "reconocimiento": {
+     "exito": false,
+     "motor": "trocr-ticket",
+     "version_motor": "v1-35598224867a",
+     "umbral_confianza": 0.8,
+     "aviso": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente",
+     "campos": [
+      {
+       "nombre": "PLACA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "FECHA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "PESO_BRUTO",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      }
+     ]
+    },
+    "propuesta": {
+     "placa": null,
+     "fecha": null,
+     "peso_bruto_tn": null,
+     "hora": "21:38",
+     "hora_es_propuesta": true
+    },
+    "vehiculo": null,
+    "aviso_placa": null,
+    "inconsistencias": [],
+    "puede_agregar_tipo_mineral": false,
+    "aviso_tipo_mineral": "Si no está en la lista, pida a un administrativo que lo registre"
+   },
+   "bytes": 1259,
+   "archivos": {
+    "imagen": "ticket_legible.jpg"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "rol": "SUPERVISOR",
+   "codigo": 201,
+   "ms": 28,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Ingreso ING-2026-00025 registrado en proceso: pendiente del destare del vehículo E4R-208",
+    "id": 25,
+    "codigo": "ING-2026-00025",
+    "estado": "EN_PROCESO",
+    "placa": "E4R-208",
+    "vehiculo": 6,
+    "tipo_vehiculo": "PROPIO",
+    "tipo_mineral": 1,
+    "tipo_mineral_codigo": "MOA",
+    "tipo_mineral_nombre": "Mineral óxido Pingüino",
+    "fecha_hora_pesaje": "2026-11-24T18:50:00-05:00",
+    "hora_inicio_registro": "2026-11-26T21:38:45.175663-05:00",
+    "hora_fin_registro": "2026-11-26T21:38:45.303519-05:00",
+    "peso_bruto_tn": "24.30",
+    "tara_tn": null,
+    "peso_neto_tn": null,
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": "",
+    "motivo_sin_respaldo_texto": "",
+    "imagen_url": "/api/v1/ingresos/25/imagen/",
+    "registrado_por": "supervisor.prueba",
+    "motivo_anulacion": null,
+    "anulado_por": null,
+    "reconocimiento": {
+     "id": 10,
+     "hubo_reconocimiento": false,
+     "motivo": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente"
+    },
+    "correccion_revertible": null
+   },
+   "bytes": 926,
+   "enviado": {
+    "borrador": ".eJyVjktPg0A…",
+    "placa": "E4R-208",
+    "fecha": "2026-11-24",
+    "hora": "18:50",
+    "peso_bruto_tn": "24.30",
+    "tipo_mineral": 1
+   }
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/consolidacion/mensual/?anio=2026&mes=11",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 11,
+   "tipo": "application/json",
+   "json": {
+    "anio": 2026,
+    "mes": 11,
+    "tipos_mineral": [
+     {
+      "tipo_mineral": 1,
+      "codigo": "MOA",
+      "nombre": "Mineral óxido Pingüino",
+      "ingresos": 22,
+      "toneladas": "289.30",
+      "participacion": "95.77"
+     },
+     {
+      "tipo_mineral": 2,
+      "codigo": "MOB",
+      "nombre": "Mineral óxido tipo B",
+      "ingresos": 1,
+      "toneladas": "12.78",
+      "participacion": "4.23"
+     }
+    ],
+    "total_toneladas": "302.08",
+    "total_ingresos": 23,
+    "en_proceso": {
+     "cantidad": 1,
+     "codigos": [
+      "ING-2026-00025"
+     ]
+    },
+    "anulados_excluidos": 1,
+    "mensaje": null,
+    "en_proceso_mensaje": "Hay 1 ingresos en proceso en el periodo, pendientes del destare",
+    "al_corte": "Total al corte de hoy, 26/11/2026"
+   },
+   "bytes": 568
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/consolidacion/mensual/exportar/?anio=2026&mes=11",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 20,
+   "tipo": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "json": null,
+   "bytes": 5311
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+Fecha: 2026-12-03  Commit: 4ea05a1 (feature/M04-reconocimiento-manuscrito)
+Comando: docker compose exec backend python manage.py showmigrations
+Resultado: 46 migraciones aplicadas, 0 pendientes
+
+accounts
+ [X] 0001_initial
+ [X] 0002_roles_iniciales
+ [X] 0003_debe_cambiar_clave
+admin
+ [X] 0001_initial
+ [X] 0002_logentry_remove_auto_add
+ [X] 0003_logentry_add_action_flag_choices
+auditoria
+ [X] 0001_evento_auditoria
+auth
+ [X] 0001_initial
+ [X] 0002_alter_permission_name_max_length
+ [X] 0003_alter_user_email_max_length
+ [X] 0004_alter_user_username_opts
+ [X] 0005_alter_user_last_login_null
+ [X] 0006_require_contenttypes_0002
+ [X] 0007_alter_validators_add_error_messages
+ [X] 0008_alter_user_username_max_length
+ [X] 0009_alter_user_last_name_max_length
+ [X] 0010_alter_group_name_max_length
+ [X] 0011_update_proxy_permissions
+ [X] 0012_alter_user_first_name_max_length
+catalogo
+ [X] 0001_initial
+ [X] 0002_retira_cliente
+ [X] 0003_producto_a_tipo_mineral
+ [X] 0004_tara_y_unicidad
+contenttypes
+ [X] 0001_initial
+ [X] 0002_remove_content_type_name
+ingresos
+ [X] 0001_initial
+ [X] 0002_ingreso_modelo_3_1
+ [X] 0003_restricciones_del_registro
+ [X] 0004_fecha_asignacion_lote
+ [X] 0005_ingreso_lote
+reconocimiento
+ [X] 0001_reconocimiento_ticket
+sessions
+ [X] 0001_initial
+token_blacklist
+ [X] 0001_initial
+ [X] 0002_outstandingtoken_jti_hex
+ [X] 0003_auto_20171017_2007
+ [X] 0004_auto_20171017_2013
+ [X] 0005_remove_outstandingtoken_jti
+ [X] 0006_auto_20171017_2113
+ [X] 0007_auto_20171017_2214
+ [X] 0008_migrate_to_bigautofield
+ [X] 0010_fix_migrate_to_bigautofield
+ [X] 0011_linearizes_history
+ [X] 0012_alter_outstandingtoken_user
+trazabilidad
+ [X] 0001_lote_proceso
+ [X] 0002_etapas_proceso
+validacion
+ [X] 0001_resultado_validacion

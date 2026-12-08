@@ -1,0 +1,1691 @@
+npm warn deprecated har-validator@5.1.5: this library is no longer supported
+npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+npm warn deprecated uuid@3.4.0: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+npm warn deprecated @faker-js/faker@5.5.3: Please update to a newer version.
+(node:25784) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+LogisticaMinera API v1
+
+Folder 00 · Sesiones
+Sub-folder Sesión · ADMINISTRADOR -> 200
+  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 941B, 136ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Entrega access y refresh
+  Pass  Rol ADMINISTRADOR
+
+Sub-folder Sesión · ADMINISTRATIVO -> 200
+  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 952B, 86ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Entrega access y refresh
+  Pass  Rol ADMINISTRATIVO
+
+Sub-folder Sesión · SUPERVISOR -> 200
+  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 940B, 85ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Entrega access y refresh
+  Pass  Rol SUPERVISOR
+
+Folder F0 · Salud y esquema
+Sub-folder F0 · Esquema OpenAPI -> 200
+  GET http://localhost:8000/api/v1/esquema/?format=json [200 OK, 178.04kB, 180ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Documento OpenAPI 3
+  Pass  Título de la línea base 2.1
+  Pass  Publica la ruta de tipos de mineral
+  Pass  No publica rutas de productos
+
+Sub-folder F0 · Documentación de la API -> 200
+  GET http://localhost:8000/api/v1/docs/ [200 OK, 5.18kB, 8ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Interfaz de documentación
+
+Sub-folder F0 · Tipos de mineral con sesión -> 200
+  GET http://localhost:8000/api/v1/catalogo/tipos-mineral/ [200 OK, 581B, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Listado paginado
+
+Sub-folder F0 · Tipos de mineral sin sesión -> 401
+  GET http://localhost:8000/api/v1/catalogo/tipos-mineral/ [401 Unauthorized, 466B, 14ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 401
+  Pass  Cuerpo uniforme (D-23)
+  Pass  Código NO_AUTENTICADO
+
+Sub-folder F0 · Ruta anterior de productos -> 404
+  GET http://localhost:8000/api/v1/catalogo/productos/ [404 Not Found, 18.85kB, 7ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 404: la ruta del diseño anterior ya no existe
+
+Sub-folder F0 · Ruta de salidas del alcance anterior retirada -> 404
+  GET http://localhost:8000/api/v1/salidas/ [404 Not Found, 12.25kB, 5ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 404: las salidas del alcance anterior se retiraron
+
+Folder F1 · M01 Autenticacion y roles
+Sub-folder Preparación · Crea el usuario desechable -> 201
+  POST http://localhost:8000/api/v1/usuarios/ [201 Created, 512B, 94ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+
+Sub-folder Preparación · Crea el usuario para el bloqueo -> 201
+  POST http://localhost:8000/api/v1/usuarios/ [201 Created, 509B, 87ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+
+Sub-folder HU-M01-01 · CA01 · Credenciales válidas -> 200
+  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 945B, 85ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Rol y marca de clave
+
+Sub-folder HU-M01-01 · CA02 · Credenciales inválidas -> 401
+  POST http://localhost:8000/api/v1/auth/login/ [401 Unauthorized, 424B, 82ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 401
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M01-01 · CA03 · Quinto intento fallido bloquea -> 423
+  POST http://localhost:8000/api/v1/auth/login/ [401 Unauthorized, 424B, 81ms]
+  POST http://localhost:8000/api/v1/auth/login/ [401 Unauthorized, 424B, 121ms]
+  POST http://localhost:8000/api/v1/auth/login/ [401 Unauthorized, 424B, 125ms]
+  POST http://localhost:8000/api/v1/auth/login/ [401 Unauthorized, 424B, 126ms]
+  POST http://localhost:8000/api/v1/auth/login/ [423 Locked, 444B, 126ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 423
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M01-01 · CA03 · Bloqueada aun con la clave correcta -> 423
+  POST http://localhost:8000/api/v1/auth/login/ [423 Locked, 444B, 9ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 423
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M01-01 · CA06 · Token inválido -> 401
+  GET http://localhost:8000/api/v1/catalogo/tipos-mineral/ [401 Unauthorized, 475B, 2ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 401
+
+Sub-folder HU-M01-02 · CA02 · Nombre de usuario duplicado -> 400
+  POST http://localhost:8000/api/v1/usuarios/ [400 Bad Request, 436B, 10ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M01-02 · CA04 · Supervisor en la gestión de usuarios -> 403
+  GET http://localhost:8000/api/v1/usuarios/ [403 Forbidden, 418B, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 403
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M01-02 · CA04 · Administrativo en la gestión de usuarios -> 403
+  GET http://localhost:8000/api/v1/usuarios/ [403 Forbidden, 418B, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 403
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M01-03 · CA02 · Supervisor crea usuarios -> 403
+  POST http://localhost:8000/api/v1/usuarios/ [403 Forbidden, 418B, 12ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 403
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M01-02 · CA06 · Contraseña actual incorrecta -> 400
+  POST http://localhost:8000/api/v1/usuarios/cambiar-clave/ [400 Bad Request, 431B, 80ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M01-02 · CA07 · Contraseña nueva corta -> 400
+  POST http://localhost:8000/api/v1/usuarios/cambiar-clave/ [400 Bad Request, 433B, 82ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M01-02 · CA11 · Las contraseñas no coinciden -> 400
+  POST http://localhost:8000/api/v1/usuarios/cambiar-clave/ [400 Bad Request, 419B, 79ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M01-02 · CA08 · Restablecer contraseña -> 200
+  POST http://localhost:8000/api/v1/usuarios/4/restablecer-clave/ [200 OK, 390B, 83ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Contraseña temporal de al menos 8
+
+Sub-folder HU-M01-01 · CA09 · Sesión con la contraseña temporal -> 200
+  POST http://localhost:8000/api/v1/auth/login/ [200 OK, 944B, 84ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Marca de cambio obligatorio
+
+Sub-folder HU-M01-01 · CA09 · Otra operación con la temporal -> 403
+  GET http://localhost:8000/api/v1/catalogo/tipos-mineral/ [403 Forbidden, 457B, 9ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 403
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M01-02 · CA05 · Cambio de la propia contraseña -> 200
+  POST http://localhost:8000/api/v1/usuarios/cambiar-clave/ [200 OK, 380B, 154ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Mensaje
+
+Sub-folder HU-M01-01 · CA09 · Tras el cambio, opera normalmente -> 200
+  GET http://localhost:8000/api/v1/catalogo/tipos-mineral/ [200 OK, 581B, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+
+Sub-folder HU-M01-03 · CA03 · Antes del cambio de rol -> 403
+  GET http://localhost:8000/api/v1/usuarios/ [403 Forbidden, 418B, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 403
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M01-03 · CA03 · El administrador le da el rol Administrador -> 200
+  PATCH http://localhost:8000/api/v1/usuarios/4/ [200 OK, 511B, 15ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Rol nuevo
+
+Sub-folder HU-M01-03 · CA03 · Siguiente acción con el mismo token -> 200
+  GET http://localhost:8000/api/v1/usuarios/ [200 OK, 1.02kB, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+
+Sub-folder HU-M01-02 · CA09 · Desactivar la propia cuenta -> 400
+  PATCH http://localhost:8000/api/v1/usuarios/1/desactivar/ [400 Bad Request, 422B, 9ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M01-02 · CA03 · Desactivar un usuario -> 200
+  PATCH http://localhost:8000/api/v1/usuarios/4/desactivar/ [200 OK, 533B, 13ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Mensaje
+
+Sub-folder HU-M01-01 · CA04 · Cuenta inactiva -> 401
+  POST http://localhost:8000/api/v1/auth/login/ [401 Unauthorized, 443B, 88ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 401
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M01-02 · CA10 · Reactivar un usuario -> 200
+  PATCH http://localhost:8000/api/v1/usuarios/4/reactivar/ [200 OK, 531B, 13ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Mensaje y rol
+
+Sub-folder HU-M01-01 · CA05 · Cerrar sesión -> 204
+  POST http://localhost:8000/api/v1/auth/logout/ [204 No Content, 294B, 14ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 204
+
+Sub-folder HU-M01-01 · CA05 · El refresh cerrado ya no sirve -> 401
+  POST http://localhost:8000/api/v1/auth/refresh/ [401 Unauthorized, 455B, 9ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 401
+
+Folder F2 · M02 Catalogo maestro
+Sub-folder Preparación · Datos de la corrida y vehículo con tara del catálogo provisional -> 200
+  GET http://localhost:8000/api/v1/catalogo/vehiculos/?placa=V2K-841 [200 OK, 651B, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  El catálogo provisional está cargado
+  Pass  V2K-841 con tara 11.80
+
+Sub-folder HU-M02-01 · CA01 · Alta de vehículo propio -> 201
+  POST http://localhost:8000/api/v1/catalogo/vehiculos/ [201 Created, 555B, 14ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+  Pass  Activo y propio, sin transportista (CA05)
+  Pass  Sin tara, pendiente de destare (CA08)
+
+Sub-folder HU-M02-01 · CA02 · Placa duplicada -> 400
+  POST http://localhost:8000/api/v1/catalogo/vehiculos/ [400 Bad Request, 422B, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M02-01 · CA03 · Placa con formato inválido -> 400
+  POST http://localhost:8000/api/v1/catalogo/vehiculos/ [400 Bad Request, 429B, 9ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M02-01 · CA04 · Externo sin transportista -> 400
+  POST http://localhost:8000/api/v1/catalogo/vehiculos/ [400 Bad Request, 460B, 10ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M02-03 · CA01 · Alta de transportista -> 201
+  POST http://localhost:8000/api/v1/catalogo/transportistas/ [201 Created, 414B, 14ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+  Pass  Activo
+
+Sub-folder HU-M02-03 · CA02 · RUC de diez dígitos -> 400
+  POST http://localhost:8000/api/v1/catalogo/transportistas/ [400 Bad Request, 422B, 9ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M02-03 · CA04 · RUC duplicado -> 400
+  POST http://localhost:8000/api/v1/catalogo/transportistas/ [400 Bad Request, 418B, 10ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M02-01 · CA12 · Supervisor da de alta un externo desde el registro -> 201
+  POST http://localhost:8000/api/v1/catalogo/vehiculos/ [201 Created, 570B, 14ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+  Pass  Asociado al transportista
+
+Sub-folder HU-M02-01 · CA14 · Supervisor edita un vehículo -> 403
+  PATCH http://localhost:8000/api/v1/catalogo/vehiculos/8/ [403 Forbidden, 419B, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 403
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M02-01 · CA14 · Supervisor da de baja un vehículo -> 403
+  PATCH http://localhost:8000/api/v1/catalogo/vehiculos/8/desactivar/ [403 Forbidden, 408B, 10ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 403
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M02-01 · CA09 · Administrativo modifica la tara -> 403
+  PATCH http://localhost:8000/api/v1/catalogo/vehiculos/1/tara/ [403 Forbidden, 447B, 10ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 403
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M02-01 · CA09 · La edición genérica no cambia la tara -> 200
+  PATCH http://localhost:8000/api/v1/catalogo/vehiculos/8/ [200 OK, 551B, 14ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Capacidad cambiada, tara intacta
+
+Sub-folder HU-M02-01 · CA10 · Cambio de tara sin motivo -> 400
+  PATCH http://localhost:8000/api/v1/catalogo/vehiculos/1/tara/ [400 Bad Request, 421B, 10ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M02-01 · CA11 · Cambio de tara con motivo -> 200
+  PATCH http://localhost:8000/api/v1/catalogo/vehiculos/1/tara/ [200 OK, 589B, 13ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Tara nueva
+
+Sub-folder HU-M02-01 · CA11 · Devuelve la tara del catálogo provisional -> 200
+  PATCH http://localhost:8000/api/v1/catalogo/vehiculos/1/tara/ [200 OK, 589B, 13ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Tara restablecida
+
+Sub-folder HU-M02-01 · CA06 · Baja de vehículo sin ingresos -> 200
+  PATCH http://localhost:8000/api/v1/catalogo/vehiculos/8/desactivar/ [200 OK, 575B, 15ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Mensaje literal
+  Pass  Inactivo
+
+Sub-folder HU-M02-01 · CA07 · El vehículo dado de baja no se ofrece -> 200
+  GET http://localhost:8000/api/v1/catalogo/vehiculos/?placa=PVN-283 [200 OK, 382B, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  No figura entre los vigentes
+
+Sub-folder HU-M02-01 · CA14 · Supervisor reactiva un vehículo -> 403
+  PATCH http://localhost:8000/api/v1/catalogo/vehiculos/8/reactivar/ [403 Forbidden, 408B, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 403
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M02-01 · CA13 · Reactivar vehículo -> 200
+  PATCH http://localhost:8000/api/v1/catalogo/vehiculos/8/reactivar/ [200 OK, 573B, 13ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Mensaje literal
+  Pass  Activo de nuevo
+
+Sub-folder HU-M02-03 · CA03 · Baja de transportista con vehículos -> 200
+  PATCH http://localhost:8000/api/v1/catalogo/transportistas/4/desactivar/ [200 OK, 478B, 13ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Mensaje literal
+
+Sub-folder HU-M02-03 · CA06 · Supervisor reactiva un transportista -> 403
+  PATCH http://localhost:8000/api/v1/catalogo/transportistas/4/reactivar/ [403 Forbidden, 408B, 10ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 403
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M02-03 · CA05 · Reactivar transportista -> 200
+  PATCH http://localhost:8000/api/v1/catalogo/transportistas/4/reactivar/ [200 OK, 430B, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Activo de nuevo
+
+Sub-folder HU-M02-02 · CA01 · Alta de tipo de mineral -> 201
+  POST http://localhost:8000/api/v1/catalogo/tipos-mineral/ [201 Created, 444B, 13ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+  Pass  Activo y en toneladas
+
+Sub-folder HU-M02-02 · CA02 · Código duplicado -> 400
+  POST http://localhost:8000/api/v1/catalogo/tipos-mineral/ [400 Bad Request, 425B, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M02-02 · CA05 · Nombre duplicado en mayúsculas -> 400
+  POST http://localhost:8000/api/v1/catalogo/tipos-mineral/ [400 Bad Request, 438B, 10ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M02-02 · CA06 · Código de siete caracteres -> 400
+  POST http://localhost:8000/api/v1/catalogo/tipos-mineral/ [400 Bad Request, 443B, 10ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M02-02 · CA07 · Alta desde el registro sin código -> 201
+  POST http://localhost:8000/api/v1/catalogo/tipos-mineral/ [201 Created, 442B, 15ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+  Pass  Código generado de 2 a 6 caracteres
+  Pass  Activo
+
+Sub-folder HU-M02-02 · CA08 · Alta desde el registro sin nombre -> 400
+  POST http://localhost:8000/api/v1/catalogo/tipos-mineral/ [400 Bad Request, 440B, 10ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M02-02 · CA10 · Supervisor crea un tipo de mineral -> 403
+  POST http://localhost:8000/api/v1/catalogo/tipos-mineral/ [403 Forbidden, 418B, 10ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 403
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M02-02 · CA03 · Baja de tipo de mineral -> 200
+  PATCH http://localhost:8000/api/v1/catalogo/tipos-mineral/4/desactivar/ [200 OK, 460B, 14ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Inactivo
+
+Sub-folder HU-M02-02 · CA04 · El tipo dado de baja no se ofrece -> 200
+  GET http://localhost:8000/api/v1/catalogo/tipos-mineral/?codigo=ZZPPMK [200 OK, 382B, 10ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  No figura entre los vigentes
+
+Sub-folder HU-M02-02 · CA10 · Supervisor reactiva un tipo de mineral -> 403
+  PATCH http://localhost:8000/api/v1/catalogo/tipos-mineral/4/reactivar/ [403 Forbidden, 408B, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 403
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M02-02 · CA09 · Reactivar tipo de mineral -> 200
+  PATCH http://localhost:8000/api/v1/catalogo/tipos-mineral/4/reactivar/ [200 OK, 459B, 13ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Activo de nuevo
+
+Sub-folder RN-M02-08 · Ninguna ruta del catálogo elimina -> 405
+  DELETE http://localhost:8000/api/v1/catalogo/vehiculos/8/ [405 Method Not Allowed, 424B, 8ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 405
+
+Sub-folder RN-M02-09 · La consulta histórica muestra el desactivado -> 200
+  GET http://localhost:8000/api/v1/catalogo/vehiculos/?placa=D3P-552&incluir_inactivos=1 [200 OK, 668B, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  D3P-552 figura inactivo
+
+Sub-folder Preparación · Localiza D3P-552, dado de baja con tara -> 200
+  GET http://localhost:8000/api/v1/catalogo/vehiculos/?placa=D3P-552&incluir_inactivos=1 [200 OK, 668B, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+
+Sub-folder HU-M02-01 · CA13 · Reactivar un vehículo con tara la conserva -> 200
+  PATCH http://localhost:8000/api/v1/catalogo/vehiculos/5/reactivar/ [200 OK, 638B, 13ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Mensaje literal
+  Pass  Misma tara (RN-M02-19)
+
+Sub-folder Limpieza · Devuelve D3P-552 a su baja del catálogo provisional -> 200
+  PATCH http://localhost:8000/api/v1/catalogo/vehiculos/5/desactivar/ [200 OK, 640B, 14ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Mensaje literal
+
+Folder F3 · M03 M04 M05 Registro reconocimiento y validacion
+Sub-folder Preparación · Datos de la corrida -> 200
+  GET http://localhost:8000/api/v1/catalogo/tipos-mineral/?codigo=MOA [200 OK, 483B, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+
+Sub-folder HU-M04-01 · CA01 · Borrador con el ticket legible -> 200
+  POST http://localhost:8000/api/v1/ingresos/borradores/ (node:25784) [DEP0044] DeprecationWarning: The `util.isArray` API is deprecated. Please use `Array.isArray()` instead.
+[200 OK, 1.58kB, 11.5s]
+  1. Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Tres campos con su confianza entre 0 y 1
+  Pass  Motor y versión (RN-M04-04)
+  Pass  Hora del pesaje propuesta (HU-M03-01 CA10)
+  Pass  Supervisor sin alta de mineral (HU-M03-01 CA15)
+
+Sub-folder HU-M03-01 · CA07 · Archivo que no es JPG ni PNG -> 400
+  POST http://localhost:8000/api/v1/ingresos/borradores/ [400 Bad Request, 448B, 23ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M04-01 · CA04 · Ticket ilegible -> 200
+  POST http://localhost:8000/api/v1/ingresos/borradores/ [200 OK, 1.58kB, 112ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Permite continuar a mano
+
+Sub-folder HU-M03-01 · CA02 · Confirmar sin borrador -> 400
+  POST http://localhost:8000/api/v1/ingresos/ [400 Bad Request, 434B, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M03-01 · CA03 · Faltan la hora y el tipo de mineral -> 400
+  POST http://localhost:8000/api/v1/ingresos/ [400 Bad Request, 469B, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+  Pass  Indica cuáles faltan
+
+Sub-folder HU-M03-01 · CA06 · Regla bloqueante V2 -> 400
+  POST http://localhost:8000/api/v1/ingresos/ [400 Bad Request, 652B, 12ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+  Pass  Señala V2 (HU-M05-01 CA07)
+
+Sub-folder HU-M05-01 · CA02 · Peso fuera de rango sin justificar -> 400
+  POST http://localhost:8000/api/v1/ingresos/ [400 Bad Request, 743B, 12ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M03-01 · CA01 · Registro con tara -> 201
+  POST http://localhost:8000/api/v1/ingresos/ [201 Created, 1.22kB, 26ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+  Pass  Mensaje con el código
+  Pass  Neto = bruto − tara (CA08)
+  Pass  Tres marcas distintas (CA09)
+
+Sub-folder D-25 · El mismo borrador no registra dos ingresos -> 409
+  POST http://localhost:8000/api/v1/ingresos/ [409 Conflict, 456B, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 409
+  Pass  Cuerpo uniforme
+  Pass  Nombra el ingreso ya registrado
+
+Sub-folder HU-M03-01 · CA09 · Detalle del ingreso -> 200
+  GET http://localhost:8000/api/v1/ingresos/1/ [200 OK, 1.16kB, 15ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Con imagen protegida (CA11)
+
+Sub-folder HU-M03-01 · CA11 · La imagen solo con sesión -> 401
+  GET http://localhost:8000/api/v1/ingresos/1/imagen/ [401 Unauthorized, 460B, 3ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 401
+
+Sub-folder HU-M04-02 · CA04 y CA05 · Comparación para el Supervisor -> 200
+  GET http://localhost:8000/api/v1/reconocimientos/1/ [200 OK, 1.1kB, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Solo lectura
+  Pass  Tres campos con reconocido y confirmado (CA01)
+  Pass  Motor y versión
+
+Sub-folder HU-M04-02 · CA06 · Sin sesión -> 401
+  GET http://localhost:8000/api/v1/reconocimientos/1/ [401 Unauthorized, 460B, 2ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 401
+
+Sub-folder HU-M05-01 · CA08 · Resultado de las cinco reglas -> 200
+  GET http://localhost:8000/api/v1/ingresos/1/validaciones/ [200 OK, 1.16kB, 12ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  V1 a V5
+
+Sub-folder HU-M03-01 · CA16 · Borrador sin foto -> 200
+  POST http://localhost:8000/api/v1/ingresos/borradores/ [200 OK, 948B, 9ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Sin reconocimiento
+
+Sub-folder HU-M05-01 · CA10 · Posible duplicado sin justificar -> 400
+  POST http://localhost:8000/api/v1/ingresos/ [400 Bad Request, 770B, 13ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M05-01 · CA03 · Duplicado justificado, sin foto -> 201
+  POST http://localhost:8000/api/v1/ingresos/ [201 Created, 1.19kB, 19ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+  Pass  Sin respaldo fotográfico con su motivo (CA17)
+
+Sub-folder HU-M03-02 · CA06 · El Supervisor no corrige -> 403
+  PATCH http://localhost:8000/api/v1/ingresos/1/ [403 Forbidden, 419B, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 403
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M03-02 · CA02 · Corrección sin motivo -> 400
+  PATCH http://localhost:8000/api/v1/ingresos/1/ [400 Bad Request, 438B, 13ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M03-02 · CA01 · Primera corrección -> 200
+  PATCH http://localhost:8000/api/v1/ingresos/1/ [200 OK, 1.2kB, 21ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Mensaje
+  Pass  Ignora tara y código (CA04)
+
+Sub-folder HU-M03-02 · CA10 · Sin cambios -> 400
+  PATCH http://localhost:8000/api/v1/ingresos/1/ [400 Bad Request, 417B, 12ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M03-02 · CA03 · Corrección que incumple V5 -> 400
+  PATCH http://localhost:8000/api/v1/ingresos/1/ [400 Bad Request, 666B, 15ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M03-02 · CA01 · Segunda corrección -> 200
+  PATCH http://localhost:8000/api/v1/ingresos/1/ [200 OK, 1.2kB, 20ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+
+Sub-folder HU-M03-02 · CA13 · Revertir una que no es la última -> 409
+  POST http://localhost:8000/api/v1/ingresos/1/revertir-correccion/ [409 Conflict, 437B, 13ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 409
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M03-02 · CA12 · Revertir la última -> 200
+  POST http://localhost:8000/api/v1/ingresos/1/revertir-correccion/ [200 OK, 1.21kB, 20ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Mensaje
+
+Sub-folder HU-M03-02 · CA14 · La reversión se revalida -> 400
+  POST http://localhost:8000/api/v1/ingresos/1/revertir-correccion/ [400 Bad Request, 759B, 14ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+  Pass  El peso restaurado coincide con el ingreso sin foto (V1)
+
+Sub-folder HU-M03-02 · CA12 · Revertir también la primera -> 200
+  POST http://localhost:8000/api/v1/ingresos/1/revertir-correccion/ [200 OK, 1.21kB, 22ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Vuelve el bruto del ticket
+
+Sub-folder HU-M03-03 · CA04 · El Administrativo no anula -> 403
+  PATCH http://localhost:8000/api/v1/ingresos/2/anular/ [403 Forbidden, 408B, 10ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 403
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M03-03 · CA02 · Anular sin motivo -> 400
+  PATCH http://localhost:8000/api/v1/ingresos/2/anular/ [400 Bad Request, 426B, 54ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M03-03 · CA01 · Anular con motivo -> 200
+  PATCH http://localhost:8000/api/v1/ingresos/2/anular/ [200 OK, 1.19kB, 18ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Mensaje
+  Pass  Motivo y responsable (CA05)
+
+Sub-folder HU-M03-03 · CA03 · Anular otra vez -> 409
+  PATCH http://localhost:8000/api/v1/ingresos/2/anular/ [409 Conflict, 416B, 12ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 409
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M03-02 · CA05 · Corregir un anulado -> 409
+  PATCH http://localhost:8000/api/v1/ingresos/2/ [409 Conflict, 431B, 12ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 409
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder Preparación · Borrador sin foto para la placa no registrada -> 200
+  POST http://localhost:8000/api/v1/ingresos/borradores/ [200 OK, 948B, 10ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Sin reconocimiento
+
+Sub-folder HU-M03-01 · CA04 · Placa no registrada -> 400
+  POST http://localhost:8000/api/v1/ingresos/ [400 Bad Request, 502B, 13ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M03-01 · CA13 · Vehículo dado de baja -> 400
+  POST http://localhost:8000/api/v1/ingresos/ [400 Bad Request, 468B, 14ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M02-01 · CA12 · Alta del vehículo desde el registro -> 201
+  POST http://localhost:8000/api/v1/catalogo/vehiculos/ [201 Created, 556B, 14ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+
+Sub-folder HU-M03-01 · CA05 · Primer viaje queda En proceso -> 201
+  POST http://localhost:8000/api/v1/ingresos/ [201 Created, 1.23kB, 20ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+  Pass  Mensaje
+  Pass  Sin neto
+
+Sub-folder HU-M03-04 · CA06 · Pendientes de destare -> 200
+  GET http://localhost:8000/api/v1/ingresos/?estado=EN_PROCESO [200 OK, 563B, 12ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Lista el vehículo nuevo
+
+Sub-folder HU-M03-04 · CA02 · Destare sin tara -> 400
+  POST http://localhost:8000/api/v1/ingresos/destares/ [400 Bad Request, 418B, 10ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M03-04 · CA03 · Tara mayor que el bruto -> 400
+  POST http://localhost:8000/api/v1/ingresos/destares/ [400 Bad Request, 632B, 13ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M03-04 · CA09 · Destare con fecha futura -> 400
+  POST http://localhost:8000/api/v1/ingresos/destares/ [400 Bad Request, 444B, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M03-04 · CA01 · Destare registrado -> 201
+  POST http://localhost:8000/api/v1/ingresos/destares/ [201 Created, 577B, 16ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+  Pass  Mensaje literal
+  Pass  Completa el ingreso (CA07)
+
+Sub-folder HU-M03-04 · CA05 · Destare repetido -> 409
+  POST http://localhost:8000/api/v1/ingresos/destares/ [409 Conflict, 428B, 10ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 409
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder RN-M03-14 · Ningún ingreso se elimina -> 405
+  DELETE http://localhost:8000/api/v1/ingresos/1/ [405 Method Not Allowed, 424B, 10ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 405
+
+Folder F4 · M09 Auditoria
+Sub-folder HU-M09-03 · CA05 · El Administrativo no consulta la auditoría -> 403
+  GET http://localhost:8000/api/v1/auditoria/ [403 Forbidden, 412B, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 403
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M09-03 · CA05 · El Supervisor no consulta la auditoría -> 403
+  GET http://localhost:8000/api/v1/auditoria/ [403 Forbidden, 412B, 12ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 403
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M09-03 · CA01 · Del más reciente al más antiguo -> 200
+  GET http://localhost:8000/api/v1/auditoria/ [200 OK, 15.96kB, 15ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Orden descendente
+  Pass  Entidad, referencia y autor
+
+Sub-folder HU-M09-01 · CA01 · Registro del ingreso de F3 -> 200
+  GET http://localhost:8000/api/v1/auditoria/?accion=CREAR&texto=ING-2026-00001 [200 OK, 1.57kB, 16ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Un evento CREAR del ingreso
+  Pass  Lo registró el Supervisor
+
+Sub-folder HU-M09-01 · CA05 · Reconocimiento del ticket -> 200
+  GET http://localhost:8000/api/v1/auditoria/?accion=RECONOCER&texto=ING-2026-00001 [200 OK, 1.05kB, 16ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Un evento RECONOCER con motor y versión
+
+Sub-folder HU-M09-03 · CA02 · Correcciones del Administrativo sobre el ingreso -> 200
+  GET http://localhost:8000/api/v1/auditoria/?accion=MODIFICAR&usuario=administrativo.prueba&texto=ING-2026-00001 [200 OK, 2.83kB, 17ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Dos correcciones y dos reversiones
+  Pass  Corrección con anterior, nuevo y motivo (HU-M09-03 CA03)
+  Pass  La reversión referencia la corrección (RN-M03-29)
+
+Sub-folder HU-M09-01 · CA07 · Anulación con su motivo -> 200
+  GET http://localhost:8000/api/v1/auditoria/?accion=ANULAR&texto=ING-2026-00002 [200 OK, 828B, 14ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Motivo y responsable
+  Pass  Solo valores anteriores
+
+Sub-folder HU-M09-01 · CA02 · Destare del vehículo nuevo -> 200
+  GET http://localhost:8000/api/v1/auditoria/?texto=RVJ-728&accion=MODIFICAR [200 OK, 1.6kB, 16ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Tara de nula a su valor, con los ingresos afectados
+  Pass  El ingreso pasa a Registrado
+
+Sub-folder RS-M09-16 · Restablecimiento de contraseña sin la contraseña -> 200
+  GET http://localhost:8000/api/v1/auditoria/?texto=desechable.1795745531280&accion=MODIFICAR [200 OK, 2.42kB, 16ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Queda el restablecimiento
+  Pass  Ninguna contraseña en los eventos
+
+Sub-folder HU-M09-01 · CA04 · Accesos rechazados de la corrida -> 200
+  GET http://localhost:8000/api/v1/auditoria/?accion=ACCESO_RECHAZADO&usuario=supervisor.prueba [200 OK, 5.71kB, 12ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Con usuario y operación intentada
+
+Sub-folder HU-M09-03 · CA04 · Filtros sin resultados -> 200
+  GET http://localhost:8000/api/v1/auditoria/?texto=NO-EXISTE-0000 [200 OK, 421B, 14ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Mensaje literal
+
+Sub-folder HU-M09-02 · CA01 · Historial del ingreso para el Supervisor -> 200
+  GET http://localhost:8000/api/v1/ingresos/1/historial/ [200 OK, 5.3kB, 13ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Cronológico
+  Pass  Desde el reconocimiento hasta las reversiones
+  Pass  Sin acceso a la auditoría completa (CA05)
+  Pass  Solo eventos del ingreso (RS-M09-15)
+
+Sub-folder HU-M09-02 · CA04 · El mismo historial para el Administrativo -> 200
+  GET http://localhost:8000/api/v1/ingresos/1/historial/ [200 OK, 5.3kB, 12ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Sin acceso a la auditoría completa
+
+Sub-folder HU-M09-02 · CA05 · El Administrador sí la tiene -> 200
+  GET http://localhost:8000/api/v1/ingresos/1/historial/ [200 OK, 5.3kB, 12ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Ofrece la auditoría
+
+Sub-folder RN-M09-02 · Ningún evento se crea por la API -> 405
+  POST http://localhost:8000/api/v1/auditoria/ [405 Method Not Allowed, 415B, 9ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 405
+
+Sub-folder RN-M09-02 · Ningún evento se elimina por la API -> 405
+  DELETE http://localhost:8000/api/v1/auditoria/ [405 Method Not Allowed, 417B, 9ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 405
+
+Sub-folder F4 · La auditoría sin sesión -> 401
+  GET http://localhost:8000/api/v1/auditoria/ [401 Unauthorized, 460B, 2ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 401
+
+Folder F5 · M06 Trazabilidad
+Sub-folder Preparación · Datos de la corrida y minerales -> 200
+  GET http://localhost:8000/api/v1/catalogo/tipos-mineral/?codigo=MOB [200 OK, 480B, 10ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+
+Sub-folder Preparación · Tipo de mineral MOA -> 200
+  GET http://localhost:8000/api/v1/catalogo/tipos-mineral/?codigo=MOA [200 OK, 483B, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+
+Sub-folder Preparación · Borrador sin foto del ingreso A -> 200
+  POST http://localhost:8000/api/v1/ingresos/borradores/ [200 OK, 918B, 9ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+
+Sub-folder Preparación · Ingreso A registrado -> 201
+  POST http://localhost:8000/api/v1/ingresos/ [201 Created, 1.16kB, 19ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+
+Sub-folder Preparación · Borrador sin foto del ingreso B -> 200
+  POST http://localhost:8000/api/v1/ingresos/borradores/ [200 OK, 918B, 9ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+
+Sub-folder Preparación · Ingreso B registrado -> 201
+  POST http://localhost:8000/api/v1/ingresos/ [201 Created, 1.16kB, 19ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+
+Sub-folder Preparación · Borrador sin foto del ingreso C -> 200
+  POST http://localhost:8000/api/v1/ingresos/borradores/ [200 OK, 918B, 9ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+
+Sub-folder Preparación · Ingreso C registrado -> 201
+  POST http://localhost:8000/api/v1/ingresos/ [201 Created, 1.16kB, 20ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+
+Sub-folder Preparación · Borrador sin foto del ingreso D -> 200
+  POST http://localhost:8000/api/v1/ingresos/borradores/ [200 OK, 918B, 10ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+
+Sub-folder Preparación · Ingreso D registrado -> 201
+  POST http://localhost:8000/api/v1/ingresos/ [201 Created, 1.16kB, 19ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+
+Sub-folder Preparación · Borrador sin foto del ingreso E -> 200
+  POST http://localhost:8000/api/v1/ingresos/borradores/ [200 OK, 918B, 9ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+
+Sub-folder Preparación · Ingreso E registrado -> 201
+  POST http://localhost:8000/api/v1/ingresos/ [201 Created, 1.16kB, 19ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+
+Sub-folder Preparación · Borrador sin foto del ingreso F -> 200
+  POST http://localhost:8000/api/v1/ingresos/borradores/ [200 OK, 918B, 10ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+
+Sub-folder Preparación · Ingreso F registrado -> 201
+  POST http://localhost:8000/api/v1/ingresos/ [201 Created, 1.16kB, 20ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+
+Sub-folder Preparación · Borrador sin foto del ingreso G -> 200
+  POST http://localhost:8000/api/v1/ingresos/borradores/ [200 OK, 918B, 10ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+
+Sub-folder Preparación · Ingreso G registrado -> 201
+  POST http://localhost:8000/api/v1/ingresos/ [201 Created, 1.16kB, 20ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+
+Sub-folder Preparación · Borrador sin foto del ingreso H -> 200
+  POST http://localhost:8000/api/v1/ingresos/borradores/ [200 OK, 918B, 10ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+
+Sub-folder Preparación · Ingreso H registrado -> 201
+  POST http://localhost:8000/api/v1/ingresos/ [201 Created, 1.16kB, 19ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+
+Sub-folder HU-M06-01 · CA15 · El Supervisor no abre lotes -> 403
+  POST http://localhost:8000/api/v1/lotes/ [403 Forbidden, 418B, 10ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 403
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M06-01 · CA03 · Apertura futura -> 400
+  POST http://localhost:8000/api/v1/lotes/ [400 Bad Request, 444B, 10ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder RN-M06-09 · Rutas cerradas -> 200
+  GET http://localhost:8000/api/v1/rutas/ [200 OK, 720B, 9ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Tres rutas
+
+Sub-folder HU-M06-01 · CA01 · Abrir el lote 1 -> 201
+  POST http://localhost:8000/api/v1/lotes/ [201 Created, 958B, 25ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+  Pass  Mensaje literal
+
+Sub-folder HU-M06-01 · CA02 · Nombre repetido -> 400
+  POST http://localhost:8000/api/v1/lotes/ [400 Bad Request, 455B, 12ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M06-02 · CA05 · Etapa con el lote abierto -> 409
+  POST http://localhost:8000/api/v1/lotes/1/etapas/ [409 Conflict, 441B, 14ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 409
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M06-01 · CA11 · Iniciar sin ingresos -> 409
+  PATCH http://localhost:8000/api/v1/lotes/1/iniciar-recorrido/ [409 Conflict, 413B, 16ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 409
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M06-01 · CA14 · Sin selección -> 400
+  POST http://localhost:8000/api/v1/lotes/1/ingresos/ [400 Bad Request, 422B, 10ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M06-01 · CA04 · Asignar un ingreso -> 200
+  POST http://localhost:8000/api/v1/lotes/1/ingresos/ [200 OK, 1.1kB, 27ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Total del lote
+
+Sub-folder HU-M06-01 · CA10 · Iniciar el recorrido -> 200
+  PATCH http://localhost:8000/api/v1/lotes/1/iniciar-recorrido/ [200 OK, 1.28kB, 26ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Mensaje literal
+
+Sub-folder HU-M06-02 · CA03 · Zarandeo antes del secado -> 400
+  POST http://localhost:8000/api/v1/lotes/1/etapas/ [400 Bad Request, 426B, 15ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M06-02 · CA01 · Secado -> 201
+  POST http://localhost:8000/api/v1/lotes/1/etapas/ [201 Created, 1.59kB, 27ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+  Pass  Mensaje literal
+
+Sub-folder HU-M06-02 · CA04 · Secado repetido -> 409
+  POST http://localhost:8000/api/v1/lotes/1/etapas/ [409 Conflict, 442B, 16ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 409
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M06-02 · CA02 · Etapa sin elegir la ruta -> 400
+  POST http://localhost:8000/api/v1/lotes/1/etapas/ [400 Bad Request, 418B, 16ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M06-02 · CA01 · Zarandeo eligiendo la ruta -> 201
+  POST http://localhost:8000/api/v1/lotes/1/etapas/ [201 Created, 1.85kB, 30ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+
+Sub-folder HU-M06-01 · CA23 · Retirar el único ingreso -> 409
+  POST http://localhost:8000/api/v1/lotes/1/ingresos/4/retirar/ [409 Conflict, 451B, 17ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 409
+  Pass  Cuerpo uniforme
+
+Sub-folder HU-M06-02 · CA13 · Bigbags sin ensacado -> 400
+  POST http://localhost:8000/api/v1/lotes/1/bigbags/ [400 Bad Request, 427B, 15ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M06-02 · CA11 · Ensacado con bigbags -> 201
+  POST http://localhost:8000/api/v1/lotes/1/etapas/ [201 Created, 2.18kB, 30ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+  Pass  Peso estimado
+
+Sub-folder HU-M06-02 · CA12 · Más bigbags sin recalcular -> 400
+  POST http://localhost:8000/api/v1/lotes/1/bigbags/ [400 Bad Request, 463B, 19ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M06-05 · CA06 · Resumen sin pendientes -> 200
+  GET http://localhost:8000/api/v1/lotes/1/resumen/ [200 OK, 734B, 19ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Sin pendientes y con estimación
+
+Sub-folder HU-M06-05 · CA05 · El Administrativo no cierra -> 403
+  PATCH http://localhost:8000/api/v1/lotes/1/cerrar/ [403 Forbidden, 408B, 10ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 403
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M06-05 · CA03 · Cierre sin destino -> 400
+  PATCH http://localhost:8000/api/v1/lotes/1/cerrar/ [400 Bad Request, 412B, 17ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M06-05 · CA01 · Cierre con destino -> 200
+  PATCH http://localhost:8000/api/v1/lotes/1/cerrar/ [200 OK, 2.06kB, 28ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Mensaje literal
+
+Sub-folder HU-M06-05 · CA04 · Cerrar de nuevo -> 409
+  PATCH http://localhost:8000/api/v1/lotes/1/cerrar/ [409 Conflict, 398B, 16ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 409
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M06-02 · CA15 · Etapa en un lote cerrado -> 409
+  POST http://localhost:8000/api/v1/lotes/1/etapas/ [409 Conflict, 414B, 16ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 409
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M06-03 · CA08 · Trazabilidad con destino -> 200
+  GET http://localhost:8000/api/v1/ingresos/4/trazabilidad/ [200 OK, 1.22kB, 17ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Completo, con destino
+
+Sub-folder HU-M06-01 · CA01 · Abrir el lote 2 -> 201
+  POST http://localhost:8000/api/v1/lotes/ [201 Created, 958B, 22ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+  Pass  Mensaje literal
+
+Sub-folder HU-M06-01 · CA04 · Tres ingresos -> 200
+  POST http://localhost:8000/api/v1/lotes/2/ingresos/ [200 OK, 1.46kB, 26ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+
+Sub-folder Recorrido · Iniciar el lote 2 -> 200
+  PATCH http://localhost:8000/api/v1/lotes/2/iniciar-recorrido/ [200 OK, 1.64kB, 26ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+
+Sub-folder Recorrido · Secado del lote 2 -> 201
+  POST http://localhost:8000/api/v1/lotes/2/etapas/ [201 Created, 1.95kB, 29ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+
+Sub-folder HU-M06-01 · CA22 · Retiro tras el secado -> 200
+  POST http://localhost:8000/api/v1/lotes/2/ingresos/5/retirar/ [200 OK, 1.67kB, 29ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Mensaje literal
+
+Sub-folder Recorrido · Zarandeo del lote 2 -> 201
+  POST http://localhost:8000/api/v1/lotes/2/etapas/ [201 Created, 2.03kB, 29ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+
+Sub-folder HU-M06-01 · CA09 · Retiro tras el zarandeo -> 409
+  POST http://localhost:8000/api/v1/lotes/2/ingresos/6/retirar/ [409 Conflict, 451B, 18ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 409
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M06-01 · CA01 · Abrir el lote 3 -> 201
+  POST http://localhost:8000/api/v1/lotes/ [201 Created, 958B, 21ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+  Pass  Mensaje literal
+
+Sub-folder Composición · Un ingreso de MOA -> 200
+  POST http://localhost:8000/api/v1/lotes/3/ingresos/ [200 OK, 1.1kB, 27ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+
+Sub-folder HU-M06-01 · CA17 · Agregar otro mineral -> 200
+  POST http://localhost:8000/api/v1/lotes/3/minerales/ [200 OK, 1.29kB, 26ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Mensaje literal
+
+Sub-folder HU-M06-01 · CA18 · Agregarlo de nuevo -> 409
+  POST http://localhost:8000/api/v1/lotes/3/minerales/ [409 Conflict, 434B, 16ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 409
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder RN-M06-23 · Quitar el mineral sin ingresos -> 200
+  POST http://localhost:8000/api/v1/lotes/3/minerales/2/quitar/ [200 OK, 1.13kB, 29ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Mensaje literal
+
+Sub-folder HU-M06-01 · CA19 · Quitar un mineral con ingresos -> 409
+  POST http://localhost:8000/api/v1/lotes/3/minerales/1/quitar/ [409 Conflict, 456B, 16ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 409
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M06-01 · CA05 · Otro mineral se ofrece aparte -> 200
+  GET http://localhost:8000/api/v1/lotes/3/ingresos/ [200 OK, 1.58kB, 14ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  En «Agregar de otro tipo de mineral»
+
+Sub-folder HU-M06-01 · CA20 · Otro mineral sin autorización -> 400
+  POST http://localhost:8000/api/v1/lotes/3/ingresos/ [400 Bad Request, 469B, 17ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M06-01 · CA21 · Otro mineral con autorización -> 200
+  POST http://localhost:8000/api/v1/lotes/3/ingresos/ [200 OK, 1.47kB, 28ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Marcado Otro mineral
+
+Sub-folder HU-M06-01 · CA01 · Abrir el lote 4 -> 201
+  POST http://localhost:8000/api/v1/lotes/ [201 Created, 958B, 23ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+  Pass  Mensaje literal
+
+Sub-folder Composición · Ingreso del lote 4 -> 200
+  POST http://localhost:8000/api/v1/lotes/4/ingresos/ [200 OK, 1.1kB, 26ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+
+Sub-folder Recorrido · Iniciar el lote 4 -> 200
+  PATCH http://localhost:8000/api/v1/lotes/4/iniciar-recorrido/ [200 OK, 1.28kB, 25ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+
+Sub-folder Recorrido · Secado del lote 4 -> 201
+  POST http://localhost:8000/api/v1/lotes/4/etapas/ [201 Created, 1.59kB, 27ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+
+Sub-folder HU-M06-04 · CA04 · Fracciones que no suman -> 400
+  POST http://localhost:8000/api/v1/lotes/4/division/ [400 Bad Request, 436B, 17ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M06-04 · CA10 · El Supervisor no divide -> 403
+  POST http://localhost:8000/api/v1/lotes/4/division/ [403 Forbidden, 407B, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 403
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M06-04 · CA01 · División en 1/3 y 2/3 -> 201
+  POST http://localhost:8000/api/v1/lotes/4/division/ [201 Created, 1.87kB, 28ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+  Pass  Mensaje literal
+  Pass  Toneladas estimadas (CA08)
+
+Sub-folder HU-M06-01 · CA13 · Tardío después del secado -> 200
+  POST http://localhost:8000/api/v1/lotes/4/ingresos/ [200 OK, 2.16kB, 28ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+
+Sub-folder HU-M06-04 · CA09 · Reparto que no suma -> 400
+  POST http://localhost:8000/api/v1/lotes/4/ingresos/11/secado/ [400 Bad Request, 444B, 16ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M06-02 · CA14 · Secado propio del tardío -> 201
+  POST http://localhost:8000/api/v1/lotes/4/ingresos/11/secado/ [201 Created, 2.57kB, 30ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+  Pass  Mensaje literal
+
+Sub-folder Recorrido · Molienda de la parte Molino -> 201
+  POST http://localhost:8000/api/v1/lotes/4/etapas/ [201 Created, 2.87kB, 31ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+
+Sub-folder Recorrido · Ensacado de Molino -> 201
+  POST http://localhost:8000/api/v1/lotes/4/etapas/ [201 Created, 2.94kB, 31ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+
+Sub-folder Recorrido · Zarandeo de Zaranda -> 201
+  POST http://localhost:8000/api/v1/lotes/4/etapas/ [201 Created, 3.16kB, 33ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+
+Sub-folder Recorrido · Ensacado de Zaranda -> 201
+  POST http://localhost:8000/api/v1/lotes/4/etapas/ [201 Created, 3.27kB, 30ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+
+Sub-folder HU-M06-03 · CA06 · CP07: cuatro etapas de cuatro -> 200
+  GET http://localhost:8000/api/v1/ingresos/10/trazabilidad/ [200 OK, 1.37kB, 18ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Unión de las rutas de las partes
+
+Sub-folder HU-M06-05 · CA02 · Pendientes del tardío -> 409
+  PATCH http://localhost:8000/api/v1/lotes/4/cerrar/ [409 Conflict, 613B, 18ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 409
+  Pass  Cuerpo uniforme
+  Pass  Lista las porciones del tardío
+
+Sub-folder HU-M09-02 · CA03 · El historial del ingreso muestra su lote -> 200
+  GET http://localhost:8000/api/v1/ingresos/10/historial/ [200 OK, 6.67kB, 14ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Asignación, inicio, etapas y división
+
+Folder F6 · M07 Consulta
+Sub-folder Preparación · Datos de la corrida -> 200
+  GET http://localhost:8000/api/v1/catalogo/tipos-mineral/?codigo=MOA [200 OK, 483B, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+
+Sub-folder Preparación · Vehículo nuevo sin tara -> 201
+  POST http://localhost:8000/api/v1/catalogo/vehiculos/ [201 Created, 556B, 14ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+
+Sub-folder Preparación · Borrador sin foto a -> 200
+  POST http://localhost:8000/api/v1/ingresos/borradores/ [200 OK, 948B, 9ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+
+Sub-folder Preparación · Ingreso a -> 201
+  POST http://localhost:8000/api/v1/ingresos/ [201 Created, 1.2kB, 19ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+
+Sub-folder Preparación · Borrador sin foto b -> 200
+  POST http://localhost:8000/api/v1/ingresos/borradores/ [200 OK, 948B, 10ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+
+Sub-folder Preparación · Ingreso b -> 201
+  POST http://localhost:8000/api/v1/ingresos/ [201 Created, 1.23kB, 18ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+
+Sub-folder Preparación · Borrador sin foto c -> 200
+  POST http://localhost:8000/api/v1/ingresos/borradores/ [200 OK, 948B, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+
+Sub-folder Preparación · Ingreso c -> 201
+  POST http://localhost:8000/api/v1/ingresos/ [201 Created, 1.23kB, 20ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+
+Sub-folder Preparación · Anular el ingreso C -> 200
+  PATCH http://localhost:8000/api/v1/ingresos/14/anular/ [200 OK, 1.18kB, 65ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+
+Sub-folder HU-M07-01 · CA06 · Búsqueda sin criterios -> 400
+  GET http://localhost:8000/api/v1/consulta/ingresos/?placa=&fecha= [400 Bad Request, 427B, 10ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M07-01 · CA12 · Rango inverso -> 400
+  GET http://localhost:8000/api/v1/consulta/ingresos/?placa=V2K&fecha_desde=2026-12-31&fecha_hasta=2026-01-01 [400 Bad Request, 443B, 9ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M07-01 · CA02 y CA08 · Placa parcial con un ingreso En proceso -> 200
+  GET http://localhost:8000/api/v1/consulta/ingresos/?placa=SUJ-574&fecha=2026-11-25 [200 OK, 1.34kB, 16ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  El ingreso En proceso, sin neto
+
+Sub-folder HU-M07-01 · CA05 · El anulado aparece con su motivo -> 200
+  GET http://localhost:8000/api/v1/consulta/ingresos/?placa=SUJ-574&fecha=2026-11-25 [200 OK, 1.34kB, 16ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Anulado con motivo
+  Pass  Del más reciente al más antiguo (CA01)
+
+Sub-folder HU-M07-01 · CA04 · Sin resultados -> 200
+  GET http://localhost:8000/api/v1/consulta/ingresos/?placa=ZZZ999&fecha=2026-11-25 [200 OK, 598B, 13ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Mensaje literal
+
+Sub-folder HU-M07-02 · CA03 · El anulado no suma -> 200
+  GET http://localhost:8000/api/v1/consulta/ingresos/?q=ING-2026-00014 [200 OK, 931B, 14ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Cuenta, no suma
+
+Sub-folder HU-M07-02 · CA10 · Búsqueda por código -> 200
+  GET http://localhost:8000/api/v1/consulta/ingresos/?q=ING-2026-00012 [200 OK, 925B, 14ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Encuentra el ingreso y suma su neto
+  Pass  Sin respaldo, señalado en la lista (CA09)
+
+Sub-folder HU-M07-02 · CA11 · Listado sin resultados -> 200
+  GET http://localhost:8000/api/v1/consulta/ingresos/?q=NO-EXISTE-0000 [200 OK, 561B, 13ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Mensaje literal
+
+Sub-folder HU-M07-02 · CA04 a CA06 · Detalle completo -> 200
+  GET http://localhost:8000/api/v1/consulta/ingresos/12/ [200 OK, 3.61kB, 17ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Tres marcas distintas
+  Pass  Sin foto con su motivo (HU-M07-01 CA09)
+  Pass  Bloques presentes o ausentes, nunca omitidos
+  Pass  Espera en cancha (HU-M07-01 CA11)
+
+Sub-folder RN-M07-06 · El ticket sin sesión -> 401
+  GET http://localhost:8000/api/v1/consulta/ingresos/1/ticket/ [401 Unauthorized, 460B, 2ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 401
+
+Sub-folder HU-M07-01 · CA03 · El ticket con sesión -> 200
+  GET http://localhost:8000/api/v1/consulta/ingresos/1/ticket/ [200 OK, 77.87kB, 10ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Es una imagen
+
+Sub-folder HU-M07-02 · CA15 · El Supervisor no exporta -> 403
+  GET http://localhost:8000/api/v1/consulta/ingresos/exportar/?q=ING-2026-00012 [403 Forbidden, 412B, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 403
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M07-02 · CA14 · Nada que exportar -> 400
+  GET http://localhost:8000/api/v1/consulta/ingresos/exportar/?q=NO-EXISTE-0000 [400 Bad Request, 414B, 29ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M07-02 · CA13 · Exportar a CSV -> 200
+  GET http://localhost:8000/api/v1/consulta/ingresos/exportar/?fecha_desde=2026-11-25&fecha_hasta=2026-11-25 [200 OK, 1.84kB, 17ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  text/csv
+  Pass  Encabezado y punto y coma
+  Pass  Incluye el anulado con su estado (RN-M07-16)
+
+Sub-folder HU-M09-01 · CA06 · La exportación queda en auditoría -> 200
+  GET http://localhost:8000/api/v1/auditoria/?accion=EXPORTAR&usuario=administrativo.prueba [200 OK, 1.22kB, 16ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Con el criterio y el número
+
+Sub-folder HU-M07-02 · CA16 · Cabecera con los dígitos finales -> 200
+  GET http://localhost:8000/api/v1/consulta/cabecera/?q=ING-2026-00012 [200 OK, 376B, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Abre el detalle
+
+Sub-folder HU-M07-02 · CA17 · Cabecera sin código es placa -> 200
+  GET http://localhost:8000/api/v1/consulta/cabecera/?q=V2K [200 OK, 354B, 10ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Deriva a la placa
+
+Sub-folder HU-M07-03 · CA01 a CA04 · Calendario del día del pesaje -> 200
+  GET http://localhost:8000/api/v1/consulta/calendario/?anio=2026&mes=11&dia=25 [200 OK, 7.62kB, 13ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Marcas de En proceso y anulados
+  Pass  El día lista los ingresos de la corrida
+  Pass  Resumen del mes
+
+Sub-folder HU-M07-04 · CA11 · Inicio del Supervisor sin enlace a la consolidación -> 200
+  GET http://localhost:8000/api/v1/consulta/inicio/ [200 OK, 2.95kB, 21ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Cifra sin enlace
+  Pass  Siete días
+
+Sub-folder HU-M07-04 · CA01 · Inicio del Administrativo -> 200
+  GET http://localhost:8000/api/v1/consulta/inicio/ [200 OK, 2.97kB, 20ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Con enlace
+  Pass  Pendientes de destare con la placa nueva
+
+Sub-folder HU-M07-04 · CA06 y CA08 · Avisos del Supervisor -> 200
+  GET http://localhost:8000/api/v1/consulta/avisos/ [200 OK, 845B, 18ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Aviso de destare del ingreso B
+  Pass  Sin cierre ni ingresos sin lote
+
+Sub-folder HU-M07-04 · Avisos del Administrativo -> 200
+  GET http://localhost:8000/api/v1/consulta/avisos/ [200 OK, 989B, 20ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Ingresos sin lote
+
+Sub-folder Preparación · Destare del vehículo nuevo -> 201
+  POST http://localhost:8000/api/v1/ingresos/destares/ [201 Created, 578B, 16ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 201
+
+Sub-folder HU-M07-04 · CA10 · El aviso desaparece con el destare -> 200
+  GET http://localhost:8000/api/v1/consulta/avisos/ [200 OK, 689B, 18ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Ya no avisa el ingreso B
+
+Sub-folder F6 · La consulta sin sesión -> 401
+  GET http://localhost:8000/api/v1/consulta/ingresos/ [401 Unauthorized, 460B, 2ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 401
+
+Folder F7 · M08 Consolidacion
+Sub-folder Preparación · Periodos de la corrida -> 200
+  GET http://localhost:8000/api/v1/consulta/inicio/ [200 OK, 2.96kB, 21ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+
+Sub-folder HU-M08-01 · CA06 · El Supervisor no consolida -> 403
+  GET http://localhost:8000/api/v1/consolidacion/mensual/?anio=2026&mes=11 [403 Forbidden, 412B, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 403
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M08-01 · CA04 · Periodo futuro -> 400
+  GET http://localhost:8000/api/v1/consolidacion/mensual/?anio=2026&mes=12 [400 Bad Request, 427B, 9ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M08-01 · CA03 · Mes sin ingresos -> 200
+  GET http://localhost:8000/api/v1/consolidacion/mensual/?anio=2001&mes=1 [200 OK, 580B, 13ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Mensaje literal
+  Pass  Sin filas, sin error
+
+Sub-folder HU-M08-01 · CA01 y CA07 · Consolidado del mes de los ingresos de la corrida -> 200
+  GET http://localhost:8000/api/v1/consolidacion/mensual/?anio=2026&mes=11 [200 OK, 815B, 12ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Por tipo de mineral, con participación
+  Pass  La suma por tipo es el total (RNF-M08-03)
+  Pass  Anulados excluidos informados (CA02)
+
+Sub-folder RNF-M07-12 · El calendario del mes coincide con el consolidado -> 200
+  GET http://localhost:8000/api/v1/consulta/calendario/?anio=2026&mes=11 [200 OK, 3.41kB, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Mismo total exacto
+
+Sub-folder HU-M08-01 · CA09 · El mes en curso al corte de hoy -> 200
+  GET http://localhost:8000/api/v1/consolidacion/mensual/?anio=2026&mes=11 [200 OK, 815B, 12ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Indica el corte
+
+Sub-folder HU-M08-02 · CA04 · El Supervisor no exporta -> 403
+  GET http://localhost:8000/api/v1/consolidacion/mensual/exportar/?anio=2026&mes=11 [403 Forbidden, 412B, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 403
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M08-02 · CA02 · Exportar un mes sin ingresos -> 400
+  GET http://localhost:8000/api/v1/consolidacion/mensual/exportar/?anio=2001&mes=1 [400 Bad Request, 438B, 11ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 400
+  Pass  Cuerpo uniforme
+  Pass  Mensaje literal
+
+Sub-folder HU-M08-02 · CA01 · Exportar a XLSX -> 200
+  GET http://localhost:8000/api/v1/consolidacion/mensual/exportar/?anio=2026&mes=11 [200 OK, 5.74kB, 20ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Hoja de cálculo
+  Pass  Nombre del archivo con el periodo
+
+Sub-folder HU-M08-02 · CA05 · La exportación queda en auditoría -> 200
+  GET http://localhost:8000/api/v1/auditoria/?accion=EXPORTAR&usuario=administrativo.prueba&texto=CONSOLIDADO_MENSUAL [200 OK, 1.13kB, 15ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 200
+  Pass  Con el periodo exportado
+
+Sub-folder F7 · Consolidado sin sesión -> 401
+  GET http://localhost:8000/api/v1/consolidacion/mensual/ [401 Unauthorized, 460B, 3ms]
+  Pass  Responde dentro del umbral
+  Pass  HTTP 401
+
+-------------------------------------------------------------------
+|                         |          executed |            failed |
+--------------------------+-------------------+--------------------
+|              iterations |                 1 |                 0 |
+--------------------------+-------------------+--------------------
+|                requests |               265 |                 0 |
+--------------------------+-------------------+--------------------
+|            test-scripts |               522 |                 0 |
+--------------------------+-------------------+--------------------
+|      prerequest-scripts |                17 |                 0 |
+--------------------------+-------------------+--------------------
+|              assertions |               858 |                 1 |
+-------------------------------------------------------------------
+| total run duration: 39s                                         |
+-------------------------------------------------------------------
+| total data received: 475.89kB (approx)                          |
+-------------------------------------------------------------------
+| average response time: 65ms [min: 2ms, max: 11.5s, s.d.: 708ms] |
+-------------------------------------------------------------------
+
+[31m  # [39m[31m failure        [39m[31m detail                                                                                                                    [39m
+[90m    [39m[90m                [39m[90m                                                                                                                           [39m
+ 1.  AssertionError  Responde dentro del umbral                                                                                                
+                     expected 11567 to be below 2000                                                                                           
+                     at assertion:0 in test-script                                                                                             
+                     inside "F3 · M03 M04 M05 Registro reconocimiento y validacion / HU-M04-01 · CA01 · Borrador con el ticket legible -> 200" 

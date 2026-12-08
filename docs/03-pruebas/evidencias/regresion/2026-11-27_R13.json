@@ -1,0 +1,48 @@
+{
+ "caso": "R13",
+ "titulo": "Exportación del listado por el Administrativo y rechazo al Supervisor de planta",
+ "estado": "Aprobado",
+ "parcial": null,
+ "resultado_obtenido": [
+  "Exportación del 25/11 al 26/11/2026: 1577 bytes (text/csv) al Administrativo; 403 al Supervisor"
+ ],
+ "verificaciones": [
+  {
+   "descripcion": "El Administrativo exporta el listado filtrado",
+   "cumple": true,
+   "detalle": "(200, 'text/csv; charset=utf-8')"
+  },
+  {
+   "descripcion": "El Supervisor de planta recibe 403",
+   "cumple": true,
+   "detalle": "403"
+  }
+ ],
+ "error": null,
+ "peticiones": [
+  {
+   "metodo": "GET",
+   "ruta": "/consulta/ingresos/exportar/?fecha_desde=2026-11-25&fecha_hasta=2026-11-26",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 54,
+   "tipo": "text/csv; charset=utf-8",
+   "json": null,
+   "bytes": 1577
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/consulta/ingresos/exportar/?fecha_desde=2026-11-25&fecha_hasta=2026-11-26",
+   "rol": "SUPERVISOR",
+   "codigo": 403,
+   "ms": 33,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81
+  }
+ ]
+}
