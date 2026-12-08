@@ -1,0 +1,1349 @@
+{
+ "caso": "CP12",
+ "titulo": "Cierre del lote con su destino (historia de RF07)",
+ "estado": "Aprobado",
+ "parcial": null,
+ "resultado_obtenido": [
+  "LOT-2026-00001: rechazos con sus mensajes literales; cerrado con destino venta; etapa posterior rechazada; cierre en auditoría"
+ ],
+ "verificaciones": [
+  {
+   "descripcion": "(a) Administrativo: «Acción no autorizada»",
+   "cumple": true,
+   "detalle": "Acción no autorizada"
+  },
+  {
+   "descripcion": "(b) Lote con etapas pendientes: «Todavía no se puede cerrar el lote. Pendiente: …»",
+   "cumple": true,
+   "detalle": "(409, 'PENDIENTES | Todavía no se puede cerrar el lote. Pendiente: Lote C CP10: definir la ruta | Lote C CP10: definir la ruta')"
+  },
+  {
+   "descripcion": "(c) Sin destino: «Debe indicar el destino del lote»",
+   "cumple": true,
+   "detalle": "(400, 'SIN_DESTINO | Debe indicar el destino del lote')"
+  },
+  {
+   "descripcion": "(c) Con destino venta: lote Cerrado con destino, fecha y responsable",
+   "cumple": true,
+   "detalle": "(200, 'CERRADO', 'VENTA', '2026-11-26T21:38:46.754218-05:00', None)"
+  },
+  {
+   "descripcion": "(d) Etapa en lote cerrado: «El lote {codigo} ya fue cerrado»",
+   "cumple": true,
+   "detalle": "(409, 'LOTE_CERRADO | El lote LOT-2026-00001 ya fue cerrado')"
+  },
+  {
+   "descripcion": "Evento de cierre en auditoría con el destino",
+   "cumple": true,
+   "detalle": "[{\"id\": 85, \"fecha_hora\": \"2026-11-26T21:38:46.755329-05:00\", \"accion\": \"MODIFICAR\", \"accion_texto\": \"Modificar\", \"operacion\": \"CERRAR\", \"entidad\": \"Lote\", \"id_entidad\": 1, \"referencia\": null, \"usuario\": \"admin.prueba\", \"cambios\": [{\"campo\": \"estado\", \"anterior\": \"EN_RECORRIDO\", \"nuevo\": \"CERRADO\"},"
+  }
+ ],
+ "error": null,
+ "peticiones": [
+  {
+   "metodo": "PATCH",
+   "ruta": "/lotes/1/cerrar/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 403,
+   "ms": 12,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "ACCION_NO_AUTORIZADA",
+    "mensaje": "Acción no autorizada",
+    "detalles": {}
+   },
+   "bytes": 81,
+   "enviado": {
+    "destino": "VENTA"
+   }
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/lotes/3/cerrar/",
+   "rol": "ADMINISTRADOR",
+   "codigo": 409,
+   "ms": 18,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "PENDIENTES",
+    "mensaje": "Todavía no se puede cerrar el lote. Pendiente: Lote C CP10: definir la ruta",
+    "detalles": {
+     "pendientes": [
+      "Lote C CP10: definir la ruta"
+     ]
+    }
+   },
+   "bytes": 171,
+   "enviado": {
+    "destino": "VENTA"
+   }
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/lotes/1/cerrar/",
+   "rol": "ADMINISTRADOR",
+   "codigo": 400,
+   "ms": 27,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "SIN_DESTINO",
+    "mensaje": "Debe indicar el destino del lote",
+    "detalles": {}
+   },
+   "bytes": 83,
+   "enviado": {}
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/lotes/1/cerrar/",
+   "rol": "ADMINISTRADOR",
+   "codigo": 200,
+   "ms": 31,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Lote Lote A CP07 cerrado con destino venta",
+    "id": 1,
+    "codigo": "LOT-2026-00001",
+    "nombre": "Lote A CP07",
+    "estado": "CERRADO",
+    "fecha_apertura": "2026-11-26",
+    "fecha_inicio_recorrido": "2026-11-26T21:38:44.132778-05:00",
+    "ruta": "ZARANDEO_ENSACADO",
+    "destino": "VENTA",
+    "destino_texto": "Venta",
+    "observacion_cierre": "",
+    "fecha_cierre": "2026-11-26T21:38:46.754218-05:00",
+    "usuario_cierre": "admin.prueba",
+    "composicion": [
+     {
+      "tipo_mineral": {
+       "id": 1,
+       "codigo": "MOA",
+       "nombre": "Mineral óxido Pingüino"
+      },
+      "otro_mineral": false,
+      "autorizacion": null,
+      "ingresos": [
+       {
+        "id": 21,
+        "codigo": "ING-2026-00021",
+        "fecha_hora_pesaje": "2026-11-24T18:10:00Z",
+        "peso_neto_tn": "13.50",
+        "estado": "REGISTRADO",
+        "tardio": false,
+        "secado_propio": false,
+        "otro_mineral": false
+       }
+      ],
+      "cantidad": 1,
+      "toneladas": "13.50"
+     }
+    ],
+    "total": {
+     "ingresos": 1,
+     "toneladas": "13.50"
+    },
+    "partes": [],
+    "recorrido": [
+     {
+      "id": 1,
+      "etapa": "SECADO",
+      "etapa_texto": "Secado",
+      "carga": "Lote A CP07",
+      "parte": null,
+      "ingreso_tardio": null,
+      "fecha_hora": "2026-11-27T02:38:44.171902Z",
+      "usuario": "supervisor.prueba",
+      "horas_molienda": null,
+      "observacion": ""
+     },
+     {
+      "id": 2,
+      "etapa": "ZARANDEO",
+      "etapa_texto": "Zarandeo",
+      "carga": "Lote A CP07",
+      "parte": null,
+      "ingreso_tardio": null,
+      "fecha_hora": "2026-11-27T02:38:44.203674Z",
+      "usuario": "supervisor.prueba",
+      "horas_molienda": null,
+      "observacion": ""
+     },
+     {
+      "id": 3,
+      "etapa": "ENSACADO",
+      "etapa_texto": "Ensacado",
+      "carga": "Lote A CP07",
+      "parte": null,
+      "ingreso_tardio": null,
+      "fecha_hora": "2026-11-27T02:38:44.249783Z",
+      "usuario": "supervisor.prueba",
+      "horas_molienda": null,
+      "observacion": ""
+     }
+    ],
+    "bigbags": [
+     {
+      "id": 1,
+      "parte": null,
+      "cantidad": 2,
+      "peso_aproximado_tn": "6.75",
+      "recalculado": false,
+      "es_estimacion": true,
+      "fecha_hora": "2026-11-27T02:38:44.251918Z"
+     }
+    ],
+    "siguientes": [],
+    "pendientes": []
+   },
+   "bytes": 1680,
+   "enviado": {
+    "destino": "VENTA"
+   }
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/lotes/1/",
+   "rol": "ADMINISTRADOR",
+   "codigo": 200,
+   "ms": 36,
+   "tipo": "application/json",
+   "json": {
+    "id": 1,
+    "codigo": "LOT-2026-00001",
+    "nombre": "Lote A CP07",
+    "estado": "CERRADO",
+    "fecha_apertura": "2026-11-26",
+    "fecha_inicio_recorrido": "2026-11-26T21:38:44.132778-05:00",
+    "ruta": "ZARANDEO_ENSACADO",
+    "destino": "VENTA",
+    "destino_texto": "Venta",
+    "observacion_cierre": "",
+    "fecha_cierre": "2026-11-26T21:38:46.754218-05:00",
+    "usuario_cierre": "admin.prueba",
+    "composicion": [
+     {
+      "tipo_mineral": {
+       "id": 1,
+       "codigo": "MOA",
+       "nombre": "Mineral óxido Pingüino"
+      },
+      "otro_mineral": false,
+      "autorizacion": null,
+      "ingresos": [
+       {
+        "id": 21,
+        "codigo": "ING-2026-00021",
+        "fecha_hora_pesaje": "2026-11-24T18:10:00Z",
+        "peso_neto_tn": "13.50",
+        "estado": "REGISTRADO",
+        "tardio": false,
+        "secado_propio": false,
+        "otro_mineral": false
+       }
+      ],
+      "cantidad": 1,
+      "toneladas": "13.50"
+     }
+    ],
+    "total": {
+     "ingresos": 1,
+     "toneladas": "13.50"
+    },
+    "partes": [],
+    "recorrido": [
+     {
+      "id": 1,
+      "etapa": "SECADO",
+      "etapa_texto": "Secado",
+      "carga": "Lote A CP07",
+      "parte": null,
+      "ingreso_tardio": null,
+      "fecha_hora": "2026-11-27T02:38:44.171902Z",
+      "usuario": "supervisor.prueba",
+      "horas_molienda": null,
+      "observacion": ""
+     },
+     {
+      "id": 2,
+      "etapa": "ZARANDEO",
+      "etapa_texto": "Zarandeo",
+      "carga": "Lote A CP07",
+      "parte": null,
+      "ingreso_tardio": null,
+      "fecha_hora": "2026-11-27T02:38:44.203674Z",
+      "usuario": "supervisor.prueba",
+      "horas_molienda": null,
+      "observacion": ""
+     },
+     {
+      "id": 3,
+      "etapa": "ENSACADO",
+      "etapa_texto": "Ensacado",
+      "carga": "Lote A CP07",
+      "parte": null,
+      "ingreso_tardio": null,
+      "fecha_hora": "2026-11-27T02:38:44.249783Z",
+      "usuario": "supervisor.prueba",
+      "horas_molienda": null,
+      "observacion": ""
+     }
+    ],
+    "bigbags": [
+     {
+      "id": 1,
+      "parte": null,
+      "cantidad": 2,
+      "peso_aproximado_tn": "6.75",
+      "recalculado": false,
+      "es_estimacion": true,
+      "fecha_hora": "2026-11-27T02:38:44.251918Z"
+     }
+    ],
+    "siguientes": [],
+    "pendientes": []
+   },
+   "bytes": 1625
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/lotes/1/etapas/",
+   "rol": "SUPERVISOR",
+   "codigo": 409,
+   "ms": 18,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "LOTE_CERRADO",
+    "mensaje": "El lote LOT-2026-00001 ya fue cerrado",
+    "detalles": {}
+   },
+   "bytes": 89,
+   "enviado": {
+    "etapa": "ENSACADO"
+   }
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/auditoria/?texto=Lote&page_size=100",
+   "rol": "ADMINISTRADOR",
+   "codigo": 200,
+   "ms": 19,
+   "tipo": "application/json",
+   "json": {
+    "count": 22,
+    "next": null,
+    "previous": null,
+    "results": [
+     {
+      "id": 85,
+      "fecha_hora": "2026-11-26T21:38:46.755329-05:00",
+      "accion": "MODIFICAR",
+      "accion_texto": "Modificar",
+      "operacion": "CERRAR",
+      "entidad": "Lote",
+      "id_entidad": 1,
+      "referencia": null,
+      "usuario": "admin.prueba",
+      "cambios": [
+       {
+        "campo": "estado",
+        "anterior": "EN_RECORRIDO",
+        "nuevo": "CERRADO"
+       },
+       {
+        "campo": "destino",
+        "anterior": null,
+        "nuevo": "VENTA"
+       },
+       {
+        "campo": "resumen",
+        "anterior": null,
+        "nuevo": {
+         "partes": [
+          {
+           "ruta": "ZARANDEO_ENSACADO",
+           "nombre": "Lote A CP07",
+           "fraccion": "1",
+           "horas_molienda": null,
+           "toneladas_por_hora": null,
+           "toneladas_aproximadas": "13.50"
+          }
+         ],
+         "bigbags": 2,
+         "diferencia_tn": "0.00",
+         "es_estimacion": true,
+         "horas_desde_inicio": 0.0,
+         "horas_desde_apertura": 21.6,
+         "toneladas_registradas": "13.50",
+         "ensacado_aproximado_tn": "13.50"
+        }
+       }
+      ],
+      "valores_anteriores": {
+       "estado": "EN_RECORRIDO"
+      },
+      "valores_nuevos": {
+       "estado": "CERRADO",
+       "destino": "VENTA",
+       "resumen": {
+        "partes": [
+         {
+          "ruta": "ZARANDEO_ENSACADO",
+          "nombre": "Lote A CP07",
+          "fraccion": "1",
+          "horas_molienda": null,
+          "toneladas_por_hora": null,
+          "toneladas_aproximadas": "13.50"
+         }
+        ],
+        "bigbags": 2,
+        "diferencia_tn": "0.00",
+        "es_estimacion": true,
+        "horas_desde_inicio": 0.0,
+        "horas_desde_apertura": 21.6,
+        "toneladas_registradas": "13.50",
+        "ensacado_aproximado_tn": "13.50"
+       },
+       "operacion": "CERRAR"
+      },
+      "motivo": "",
+      "direccion_ip": null,
+      "ingresos_relacionados": [
+       21
+      ]
+     },
+     {
+      "id": 84,
+      "fecha_hora": "2026-11-26T21:38:46.688807-05:00",
+      "accion": "ACCESO_RECHAZADO",
+      "accion_texto": "Acceso rechazado",
+      "operacion": null,
+      "entidad": "Autorizacion",
+      "id_entidad": null,
+      "referencia": null,
+      "usuario": "administrativo.prueba",
+      "cambios": [
+       {
+        "campo": "ruta",
+        "anterior": null,
+        "nuevo": "/api/v1/lotes/1/cerrar/"
+       },
+       {
+        "campo": "metodo",
+        "anterior": null,
+        "nuevo": "PATCH"
+       }
+      ],
+      "valores_anteriores": null,
+      "valores_nuevos": {
+       "ruta": "/api/v1/lotes/1/cerrar/",
+       "metodo": "PATCH"
+      },
+      "motivo": "",
+      "direccion_ip": "172.20.0.1",
+      "ingresos_relacionados": []
+     },
+     {
+      "id": 82,
+      "fecha_hora": "2026-11-26T21:38:46.558603-05:00",
+      "accion": "MODIFICAR",
+      "accion_texto": "Modificar",
+      "operacion": "ETAPA",
+      "entidad": "Lote",
+      "id_entidad": 3,
+      "referencia": null,
+      "usuario": "supervisor.prueba",
+      "cambios": [
+       {
+        "campo": "carga",
+        "anterior": null,
+        "nuevo": "Lote C CP10"
+       },
+       {
+        "campo": "etapa",
+        "anterior": null,
+        "nuevo": "SECADO"
+       },
+       {
+        "campo": "fecha_hora",
+        "anterior": null,
+        "nuevo": "2026-11-27T02:38:46.557099+00:00"
+       }
+      ],
+      "valores_anteriores": null,
+      "valores_nuevos": {
+       "carga": "Lote C CP10",
+       "etapa": "SECADO",
+       "operacion": "ETAPA",
+       "fecha_hora": "2026-11-27T02:38:46.557099+00:00"
+      },
+      "motivo": "",
+      "direccion_ip": null,
+      "ingresos_relacionados": [
+       27
+      ]
+     },
+     {
+      "id": 81,
+      "fecha_hora": "2026-11-26T21:38:46.532295-05:00",
+      "accion": "MODIFICAR",
+      "accion_texto": "Modificar",
+      "operacion": "INICIAR_RECORRIDO",
+      "entidad": "Lote",
+      "id_entidad": 3,
+      "referencia": null,
+      "usuario": "administrativo.prueba",
+      "cambios": [
+       {
+        "campo": "estado",
+        "anterior": "ABIERTO",
+        "nuevo": "EN_RECORRIDO"
+       },
+       {
+        "campo": "fecha_inicio_recorrido",
+        "anterior": null,
+        "nuevo": "2026-11-27T02:38:46.531390+00:00"
+       }
+      ],
+      "valores_anteriores": {
+       "estado": "ABIERTO"
+      },
+      "valores_nuevos": {
+       "estado": "EN_RECORRIDO",
+       "operacion": "INICIAR_RECORRIDO",
+       "fecha_inicio_recorrido": "2026-11-27T02:38:46.531390+00:00"
+      },
+      "motivo": "",
+      "direccion_ip": null,
+      "ingresos_relacionados": [
+       27
+      ]
+     },
+     {
+      "id": 80,
+      "fecha_hora": "2026-11-26T21:38:46.506123-05:00",
+      "accion": "MODIFICAR",
+      "accion_texto": "Modificar",
+      "operacion": "ASIGNAR",
+      "entidad": "Lote",
+      "id_entidad": 3,
+      "referencia": null,
+      "usuario": "administrativo.prueba",
+      "cambios": [
+       {
+        "campo": "tardios",
+        "anterior": null,
+        "nuevo": false
+       },
+       {
+        "campo": "ingresos",
+        "anterior": null,
+        "nuevo": [
+         "ING-2026-00027"
+        ]
+       },
+       {
+        "campo": "otro_mineral",
+        "anterior": null,
+        "nuevo": []
+       }
+      ],
+      "valores_anteriores": null,
+      "valores_nuevos": {
+       "tardios": false,
+       "ingresos": [
+        "ING-2026-00027"
+       ],
+       "operacion": "ASIGNAR",
+       "otro_mineral": []
+      },
+      "motivo": "",
+      "direccion_ip": null,
+      "ingresos_relacionados": [
+       27
+      ]
+     },
+     {
+      "id": 78,
+      "fecha_hora": "2026-11-26T21:38:46.405715-05:00",
+      "accion": "CREAR",
+      "accion_texto": "Crear",
+      "operacion": "ABRIR",
+      "entidad": "Lote",
+      "id_entidad": 3,
+      "referencia": null,
+      "usuario": "administrativo.prueba",
+      "cambios": [
+       {
+        "campo": "codigo",
+        "anterior": null,
+        "nuevo": "LOT-2026-00003"
+       },
+       {
+        "campo": "nombre",
+        "anterior": null,
+        "nuevo": "Lote C CP10"
+       },
+       {
+        "campo": "tipo_mineral",
+        "anterior": null,
+        "nuevo": "MOA"
+       },
+       {
+        "campo": "fecha_apertura",
+        "anterior": null,
+        "nuevo": "2026-11-26"
+       }
+      ],
+      "valores_anteriores": null,
+      "valores_nuevos": {
+       "codigo": "LOT-2026-00003",
+       "nombre": "Lote C CP10",
+       "operacion": "ABRIR",
+       "tipo_mineral": "MOA",
+       "fecha_apertura": "2026-11-26"
+      },
+      "motivo": "",
+      "direccion_ip": null,
+      "ingresos_relacionados": []
+     },
+     {
+      "id": 71,
+      "fecha_hora": "2026-11-26T21:38:46.107432-05:00",
+      "accion": "ACCESO_RECHAZADO",
+      "accion_texto": "Acceso rechazado",
+      "operacion": null,
+      "entidad": "Autorizacion",
+      "id_entidad": null,
+      "referencia": null,
+      "usuario": "administrativo.prueba",
+      "cambios": [
+       {
+        "campo": "ruta",
+        "anterior": null,
+        "nuevo": "/api/v1/lotes/1/cerrar/"
+       },
+       {
+        "campo": "metodo",
+        "anterior": null,
+        "nuevo": "PATCH"
+       }
+      ],
+      "valores_anteriores": null,
+      "valores_nuevos": {
+       "ruta": "/api/v1/lotes/1/cerrar/",
+       "metodo": "PATCH"
+      },
+      "motivo": "",
+      "direccion_ip": "172.20.0.1",
+      "ingresos_relacionados": []
+     },
+     {
+      "id": 60,
+      "fecha_hora": "2026-11-26T21:38:44.702845-05:00",
+      "accion": "MODIFICAR",
+      "accion_texto": "Modificar",
+      "operacion": "ETAPA",
+      "entidad": "Lote",
+      "id_entidad": 2,
+      "referencia": null,
+      "usuario": "supervisor.prueba",
+      "cambios": [
+       {
+        "campo": "carga",
+        "anterior": null,
+        "nuevo": "Zaranda"
+       },
+       {
+        "campo": "etapa",
+        "anterior": null,
+        "nuevo": "ENSACADO"
+       },
+       {
+        "campo": "fecha_hora",
+        "anterior": null,
+        "nuevo": "2026-11-27T02:38:44.700980+00:00"
+       }
+      ],
+      "valores_anteriores": null,
+      "valores_nuevos": {
+       "carga": "Zaranda",
+       "etapa": "ENSACADO",
+       "operacion": "ETAPA",
+       "fecha_hora": "2026-11-27T02:38:44.700980+00:00"
+      },
+      "motivo": "",
+      "direccion_ip": null,
+      "ingresos_relacionados": [
+       23,
+       22
+      ]
+     },
+     {
+      "id": 59,
+      "fecha_hora": "2026-11-26T21:38:44.670578-05:00",
+      "accion": "MODIFICAR",
+      "accion_texto": "Modificar",
+      "operacion": "ETAPA",
+      "entidad": "Lote",
+      "id_entidad": 2,
+      "referencia": null,
+      "usuario": "supervisor.prueba",
+      "cambios": [
+       {
+        "campo": "carga",
+        "anterior": null,
+        "nuevo": "Zaranda"
+       },
+       {
+        "campo": "etapa",
+        "anterior": null,
+        "nuevo": "ZARANDEO"
+       },
+       {
+        "campo": "fecha_hora",
+        "anterior": null,
+        "nuevo": "2026-11-27T02:38:44.669161+00:00"
+       }
+      ],
+      "valores_anteriores": null,
+      "valores_nuevos": {
+       "carga": "Zaranda",
+       "etapa": "ZARANDEO",
+       "operacion": "ETAPA",
+       "fecha_hora": "2026-11-27T02:38:44.669161+00:00"
+      },
+      "motivo": "",
+      "direccion_ip": null,
+      "ingresos_relacionados": [
+       23,
+       22
+      ]
+     },
+     {
+      "id": 58,
+      "fecha_hora": "2026-11-26T21:38:44.640211-05:00",
+      "accion": "MODIFICAR",
+      "accion_texto": "Modificar",
+      "operacion": "ETAPA",
+      "entidad": "Lote",
+      "id_entidad": 2,
+      "referencia": null,
+      "usuario": "supervisor.prueba",
+      "cambios": [
+       {
+        "campo": "carga",
+        "anterior": null,
+        "nuevo": "Molino"
+       },
+       {
+        "campo": "etapa",
+        "anterior": null,
+        "nuevo": "ENSACADO"
+       },
+       {
+        "campo": "fecha_hora",
+        "anterior": null,
+        "nuevo": "2026-11-27T02:38:44.638739+00:00"
+       }
+      ],
+      "valores_anteriores": null,
+      "valores_nuevos": {
+       "carga": "Molino",
+       "etapa": "ENSACADO",
+       "operacion": "ETAPA",
+       "fecha_hora": "2026-11-27T02:38:44.638739+00:00"
+      },
+      "motivo": "",
+      "direccion_ip": null,
+      "ingresos_relacionados": [
+       23,
+       22
+      ]
+     },
+     {
+      "id": 57,
+      "fecha_hora": "2026-11-26T21:38:44.610156-05:00",
+      "accion": "MODIFICAR",
+      "accion_texto": "Modificar",
+      "operacion": "ETAPA",
+      "entidad": "Lote",
+      "id_entidad": 2,
+      "referencia": null,
+      "usuario": "supervisor.prueba",
+      "cambios": [
+       {
+        "campo": "carga",
+        "anterior": null,
+        "nuevo": "Molino"
+       },
+       {
+        "campo": "etapa",
+        "anterior": null,
+        "nuevo": "MOLIENDA"
+       },
+       {
+        "campo": "fecha_hora",
+        "anterior": null,
+        "nuevo": "2026-11-27T02:38:44.607965+00:00"
+       },
+       {
+        "campo": "horas_molienda",
+        "anterior": null,
+        "nuevo": "2.50"
+       }
+      ],
+      "valores_anteriores": null,
+      "valores_nuevos": {
+       "carga": "Molino",
+       "etapa": "MOLIENDA",
+       "operacion": "ETAPA",
+       "fecha_hora": "2026-11-27T02:38:44.607965+00:00",
+       "horas_molienda": "2.50"
+      },
+      "motivo": "",
+      "direccion_ip": null,
+      "ingresos_relacionados": [
+       23,
+       22
+      ]
+     },
+     {
+      "id": 56,
+      "fecha_hora": "2026-11-26T21:38:44.562724-05:00",
+      "accion": "MODIFICAR",
+      "accion_texto": "Modificar",
+      "operacion": "DIVIDIR",
+      "entidad": "Lote",
+      "id_entidad": 2,
+      "referencia": null,
+      "usuario": "administrativo.prueba",
+      "cambios": [
+       {
+        "campo": "partes",
+        "anterior": null,
+        "nuevo": [
+         {
+          "ruta": "MOLIENDA_ENSACADO",
+          "nombre": "Molino",
+          "fraccion": "1/3"
+         },
+         {
+          "ruta": "ZARANDEO_ENSACADO",
+          "nombre": "Zaranda",
+          "fraccion": "2/3"
+         }
+        ]
+       }
+      ],
+      "valores_anteriores": null,
+      "valores_nuevos": {
+       "partes": [
+        {
+         "ruta": "MOLIENDA_ENSACADO",
+         "nombre": "Molino",
+         "fraccion": "1/3"
+        },
+        {
+         "ruta": "ZARANDEO_ENSACADO",
+         "nombre": "Zaranda",
+         "fraccion": "2/3"
+        }
+       ],
+       "operacion": "DIVIDIR"
+      },
+      "motivo": "",
+      "direccion_ip": null,
+      "ingresos_relacionados": [
+       23,
+       22
+      ]
+     },
+     {
+      "id": 55,
+      "fecha_hora": "2026-11-26T21:38:44.512424-05:00",
+      "accion": "MODIFICAR",
+      "accion_texto": "Modificar",
+      "operacion": "ETAPA",
+      "entidad": "Lote",
+      "id_entidad": 2,
+      "referencia": null,
+      "usuario": "supervisor.prueba",
+      "cambios": [
+       {
+        "campo": "carga",
+        "anterior": null,
+        "nuevo": "Lote B CP07"
+       },
+       {
+        "campo": "etapa",
+        "anterior": null,
+        "nuevo": "SECADO"
+       },
+       {
+        "campo": "fecha_hora",
+        "anterior": null,
+        "nuevo": "2026-11-27T02:38:44.510896+00:00"
+       }
+      ],
+      "valores_anteriores": null,
+      "valores_nuevos": {
+       "carga": "Lote B CP07",
+       "etapa": "SECADO",
+       "operacion": "ETAPA",
+       "fecha_hora": "2026-11-27T02:38:44.510896+00:00"
+      },
+      "motivo": "",
+      "direccion_ip": null,
+      "ingresos_relacionados": [
+       23,
+       22
+      ]
+     },
+     {
+      "id": 54,
+      "fecha_hora": "2026-11-26T21:38:44.483887-05:00",
+      "accion": "MODIFICAR",
+      "accion_texto": "Modificar",
+      "operacion": "INICIAR_RECORRIDO",
+      "entidad": "Lote",
+      "id_entidad": 2,
+      "referencia": null,
+      "usuario": "administrativo.prueba",
+      "cambios": [
+       {
+        "campo": "estado",
+        "anterior": "ABIERTO",
+        "nuevo": "EN_RECORRIDO"
+       },
+       {
+        "campo": "fecha_inicio_recorrido",
+        "anterior": null,
+        "nuevo": "2026-11-27T02:38:44.482598+00:00"
+       }
+      ],
+      "valores_anteriores": {
+       "estado": "ABIERTO"
+      },
+      "valores_nuevos": {
+       "estado": "EN_RECORRIDO",
+       "operacion": "INICIAR_RECORRIDO",
+       "fecha_inicio_recorrido": "2026-11-27T02:38:44.482598+00:00"
+      },
+      "motivo": "",
+      "direccion_ip": null,
+      "ingresos_relacionados": [
+       23,
+       22
+      ]
+     },
+     {
+      "id": 53,
+      "fecha_hora": "2026-11-26T21:38:44.433606-05:00",
+      "accion": "MODIFICAR",
+      "accion_texto": "Modificar",
+      "operacion": "ASIGNAR",
+      "entidad": "Lote",
+      "id_entidad": 2,
+      "referencia": null,
+      "usuario": "administrativo.prueba",
+      "cambios": [
+       {
+        "campo": "tardios",
+        "anterior": null,
+        "nuevo": false
+       },
+       {
+        "campo": "ingresos",
+        "anterior": null,
+        "nuevo": [
+         "ING-2026-00023",
+         "ING-2026-00022"
+        ]
+       },
+       {
+        "campo": "otro_mineral",
+        "anterior": null,
+        "nuevo": []
+       }
+      ],
+      "valores_anteriores": null,
+      "valores_nuevos": {
+       "tardios": false,
+       "ingresos": [
+        "ING-2026-00023",
+        "ING-2026-00022"
+       ],
+       "operacion": "ASIGNAR",
+       "otro_mineral": []
+      },
+      "motivo": "",
+      "direccion_ip": null,
+      "ingresos_relacionados": [
+       23,
+       22
+      ]
+     },
+     {
+      "id": 52,
+      "fecha_hora": "2026-11-26T21:38:44.407380-05:00",
+      "accion": "CREAR",
+      "accion_texto": "Crear",
+      "operacion": "ABRIR",
+      "entidad": "Lote",
+      "id_entidad": 2,
+      "referencia": null,
+      "usuario": "administrativo.prueba",
+      "cambios": [
+       {
+        "campo": "codigo",
+        "anterior": null,
+        "nuevo": "LOT-2026-00002"
+       },
+       {
+        "campo": "nombre",
+        "anterior": null,
+        "nuevo": "Lote B CP07"
+       },
+       {
+        "campo": "tipo_mineral",
+        "anterior": null,
+        "nuevo": "MOA"
+       },
+       {
+        "campo": "fecha_apertura",
+        "anterior": null,
+        "nuevo": "2026-11-26"
+       }
+      ],
+      "valores_anteriores": null,
+      "valores_nuevos": {
+       "codigo": "LOT-2026-00002",
+       "nombre": "Lote B CP07",
+       "operacion": "ABRIR",
+       "tipo_mineral": "MOA",
+       "fecha_apertura": "2026-11-26"
+      },
+      "motivo": "",
+      "direccion_ip": null,
+      "ingresos_relacionados": []
+     },
+     {
+      "id": 49,
+      "fecha_hora": "2026-11-26T21:38:44.253481-05:00",
+      "accion": "MODIFICAR",
+      "accion_texto": "Modificar",
+      "operacion": "ETAPA",
+      "entidad": "Lote",
+      "id_entidad": 1,
+      "referencia": null,
+      "usuario": "supervisor.prueba",
+      "cambios": [
+       {
+        "campo": "carga",
+        "anterior": null,
+        "nuevo": "Lote A CP07"
+       },
+       {
+        "campo": "etapa",
+        "anterior": null,
+        "nuevo": "ENSACADO"
+       },
+       {
+        "campo": "fecha_hora",
+        "anterior": null,
+        "nuevo": "2026-11-27T02:38:44.249783+00:00"
+       }
+      ],
+      "valores_anteriores": null,
+      "valores_nuevos": {
+       "carga": "Lote A CP07",
+       "etapa": "ENSACADO",
+       "operacion": "ETAPA",
+       "fecha_hora": "2026-11-27T02:38:44.249783+00:00"
+      },
+      "motivo": "",
+      "direccion_ip": null,
+      "ingresos_relacionados": [
+       21
+      ]
+     },
+     {
+      "id": 48,
+      "fecha_hora": "2026-11-26T21:38:44.205639-05:00",
+      "accion": "MODIFICAR",
+      "accion_texto": "Modificar",
+      "operacion": "ETAPA",
+      "entidad": "Lote",
+      "id_entidad": 1,
+      "referencia": null,
+      "usuario": "supervisor.prueba",
+      "cambios": [
+       {
+        "campo": "ruta",
+        "anterior": null,
+        "nuevo": "ZARANDEO_ENSACADO"
+       },
+       {
+        "campo": "carga",
+        "anterior": null,
+        "nuevo": "Lote A CP07"
+       },
+       {
+        "campo": "etapa",
+        "anterior": null,
+        "nuevo": "ZARANDEO"
+       },
+       {
+        "campo": "fecha_hora",
+        "anterior": null,
+        "nuevo": "2026-11-27T02:38:44.203674+00:00"
+       }
+      ],
+      "valores_anteriores": null,
+      "valores_nuevos": {
+       "ruta": "ZARANDEO_ENSACADO",
+       "carga": "Lote A CP07",
+       "etapa": "ZARANDEO",
+       "operacion": "ETAPA",
+       "fecha_hora": "2026-11-27T02:38:44.203674+00:00"
+      },
+      "motivo": "",
+      "direccion_ip": null,
+      "ingresos_relacionados": [
+       21
+      ]
+     },
+     {
+      "id": 47,
+      "fecha_hora": "2026-11-26T21:38:44.173943-05:00",
+      "accion": "MODIFICAR",
+      "accion_texto": "Modificar",
+      "operacion": "ETAPA",
+      "entidad": "Lote",
+      "id_entidad": 1,
+      "referencia": null,
+      "usuario": "supervisor.prueba",
+      "cambios": [
+       {
+        "campo": "carga",
+        "anterior": null,
+        "nuevo": "Lote A CP07"
+       },
+       {
+        "campo": "etapa",
+        "anterior": null,
+        "nuevo": "SECADO"
+       },
+       {
+        "campo": "fecha_hora",
+        "anterior": null,
+        "nuevo": "2026-11-27T02:38:44.171902+00:00"
+       }
+      ],
+      "valores_anteriores": null,
+      "valores_nuevos": {
+       "carga": "Lote A CP07",
+       "etapa": "SECADO",
+       "operacion": "ETAPA",
+       "fecha_hora": "2026-11-27T02:38:44.171902+00:00"
+      },
+      "motivo": "",
+      "direccion_ip": null,
+      "ingresos_relacionados": [
+       21
+      ]
+     },
+     {
+      "id": 46,
+      "fecha_hora": "2026-11-26T21:38:44.133784-05:00",
+      "accion": "MODIFICAR",
+      "accion_texto": "Modificar",
+      "operacion": "INICIAR_RECORRIDO",
+      "entidad": "Lote",
+      "id_entidad": 1,
+      "referencia": null,
+      "usuario": "administrativo.prueba",
+      "cambios": [
+       {
+        "campo": "estado",
+        "anterior": "ABIERTO",
+        "nuevo": "EN_RECORRIDO"
+       },
+       {
+        "campo": "fecha_inicio_recorrido",
+        "anterior": null,
+        "nuevo": "2026-11-27T02:38:44.132778+00:00"
+       }
+      ],
+      "valores_anteriores": {
+       "estado": "ABIERTO"
+      },
+      "valores_nuevos": {
+       "estado": "EN_RECORRIDO",
+       "operacion": "INICIAR_RECORRIDO",
+       "fecha_inicio_recorrido": "2026-11-27T02:38:44.132778+00:00"
+      },
+      "motivo": "",
+      "direccion_ip": null,
+      "ingresos_relacionados": [
+       21
+      ]
+     },
+     {
+      "id": 45,
+      "fecha_hora": "2026-11-26T21:38:44.105706-05:00",
+      "accion": "MODIFICAR",
+      "accion_texto": "Modificar",
+      "operacion": "ASIGNAR",
+      "entidad": "Lote",
+      "id_entidad": 1,
+      "referencia": null,
+      "usuario": "administrativo.prueba",
+      "cambios": [
+       {
+        "campo": "tardios",
+        "anterior": null,
+        "nuevo": false
+       },
+       {
+        "campo": "ingresos",
+        "anterior": null,
+        "nuevo": [
+         "ING-2026-00021"
+        ]
+       },
+       {
+        "campo": "otro_mineral",
+        "anterior": null,
+        "nuevo": []
+       }
+      ],
+      "valores_anteriores": null,
+      "valores_nuevos": {
+       "tardios": false,
+       "ingresos": [
+        "ING-2026-00021"
+       ],
+       "operacion": "ASIGNAR",
+       "otro_mineral": []
+      },
+      "motivo": "",
+      "direccion_ip": null,
+      "ingresos_relacionados": [
+       21
+      ]
+     },
+     {
+      "id": 44,
+      "fecha_hora": "2026-11-26T21:38:44.077179-05:00",
+      "accion": "CREAR",
+      "accion_texto": "Crear",
+      "operacion": "ABRIR",
+      "entidad": "Lote",
+      "id_entidad": 1,
+      "referencia": null,
+      "usuario": "administrativo.prueba",
+      "cambios": [
+       {
+        "campo": "codigo",
+        "anterior": null,
+        "nuevo": "LOT-2026-00001"
+       },
+       {
+        "campo": "nombre",
+        "anterior": null,
+        "nuevo": "Lote A CP07"
+       },
+       {
+        "campo": "tipo_mineral",
+        "anterior": null,
+        "nuevo": "MOA"
+       },
+       {
+        "campo": "fecha_apertura",
+        "anterior": null,
+        "nuevo": "2026-11-26"
+       }
+      ],
+      "valores_anteriores": null,
+      "valores_nuevos": {
+       "codigo": "LOT-2026-00001",
+       "nombre": "Lote A CP07",
+       "operacion": "ABRIR",
+       "tipo_mineral": "MOA",
+       "fecha_apertura": "2026-11-26"
+      },
+      "motivo": "",
+      "direccion_ip": null,
+      "ingresos_relacionados": []
+     }
+    ],
+    "mensaje": null
+   },
+   "bytes": 14468
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/auditoria/?texto=LOT-2026-00001&page_size=100",
+   "rol": "ADMINISTRADOR",
+   "codigo": 200,
+   "ms": 18,
+   "tipo": "application/json",
+   "json": {
+    "count": 1,
+    "next": null,
+    "previous": null,
+    "results": [
+     {
+      "id": 44,
+      "fecha_hora": "2026-11-26T21:38:44.077179-05:00",
+      "accion": "CREAR",
+      "accion_texto": "Crear",
+      "operacion": "ABRIR",
+      "entidad": "Lote",
+      "id_entidad": 1,
+      "referencia": null,
+      "usuario": "administrativo.prueba",
+      "cambios": [
+       {
+        "campo": "codigo",
+        "anterior": null,
+        "nuevo": "LOT-2026-00001"
+       },
+       {
+        "campo": "nombre",
+        "anterior": null,
+        "nuevo": "Lote A CP07"
+       },
+       {
+        "campo": "tipo_mineral",
+        "anterior": null,
+        "nuevo": "MOA"
+       },
+       {
+        "campo": "fecha_apertura",
+        "anterior": null,
+        "nuevo": "2026-11-26"
+       }
+      ],
+      "valores_anteriores": null,
+      "valores_nuevos": {
+       "codigo": "LOT-2026-00001",
+       "nombre": "Lote A CP07",
+       "operacion": "ABRIR",
+       "tipo_mineral": "MOA",
+       "fecha_apertura": "2026-11-26"
+      },
+      "motivo": "",
+      "direccion_ip": null,
+      "ingresos_relacionados": []
+     }
+    ],
+    "mensaje": null
+   },
+   "bytes": 740,
+   "nota": "observacion M09"
+  }
+ ]
+}

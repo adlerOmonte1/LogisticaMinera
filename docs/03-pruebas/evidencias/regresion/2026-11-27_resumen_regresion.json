@@ -1,0 +1,235 @@
+{
+ "fecha": "2026-11-27",
+ "commit": "4ea05a1",
+ "permisos": {
+  "intentos": 45,
+  "rechazados": 45,
+  "fallos": []
+ },
+ "respaldo": {
+  "base": "base-20261127-063546.dump",
+  "media": "media-20261127-063546.tar.gz",
+  "antes": [
+   "13",
+   "7"
+  ],
+  "vacio": [
+   "",
+   "0"
+  ],
+  "despues": [
+   "13",
+   "7"
+  ]
+ },
+ "puntos": [
+  {
+   "punto": "R01",
+   "titulo": "Registro desde la imagen con la hora propuesta y ajustada, y tres marcas de tiempo distintas",
+   "estado": "Aprobado",
+   "verificaciones": 3,
+   "cumplidas": 3,
+   "resultado_obtenido": [
+    "ING-2026-00001: propuesta 06:35, ajustada a 05:40; pesaje, inicio y fin distintos"
+   ],
+   "error": null,
+   "fallas": [],
+   "evidencia": "docs/03-pruebas/evidencias/regresion/2026-11-27_R01.json"
+  },
+  {
+   "punto": "R02",
+   "titulo": "Registro sin foto con motivo y su marca en la consulta",
+   "estado": "Aprobado",
+   "verificaciones": 2,
+   "cumplidas": 2,
+   "resultado_obtenido": [
+    "ING-2026-00002: sin respaldo fotográfico, motivo «Ticket extraviado o dañado»"
+   ],
+   "error": null,
+   "fallas": [],
+   "evidencia": "docs/03-pruebas/evidencias/regresion/2026-11-27_R02.json"
+  },
+  {
+   "punto": "R03",
+   "titulo": "Ticket con un campo ilegible: vacío y editable, sin valor inventado",
+   "estado": "Aprobado",
+   "verificaciones": 4,
+   "cumplidas": 4,
+   "resultado_obtenido": [
+    "Ticket ilegible: tres campos vacíos, aviso «No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente»; registrado a mano como ING-2026-00003"
+   ],
+   "error": null,
+   "fallas": [],
+   "evidencia": "docs/03-pruebas/evidencias/regresion/2026-11-27_R03.json"
+  },
+  {
+   "punto": "R04",
+   "titulo": "Confirmación con V4: exige justificación y no bloquea",
+   "estado": "Aprobado",
+   "verificaciones": 2,
+   "cumplidas": 2,
+   "resultado_obtenido": [
+    "Neto 50 % sobre la capacidad: pide justificación y registra ING-2026-00004 con ella"
+   ],
+   "error": null,
+   "fallas": [],
+   "evidencia": "docs/03-pruebas/evidencias/regresion/2026-11-27_R04.json"
+  },
+  {
+   "punto": "R05",
+   "titulo": "Corrección de un ingreso registrado con motivo y revalidación",
+   "estado": "Aprobado",
+   "verificaciones": 4,
+   "cumplidas": 4,
+   "resultado_obtenido": [
+    "ING-2026-00005: sin motivo, rechazo; con motivo, bruto 27,14 t y neto 14,54 t; una fecha futura en la corrección la rechaza V5"
+   ],
+   "error": null,
+   "fallas": [],
+   "evidencia": "docs/03-pruebas/evidencias/regresion/2026-11-27_R05.json"
+  },
+  {
+   "punto": "R06",
+   "titulo": "Anulación y exclusión de los totales sin salir del histórico",
+   "estado": "Aprobado",
+   "verificaciones": 3,
+   "cumplidas": 3,
+   "resultado_obtenido": [
+    "ING-2026-00006: el total pasó de 74,20 a 85,45 t y volvió a 74,20 t al anularlo; sigue en la consulta como anulado"
+   ],
+   "error": null,
+   "fallas": [],
+   "evidencia": "docs/03-pruebas/evidencias/regresion/2026-11-27_R06.json"
+  },
+  {
+   "punto": "R07",
+   "titulo": "Consulta por placa y fecha con la imagen de respaldo",
+   "estado": "Aprobado",
+   "verificaciones": 2,
+   "cumplidas": 2,
+   "resultado_obtenido": [
+    "ING-2026-00001 encontrado y su imagen entregada (77472 bytes)"
+   ],
+   "error": null,
+   "fallas": [],
+   "evidencia": "docs/03-pruebas/evidencias/regresion/2026-11-27_R07.json"
+  },
+  {
+   "punto": "R08",
+   "titulo": "Lote: asignación, recorrido en orden, división y cierre con destino",
+   "estado": "Aprobado",
+   "verificaciones": 10,
+   "cumplidas": 10,
+   "resultado_obtenido": [
+    "LOT-2026-00001: tres ingresos, zarandeo antes del secado rechazado, división 1/2 y 1/2, cuatro etapas por parte y cierre con destino traslado"
+   ],
+   "error": null,
+   "fallas": [],
+   "evidencia": "docs/03-pruebas/evidencias/regresion/2026-11-27_R08.json"
+  },
+  {
+   "punto": "R09",
+   "titulo": "Consolidado de un mes con ingresos y de un mes vacío, y su exportación",
+   "estado": "Aprobado",
+   "verificaciones": 4,
+   "cumplidas": 4,
+   "resultado_obtenido": [
+    "Noviembre: 114,31 t y XLSX; enero de 2001: «No hay ingresos registrados para el periodo indicado»; su exportación: «No hay ingresos registrados para el periodo indicado»"
+   ],
+   "error": null,
+   "fallas": [],
+   "evidencia": "docs/03-pruebas/evidencias/regresion/2026-11-27_R09.json"
+  },
+  {
+   "punto": "R10",
+   "titulo": "Acceso denegado a cada acción restringida, con cada rol",
+   "estado": "Aprobado",
+   "verificaciones": 1,
+   "cumplidas": 1,
+   "resultado_obtenido": [
+    "45 de 45 intentos fuera de rol, sobre todas las rutas con permiso declarado, rechazados con 403; el de la tara, con su mensaje propio «Solo el Administrador puede modificar la tara del vehículo»"
+   ],
+   "error": null,
+   "fallas": [],
+   "evidencia": "docs/03-pruebas/evidencias/regresion/2026-11-27_R10.json"
+  },
+  {
+   "punto": "R11",
+   "titulo": "Reversión de la última corrección y su reflejo en el lote y en el consolidado",
+   "estado": "Aprobado",
+   "verificaciones": 3,
+   "cumplidas": 3,
+   "resultado_obtenido": [
+    "ING-2026-00005: neto en el lote 14,54 → 15,04 → 14,54 t; total del mes 114,31 → 114,81 → 114,31 t"
+   ],
+   "error": null,
+   "fallas": [],
+   "evidencia": "docs/03-pruebas/evidencias/regresion/2026-11-27_R11.json"
+  },
+  {
+   "punto": "R12",
+   "titulo": "Retiro de un ingreso antes del zarandeo y su rechazo después",
+   "estado": "Aprobado",
+   "verificaciones": 2,
+   "cumplidas": 2,
+   "resultado_obtenido": [
+    "LOT-2026-00003: retiro tras el secado aceptado; tras el zarandeo, rechazo «El mineral del ingreso ING-2026-00011 ya pasó por zarandeo o molienda»"
+   ],
+   "error": null,
+   "fallas": [],
+   "evidencia": "docs/03-pruebas/evidencias/regresion/2026-11-27_R12.json"
+  },
+  {
+   "punto": "R13",
+   "titulo": "Exportación del listado por el Administrativo y rechazo al Supervisor de planta",
+   "estado": "Aprobado",
+   "verificaciones": 2,
+   "cumplidas": 2,
+   "resultado_obtenido": [
+    "Exportación del 25/11 al 26/11/2026: 1577 bytes (text/csv) al Administrativo; 403 al Supervisor"
+   ],
+   "error": null,
+   "fallas": [],
+   "evidencia": "docs/03-pruebas/evidencias/regresion/2026-11-27_R13.json"
+  },
+  {
+   "punto": "R14",
+   "titulo": "Inicio y avisos por rol; el aviso de destare desaparece al registrarlo",
+   "estado": "Aprobado",
+   "verificaciones": 5,
+   "cumplidas": 5,
+   "resultado_obtenido": [
+    "Inicio y avisos con las tres cuentas; «ING-2026-00013 espera el destare» aparece y desaparece tras el destare"
+   ],
+   "error": null,
+   "fallas": [],
+   "evidencia": "docs/03-pruebas/evidencias/regresion/2026-11-27_R14.json"
+  },
+  {
+   "punto": "R15",
+   "titulo": "Restablecimiento de contraseña con cambio obligatorio y reactivación de usuario y vehículo",
+   "estado": "Aprobado",
+   "verificaciones": 6,
+   "cumplidas": 6,
+   "resultado_obtenido": [
+    "Contraseña temporal emitida; con ella, 403 «Debe cambiar la contraseña temporal antes de continuar» hasta el cambio; usuario y vehículo F7T-615 desactivados y reactivados"
+   ],
+   "error": null,
+   "fallas": [],
+   "evidencia": "docs/03-pruebas/evidencias/regresion/2026-11-27_R15.json"
+  },
+  {
+   "punto": "R16",
+   "titulo": "Restauración del último respaldo en un entorno limpio",
+   "estado": "Aprobado",
+   "verificaciones": 4,
+   "cumplidas": 4,
+   "resultado_obtenido": [
+    "Ingresos e imágenes: 13 y 7 antes; 0 con la base borrada; 13 y 7 tras restaurar; ticket de ING-2026-00001 disponible"
+   ],
+   "error": null,
+   "fallas": [],
+   "evidencia": "docs/03-pruebas/evidencias/regresion/2026-11-27_R16.json"
+  }
+ ]
+}

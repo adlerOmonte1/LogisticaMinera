@@ -1,0 +1,14 @@
+Fecha: 2026-11-26  Commit: 4ea05a1
+Procedimiento: postman/README.md, seccion 'Para repetir una ejecucion desde cero'
+$ docker compose exec backend python manage.py flush --no-input
+exit=0
+$ docker compose exec backend python manage.py cargar_datos_prueba
+  File "/usr/local/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/db/models/query.py", line 649, in get
+    raise self.model.DoesNotExist(
+apps.accounts.models.rol.Rol.DoesNotExist: Rol matching query does not exist.
+exit=1
+$ select count(*) from rol
+0

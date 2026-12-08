@@ -1,0 +1,444 @@
+{
+ "caso": "CP01",
+ "titulo": "Registro de un ingreso con imagen del ticket (RF01)",
+ "estado": "Aprobado",
+ "parcial": null,
+ "resultado_obtenido": [
+  "(a) ING-2026-00001 quedó Registrado con la hora del pesaje en 06:50, inicio y fin del registro asignados por el servidor y peso neto de 12,61 t (24,41 − 11,80); la imagen se recuperó (77472 bytes)",
+  "(b) La placa nueva se rechazó con el aviso de alta; tras el alta, ING-2026-00002 quedó En proceso sin peso neto y, con el destare de 12,00 t, pasó a Registrado con 18,40 t"
+ ],
+ "verificaciones": [
+  {
+   "descripcion": "El borrador propone la hora del pesaje y la marca como propuesta",
+   "cumple": true,
+   "detalle": "{'placa': None, 'fecha': None, 'peso_bruto_tn': None, 'hora': '21:38', 'hora_es_propuesta': True}"
+  },
+  {
+   "descripcion": "Confirmación con tara responde 201",
+   "cumple": true,
+   "detalle": "201"
+  },
+  {
+   "descripcion": "Estado Registrado",
+   "cumple": true,
+   "detalle": "REGISTRADO"
+  },
+  {
+   "descripcion": "Hora del pesaje ajustada a 06:50",
+   "cumple": true,
+   "detalle": "2026-11-25T06:50:00-05:00"
+  },
+  {
+   "descripcion": "Las tres marcas de tiempo son valores distintos",
+   "cumple": true,
+   "detalle": "{'2026-11-25T06:50:00-05:00', '2026-11-26T21:38:31.337108-05:00', '2026-11-26T21:38:41.130896-05:00'}"
+  },
+  {
+   "descripcion": "Inicio del registro anterior al fin",
+   "cumple": true,
+   "detalle": ""
+  },
+  {
+   "descripcion": "Peso neto = peso bruto - tara",
+   "cumple": true,
+   "detalle": "24.41 - 11.80 = 12.61"
+  },
+  {
+   "descripcion": "Código único asignado",
+   "cumple": true,
+   "detalle": "ING-2026-00001"
+  },
+  {
+   "descripcion": "Imagen del ticket recuperable",
+   "cumple": true,
+   "detalle": "200 image/jpeg 77472 B"
+  },
+  {
+   "descripcion": "Placa no registrada: rechazo con el aviso de alta",
+   "cumple": true,
+   "detalle": "PLACA_NO_REGISTRADA | La placa H8N-127 no está registrada. Complete los datos del vehículo para continuar | placa"
+  },
+  {
+   "descripcion": "Alta del vehículo por el Supervisor de planta",
+   "cumple": true,
+   "detalle": "201"
+  },
+  {
+   "descripcion": "Ingreso de la placa nueva queda En proceso",
+   "cumple": true,
+   "detalle": "(201, 'EN_PROCESO')"
+  },
+  {
+   "descripcion": "Sin peso neto mientras no hay tara",
+   "cumple": true,
+   "detalle": "None"
+  },
+  {
+   "descripcion": "Destare registrado",
+   "cumple": true,
+   "detalle": "201"
+  },
+  {
+   "descripcion": "Tras el destare pasa a Registrado",
+   "cumple": true,
+   "detalle": "REGISTRADO"
+  },
+  {
+   "descripcion": "Neto calculado con la tara del destare",
+   "cumple": true,
+   "detalle": "18.40"
+  }
+ ],
+ "error": null,
+ "peticiones": [
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 9791,
+   "tipo": "application/json",
+   "json": {
+    "borrador": ".eJyVjktLw0A…",
+    "hora_inicio_registro": "2026-11-27T02:38:31.337108Z",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": null,
+    "reconocimiento": {
+     "exito": false,
+     "motor": "trocr-ticket",
+     "version_motor": "v1-35598224867a",
+     "umbral_confianza": 0.8,
+     "aviso": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente",
+     "campos": [
+      {
+       "nombre": "PLACA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "FECHA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "PESO_BRUTO",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      }
+     ]
+    },
+    "propuesta": {
+     "placa": null,
+     "fecha": null,
+     "peso_bruto_tn": null,
+     "hora": "21:38",
+     "hora_es_propuesta": true
+    },
+    "vehiculo": null,
+    "aviso_placa": null,
+    "inconsistencias": [],
+    "puede_agregar_tipo_mineral": false,
+    "aviso_tipo_mineral": "Si no está en la lista, pida a un administrativo que lo registre"
+   },
+   "bytes": 1257,
+   "archivos": {
+    "imagen": "ticket_legible.jpg"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "rol": "SUPERVISOR",
+   "codigo": 201,
+   "ms": 44,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Ingreso registrado con el código ING-2026-00001",
+    "id": 1,
+    "codigo": "ING-2026-00001",
+    "estado": "REGISTRADO",
+    "placa": "V2K-841",
+    "vehiculo": 1,
+    "tipo_vehiculo": "PROPIO",
+    "tipo_mineral": 1,
+    "tipo_mineral_codigo": "MOA",
+    "tipo_mineral_nombre": "Mineral óxido Pingüino",
+    "fecha_hora_pesaje": "2026-11-25T06:50:00-05:00",
+    "hora_inicio_registro": "2026-11-26T21:38:31.337108-05:00",
+    "hora_fin_registro": "2026-11-26T21:38:41.130896-05:00",
+    "peso_bruto_tn": "24.41",
+    "tara_tn": "11.80",
+    "peso_neto_tn": "12.61",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": "",
+    "motivo_sin_respaldo_texto": "",
+    "imagen_url": "/api/v1/ingresos/1/imagen/",
+    "registrado_por": "supervisor.prueba",
+    "motivo_anulacion": null,
+    "anulado_por": null,
+    "reconocimiento": {
+     "id": 1,
+     "hubo_reconocimiento": false,
+     "motivo": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente"
+    },
+    "correccion_revertible": null
+   },
+   "bytes": 888,
+   "enviado": {
+    "borrador": ".eJyVjktLw0A…",
+    "placa": "V2K-841",
+    "fecha": "2026-11-25",
+    "hora": "06:50",
+    "peso_bruto_tn": "24.41",
+    "tipo_mineral": 1
+   }
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/ingresos/1/imagen/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 12,
+   "tipo": "image/jpeg",
+   "json": null,
+   "bytes": 77472
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 128,
+   "tipo": "application/json",
+   "json": {
+    "borrador": ".eJyVjktrg0A…",
+    "hora_inicio_registro": "2026-11-27T02:38:41.189396Z",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": null,
+    "reconocimiento": {
+     "exito": false,
+     "motor": "trocr-ticket",
+     "version_motor": "v1-35598224867a",
+     "umbral_confianza": 0.8,
+     "aviso": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente",
+     "campos": [
+      {
+       "nombre": "PLACA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "FECHA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "PESO_BRUTO",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      }
+     ]
+    },
+    "propuesta": {
+     "placa": null,
+     "fecha": null,
+     "peso_bruto_tn": null,
+     "hora": "21:38",
+     "hora_es_propuesta": true
+    },
+    "vehiculo": null,
+    "aviso_placa": null,
+    "inconsistencias": [],
+    "puede_agregar_tipo_mineral": false,
+    "aviso_tipo_mineral": "Si no está en la lista, pida a un administrativo que lo registre"
+   },
+   "bytes": 1259,
+   "archivos": {
+    "imagen": "ticket_legible.jpg"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "rol": "SUPERVISOR",
+   "codigo": 400,
+   "ms": 26,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "PLACA_NO_REGISTRADA",
+    "mensaje": "La placa H8N-127 no está registrada. Complete los datos del vehículo para continuar",
+    "detalles": {
+     "campos": [
+      "placa"
+     ]
+    }
+   },
+   "bytes": 162,
+   "enviado": {
+    "borrador": ".eJyVjktrg0A…",
+    "placa": "H8N-127",
+    "fecha": "2026-11-25",
+    "hora": "07:30",
+    "peso_bruto_tn": "30.40",
+    "tipo_mineral": 1
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/catalogo/vehiculos/",
+   "rol": "SUPERVISOR",
+   "codigo": 201,
+   "ms": 30,
+   "tipo": "application/json",
+   "json": {
+    "id": 8,
+    "placa": "H8N-127",
+    "titularidad": "PROPIO",
+    "capacidad_tn": "25.00",
+    "transportista": null,
+    "transportista_nombre": null,
+    "tara_tn": null,
+    "fecha_destare": null,
+    "usuario_destare": null,
+    "pendiente_destare": true,
+    "activo": true
+   },
+   "bytes": 219,
+   "enviado": {
+    "placa": "H8N-127",
+    "tipo_titularidad": "PROPIO",
+    "capacidad_tn": "25.00"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "rol": "SUPERVISOR",
+   "codigo": 201,
+   "ms": 43,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Ingreso ING-2026-00002 registrado en proceso: pendiente del destare del vehículo H8N-127",
+    "id": 2,
+    "codigo": "ING-2026-00002",
+    "estado": "EN_PROCESO",
+    "placa": "H8N-127",
+    "vehiculo": 8,
+    "tipo_vehiculo": "PROPIO",
+    "tipo_mineral": 1,
+    "tipo_mineral_codigo": "MOA",
+    "tipo_mineral_nombre": "Mineral óxido Pingüino",
+    "fecha_hora_pesaje": "2026-11-25T07:30:00-05:00",
+    "hora_inicio_registro": "2026-11-26T21:38:41.189396-05:00",
+    "hora_fin_registro": "2026-11-26T21:38:41.375634-05:00",
+    "peso_bruto_tn": "30.40",
+    "tara_tn": null,
+    "peso_neto_tn": null,
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": "",
+    "motivo_sin_respaldo_texto": "",
+    "imagen_url": "/api/v1/ingresos/2/imagen/",
+    "registrado_por": "supervisor.prueba",
+    "motivo_anulacion": null,
+    "anulado_por": null,
+    "reconocimiento": {
+     "id": 2,
+     "hubo_reconocimiento": false,
+     "motivo": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente"
+    },
+    "correccion_revertible": null
+   },
+   "bytes": 923,
+   "enviado": {
+    "borrador": ".eJyVjktrg0A…",
+    "placa": "H8N-127",
+    "fecha": "2026-11-25",
+    "hora": "07:30",
+    "peso_bruto_tn": "30.40",
+    "tipo_mineral": 1
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/destares/",
+   "rol": "SUPERVISOR",
+   "codigo": 201,
+   "ms": 38,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Destare registrado",
+    "vehiculo": {
+     "id": 8,
+     "placa": "H8N-127",
+     "tara_tn": "12.00",
+     "fecha_destare": "2026-11-27T02:38:41.420543Z"
+    },
+    "ingresos": [
+     {
+      "id": 2,
+      "codigo": "ING-2026-00002",
+      "peso_bruto_tn": "30.40",
+      "peso_neto_tn": "18.40",
+      "estado": "REGISTRADO"
+     }
+    ]
+   },
+   "bytes": 251,
+   "enviado": {
+    "vehiculo": 8,
+    "tara_tn": "12.00"
+   }
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/ingresos/2/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 14,
+   "tipo": "application/json",
+   "json": {
+    "id": 2,
+    "codigo": "ING-2026-00002",
+    "estado": "REGISTRADO",
+    "placa": "H8N-127",
+    "vehiculo": 8,
+    "tipo_vehiculo": "PROPIO",
+    "tipo_mineral": 1,
+    "tipo_mineral_codigo": "MOA",
+    "tipo_mineral_nombre": "Mineral óxido Pingüino",
+    "fecha_hora_pesaje": "2026-11-25T07:30:00-05:00",
+    "hora_inicio_registro": "2026-11-26T21:38:41.189396-05:00",
+    "hora_fin_registro": "2026-11-26T21:38:41.375634-05:00",
+    "peso_bruto_tn": "30.40",
+    "tara_tn": "12.00",
+    "peso_neto_tn": "18.40",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": "",
+    "motivo_sin_respaldo_texto": "",
+    "imagen_url": "/api/v1/ingresos/2/imagen/",
+    "registrado_por": "supervisor.prueba",
+    "motivo_anulacion": null,
+    "anulado_por": null,
+    "reconocimiento": {
+     "id": 2,
+     "hubo_reconocimiento": false,
+     "motivo": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente"
+    },
+    "correccion_revertible": null
+   },
+   "bytes": 827
+  }
+ ]
+}

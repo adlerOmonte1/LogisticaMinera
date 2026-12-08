@@ -1,0 +1,804 @@
+{
+ "caso": "R14",
+ "titulo": "Inicio y avisos por rol; el aviso de destare desaparece al registrarlo",
+ "estado": "Aprobado",
+ "parcial": null,
+ "resultado_obtenido": [
+  "Inicio y avisos con las tres cuentas; «ING-2026-00013 espera el destare» aparece y desaparece tras el destare"
+ ],
+ "verificaciones": [
+  {
+   "descripcion": "Inicio y avisos para ADMINISTRADOR",
+   "cumple": true,
+   "detalle": "(200, 200)"
+  },
+  {
+   "descripcion": "Inicio y avisos para ADMINISTRATIVO",
+   "cumple": true,
+   "detalle": "(200, 200)"
+  },
+  {
+   "descripcion": "Inicio y avisos para SUPERVISOR",
+   "cumple": true,
+   "detalle": "(200, 200)"
+  },
+  {
+   "descripcion": "El aviso de destare aparece",
+   "cumple": true,
+   "detalle": "ING-2026-00013 espera el destare"
+  },
+  {
+   "descripcion": "El aviso desaparece al registrar el destare",
+   "cumple": true,
+   "detalle": ""
+  }
+ ],
+ "error": null,
+ "peticiones": [
+  {
+   "metodo": "GET",
+   "ruta": "/consulta/inicio/",
+   "rol": "ADMINISTRADOR",
+   "codigo": 200,
+   "ms": 43,
+   "tipo": "application/json",
+   "json": {
+    "fecha": "2026-11-27",
+    "ingresos_hoy": {
+     "cantidad": 0,
+     "ultimo": null,
+     "mensaje": "Aún no hay ingresos hoy",
+     "enlace": "/consulta/calendario"
+    },
+    "toneladas_hoy": {
+     "toneladas": "0.00",
+     "en_proceso": 0,
+     "mensaje": null,
+     "enlace": "/consolidacion"
+    },
+    "pendientes_destare": {
+     "cantidad": 0,
+     "placas": [],
+     "enlace": "/ingresos/destares"
+    },
+    "lotes_en_proceso": {
+     "cantidad": 2,
+     "enlace": "/lotes"
+    },
+    "ultimos_ingresos": [
+     {
+      "id": 6,
+      "codigo": "ING-2026-00006",
+      "fecha_hora_pesaje": "2026-11-26T11:30:00Z",
+      "placa": "A7M-309",
+      "tipo_vehiculo": "PROPIO",
+      "tipo_mineral": "Mineral óxido Pingüino",
+      "peso_bruto_tn": "22.45",
+      "peso_neto_tn": "11.25",
+      "pendiente_destare": false,
+      "estado": "ANULADO",
+      "estado_texto": "Anulado",
+      "motivo_anulacion": "Prueba de regresión",
+      "sin_respaldo_fotografico": false,
+      "motivo_sin_respaldo": null
+     },
+     {
+      "id": 5,
+      "codigo": "ING-2026-00005",
+      "fecha_hora_pesaje": "2026-11-26T11:20:00Z",
+      "placa": "B5A-812",
+      "tipo_vehiculo": "EXTERNO",
+      "tipo_mineral": "Mineral óxido Pingüino",
+      "peso_bruto_tn": "27.14",
+      "peso_neto_tn": "14.54",
+      "pendiente_destare": false,
+      "estado": "REGISTRADO",
+      "estado_texto": "Registrado",
+      "motivo_anulacion": null,
+      "sin_respaldo_fotografico": false,
+      "motivo_sin_respaldo": null
+     },
+     {
+      "id": 4,
+      "codigo": "ING-2026-00004",
+      "fecha_hora_pesaje": "2026-11-26T11:10:00Z",
+      "placa": "C9K-741",
+      "tipo_vehiculo": "EXTERNO",
+      "tipo_mineral": "Mineral óxido Pingüino",
+      "peso_bruto_tn": "34.60",
+      "peso_neto_tn": "22.50",
+      "pendiente_destare": false,
+      "estado": "REGISTRADO",
+      "estado_texto": "Registrado",
+      "motivo_anulacion": null,
+      "sin_respaldo_fotografico": false,
+      "motivo_sin_respaldo": null
+     },
+     {
+      "id": 3,
+      "codigo": "ING-2026-00003",
+      "fecha_hora_pesaje": "2026-11-26T11:00:00Z",
+      "placa": "F7T-615",
+      "tipo_vehiculo": "EXTERNO",
+      "tipo_mineral": "Mineral óxido Pingüino",
+      "peso_bruto_tn": "26.13",
+      "peso_neto_tn": "13.33",
+      "pendiente_destare": false,
+      "estado": "REGISTRADO",
+      "estado_texto": "Registrado",
+      "motivo_anulacion": null,
+      "sin_respaldo_fotografico": false,
+      "motivo_sin_respaldo": null
+     },
+     {
+      "id": 2,
+      "codigo": "ING-2026-00002",
+      "fecha_hora_pesaje": "2026-11-26T10:50:00Z",
+      "placa": "A7M-309",
+      "tipo_vehiculo": "PROPIO",
+      "tipo_mineral": "Mineral óxido Pingüino",
+      "peso_bruto_tn": "22.42",
+      "peso_neto_tn": "11.22",
+      "pendiente_destare": false,
+      "estado": "REGISTRADO",
+      "estado_texto": "Registrado",
+      "motivo_anulacion": null,
+      "sin_respaldo_fotografico": true,
+      "motivo_sin_respaldo": "Ticket extraviado o dañado"
+     }
+    ],
+    "ultimos_siete_dias": [
+     {
+      "fecha": "2026-11-21",
+      "toneladas": "0.00"
+     },
+     {
+      "fecha": "2026-11-22",
+      "toneladas": "0.00"
+     },
+     {
+      "fecha": "2026-11-23",
+      "toneladas": "0.00"
+     },
+     {
+      "fecha": "2026-11-24",
+      "toneladas": "0.00"
+     },
+     {
+      "fecha": "2026-11-25",
+      "toneladas": "80.31"
+     },
+     {
+      "fecha": "2026-11-26",
+      "toneladas": "74.20"
+     },
+     {
+      "fecha": "2026-11-27",
+      "toneladas": "0.00"
+     }
+    ]
+   },
+   "bytes": 2587
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/consulta/avisos/",
+   "rol": "ADMINISTRADOR",
+   "codigo": 200,
+   "ms": 43,
+   "tipo": "application/json",
+   "json": {
+    "cantidad": 3,
+    "avisos": [
+     {
+      "tipo": "V4_JUSTIFICADA",
+      "titulo": "Advertencia V4 justificada en ING-2026-00004",
+      "detalle": "Peso neto 22.50 t sobre la capacidad",
+      "enlace": "/consulta/ingresos/4",
+      "ingreso": 4
+     },
+     {
+      "tipo": "LOTE",
+      "titulo": "Lote R12",
+      "detalle": "Sigue: Lote R12: falta ensacado",
+      "enlace": "/lotes/3",
+      "lote": 3
+     },
+     {
+      "tipo": "SIN_LOTE",
+      "titulo": "5 ingresos sin lote",
+      "detalle": "ING-2026-00004, ING-2026-00003, ING-2026-00002, ING-2026-00001, ING-2026-00010",
+      "enlace": "/lotes"
+     }
+    ],
+    "mensaje": null
+   },
+   "bytes": 484
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/consulta/inicio/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 32,
+   "tipo": "application/json",
+   "json": {
+    "fecha": "2026-11-27",
+    "ingresos_hoy": {
+     "cantidad": 0,
+     "ultimo": null,
+     "mensaje": "Aún no hay ingresos hoy",
+     "enlace": "/consulta/calendario"
+    },
+    "toneladas_hoy": {
+     "toneladas": "0.00",
+     "en_proceso": 0,
+     "mensaje": null,
+     "enlace": "/consolidacion"
+    },
+    "pendientes_destare": {
+     "cantidad": 0,
+     "placas": [],
+     "enlace": "/ingresos/destares"
+    },
+    "lotes_en_proceso": {
+     "cantidad": 2,
+     "enlace": "/lotes"
+    },
+    "ultimos_ingresos": [
+     {
+      "id": 6,
+      "codigo": "ING-2026-00006",
+      "fecha_hora_pesaje": "2026-11-26T11:30:00Z",
+      "placa": "A7M-309",
+      "tipo_vehiculo": "PROPIO",
+      "tipo_mineral": "Mineral óxido Pingüino",
+      "peso_bruto_tn": "22.45",
+      "peso_neto_tn": "11.25",
+      "pendiente_destare": false,
+      "estado": "ANULADO",
+      "estado_texto": "Anulado",
+      "motivo_anulacion": "Prueba de regresión",
+      "sin_respaldo_fotografico": false,
+      "motivo_sin_respaldo": null
+     },
+     {
+      "id": 5,
+      "codigo": "ING-2026-00005",
+      "fecha_hora_pesaje": "2026-11-26T11:20:00Z",
+      "placa": "B5A-812",
+      "tipo_vehiculo": "EXTERNO",
+      "tipo_mineral": "Mineral óxido Pingüino",
+      "peso_bruto_tn": "27.14",
+      "peso_neto_tn": "14.54",
+      "pendiente_destare": false,
+      "estado": "REGISTRADO",
+      "estado_texto": "Registrado",
+      "motivo_anulacion": null,
+      "sin_respaldo_fotografico": false,
+      "motivo_sin_respaldo": null
+     },
+     {
+      "id": 4,
+      "codigo": "ING-2026-00004",
+      "fecha_hora_pesaje": "2026-11-26T11:10:00Z",
+      "placa": "C9K-741",
+      "tipo_vehiculo": "EXTERNO",
+      "tipo_mineral": "Mineral óxido Pingüino",
+      "peso_bruto_tn": "34.60",
+      "peso_neto_tn": "22.50",
+      "pendiente_destare": false,
+      "estado": "REGISTRADO",
+      "estado_texto": "Registrado",
+      "motivo_anulacion": null,
+      "sin_respaldo_fotografico": false,
+      "motivo_sin_respaldo": null
+     },
+     {
+      "id": 3,
+      "codigo": "ING-2026-00003",
+      "fecha_hora_pesaje": "2026-11-26T11:00:00Z",
+      "placa": "F7T-615",
+      "tipo_vehiculo": "EXTERNO",
+      "tipo_mineral": "Mineral óxido Pingüino",
+      "peso_bruto_tn": "26.13",
+      "peso_neto_tn": "13.33",
+      "pendiente_destare": false,
+      "estado": "REGISTRADO",
+      "estado_texto": "Registrado",
+      "motivo_anulacion": null,
+      "sin_respaldo_fotografico": false,
+      "motivo_sin_respaldo": null
+     },
+     {
+      "id": 2,
+      "codigo": "ING-2026-00002",
+      "fecha_hora_pesaje": "2026-11-26T10:50:00Z",
+      "placa": "A7M-309",
+      "tipo_vehiculo": "PROPIO",
+      "tipo_mineral": "Mineral óxido Pingüino",
+      "peso_bruto_tn": "22.42",
+      "peso_neto_tn": "11.22",
+      "pendiente_destare": false,
+      "estado": "REGISTRADO",
+      "estado_texto": "Registrado",
+      "motivo_anulacion": null,
+      "sin_respaldo_fotografico": true,
+      "motivo_sin_respaldo": "Ticket extraviado o dañado"
+     }
+    ],
+    "ultimos_siete_dias": [
+     {
+      "fecha": "2026-11-21",
+      "toneladas": "0.00"
+     },
+     {
+      "fecha": "2026-11-22",
+      "toneladas": "0.00"
+     },
+     {
+      "fecha": "2026-11-23",
+      "toneladas": "0.00"
+     },
+     {
+      "fecha": "2026-11-24",
+      "toneladas": "0.00"
+     },
+     {
+      "fecha": "2026-11-25",
+      "toneladas": "80.31"
+     },
+     {
+      "fecha": "2026-11-26",
+      "toneladas": "74.20"
+     },
+     {
+      "fecha": "2026-11-27",
+      "toneladas": "0.00"
+     }
+    ]
+   },
+   "bytes": 2587
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/consulta/avisos/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 42,
+   "tipo": "application/json",
+   "json": {
+    "cantidad": 3,
+    "avisos": [
+     {
+      "tipo": "V4_JUSTIFICADA",
+      "titulo": "Advertencia V4 justificada en ING-2026-00004",
+      "detalle": "Peso neto 22.50 t sobre la capacidad",
+      "enlace": "/consulta/ingresos/4",
+      "ingreso": 4
+     },
+     {
+      "tipo": "LOTE",
+      "titulo": "Lote R12",
+      "detalle": "Sigue: Lote R12: falta ensacado",
+      "enlace": "/lotes/3",
+      "lote": 3
+     },
+     {
+      "tipo": "SIN_LOTE",
+      "titulo": "5 ingresos sin lote",
+      "detalle": "ING-2026-00004, ING-2026-00003, ING-2026-00002, ING-2026-00001, ING-2026-00010",
+      "enlace": "/lotes"
+     }
+    ],
+    "mensaje": null
+   },
+   "bytes": 484
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/consulta/inicio/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 33,
+   "tipo": "application/json",
+   "json": {
+    "fecha": "2026-11-27",
+    "ingresos_hoy": {
+     "cantidad": 0,
+     "ultimo": null,
+     "mensaje": "Aún no hay ingresos hoy",
+     "enlace": "/consulta/calendario"
+    },
+    "toneladas_hoy": {
+     "toneladas": "0.00",
+     "en_proceso": 0,
+     "mensaje": null,
+     "enlace": null
+    },
+    "pendientes_destare": {
+     "cantidad": 0,
+     "placas": [],
+     "enlace": "/ingresos/destares"
+    },
+    "lotes_en_proceso": {
+     "cantidad": 2,
+     "enlace": "/lotes"
+    },
+    "ultimos_ingresos": [
+     {
+      "id": 6,
+      "codigo": "ING-2026-00006",
+      "fecha_hora_pesaje": "2026-11-26T11:30:00Z",
+      "placa": "A7M-309",
+      "tipo_vehiculo": "PROPIO",
+      "tipo_mineral": "Mineral óxido Pingüino",
+      "peso_bruto_tn": "22.45",
+      "peso_neto_tn": "11.25",
+      "pendiente_destare": false,
+      "estado": "ANULADO",
+      "estado_texto": "Anulado",
+      "motivo_anulacion": "Prueba de regresión",
+      "sin_respaldo_fotografico": false,
+      "motivo_sin_respaldo": null
+     },
+     {
+      "id": 5,
+      "codigo": "ING-2026-00005",
+      "fecha_hora_pesaje": "2026-11-26T11:20:00Z",
+      "placa": "B5A-812",
+      "tipo_vehiculo": "EXTERNO",
+      "tipo_mineral": "Mineral óxido Pingüino",
+      "peso_bruto_tn": "27.14",
+      "peso_neto_tn": "14.54",
+      "pendiente_destare": false,
+      "estado": "REGISTRADO",
+      "estado_texto": "Registrado",
+      "motivo_anulacion": null,
+      "sin_respaldo_fotografico": false,
+      "motivo_sin_respaldo": null
+     },
+     {
+      "id": 4,
+      "codigo": "ING-2026-00004",
+      "fecha_hora_pesaje": "2026-11-26T11:10:00Z",
+      "placa": "C9K-741",
+      "tipo_vehiculo": "EXTERNO",
+      "tipo_mineral": "Mineral óxido Pingüino",
+      "peso_bruto_tn": "34.60",
+      "peso_neto_tn": "22.50",
+      "pendiente_destare": false,
+      "estado": "REGISTRADO",
+      "estado_texto": "Registrado",
+      "motivo_anulacion": null,
+      "sin_respaldo_fotografico": false,
+      "motivo_sin_respaldo": null
+     },
+     {
+      "id": 3,
+      "codigo": "ING-2026-00003",
+      "fecha_hora_pesaje": "2026-11-26T11:00:00Z",
+      "placa": "F7T-615",
+      "tipo_vehiculo": "EXTERNO",
+      "tipo_mineral": "Mineral óxido Pingüino",
+      "peso_bruto_tn": "26.13",
+      "peso_neto_tn": "13.33",
+      "pendiente_destare": false,
+      "estado": "REGISTRADO",
+      "estado_texto": "Registrado",
+      "motivo_anulacion": null,
+      "sin_respaldo_fotografico": false,
+      "motivo_sin_respaldo": null
+     },
+     {
+      "id": 2,
+      "codigo": "ING-2026-00002",
+      "fecha_hora_pesaje": "2026-11-26T10:50:00Z",
+      "placa": "A7M-309",
+      "tipo_vehiculo": "PROPIO",
+      "tipo_mineral": "Mineral óxido Pingüino",
+      "peso_bruto_tn": "22.42",
+      "peso_neto_tn": "11.22",
+      "pendiente_destare": false,
+      "estado": "REGISTRADO",
+      "estado_texto": "Registrado",
+      "motivo_anulacion": null,
+      "sin_respaldo_fotografico": true,
+      "motivo_sin_respaldo": "Ticket extraviado o dañado"
+     }
+    ],
+    "ultimos_siete_dias": [
+     {
+      "fecha": "2026-11-21",
+      "toneladas": "0.00"
+     },
+     {
+      "fecha": "2026-11-22",
+      "toneladas": "0.00"
+     },
+     {
+      "fecha": "2026-11-23",
+      "toneladas": "0.00"
+     },
+     {
+      "fecha": "2026-11-24",
+      "toneladas": "0.00"
+     },
+     {
+      "fecha": "2026-11-25",
+      "toneladas": "80.31"
+     },
+     {
+      "fecha": "2026-11-26",
+      "toneladas": "74.20"
+     },
+     {
+      "fecha": "2026-11-27",
+      "toneladas": "0.00"
+     }
+    ]
+   },
+   "bytes": 2575
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/consulta/avisos/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 19,
+   "tipo": "application/json",
+   "json": {
+    "cantidad": 2,
+    "avisos": [
+     {
+      "tipo": "V4_JUSTIFICADA",
+      "titulo": "Advertencia V4 justificada en ING-2026-00004",
+      "detalle": "Peso neto 22.50 t sobre la capacidad",
+      "enlace": "/consulta/ingresos/4",
+      "ingreso": 4
+     },
+     {
+      "tipo": "LOTE",
+      "titulo": "Lote R12",
+      "detalle": "Sigue: Lote R12: falta ensacado",
+      "enlace": "/lotes/3",
+      "lote": 3
+     }
+    ],
+    "mensaje": null
+   },
+   "bytes": 324
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/catalogo/vehiculos/",
+   "rol": "SUPERVISOR",
+   "codigo": 201,
+   "ms": 37,
+   "tipo": "application/json",
+   "json": {
+    "id": 8,
+    "placa": "K2P-904",
+    "titularidad": "PROPIO",
+    "capacidad_tn": "22.00",
+    "transportista": null,
+    "transportista_nombre": null,
+    "tara_tn": null,
+    "fecha_destare": null,
+    "usuario_destare": null,
+    "pendiente_destare": true,
+    "activo": true
+   },
+   "bytes": 219,
+   "enviado": {
+    "placa": "K2P-904",
+    "tipo_titularidad": "PROPIO",
+    "capacidad_tn": "22.00"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 107,
+   "tipo": "application/json",
+   "json": {
+    "borrador": ".eJyVjl1PgzA…",
+    "hora_inicio_registro": "2026-11-27T11:35:44.833617Z",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": null,
+    "reconocimiento": {
+     "exito": false,
+     "motor": "trocr-ticket",
+     "version_motor": "v1-35598224867a",
+     "umbral_confianza": 0.8,
+     "aviso": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente",
+     "campos": [
+      {
+       "nombre": "PLACA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "FECHA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "PESO_BRUTO",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      }
+     ]
+    },
+    "propuesta": {
+     "placa": null,
+     "fecha": null,
+     "peso_bruto_tn": null,
+     "hora": "06:35",
+     "hora_es_propuesta": true
+    },
+    "vehiculo": null,
+    "aviso_placa": null,
+    "inconsistencias": [],
+    "puede_agregar_tipo_mineral": false,
+    "aviso_tipo_mineral": "Si no está en la lista, pida a un administrativo que lo registre"
+   },
+   "bytes": 1259,
+   "archivos": {
+    "imagen": "ticket_legible.jpg"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "rol": "SUPERVISOR",
+   "codigo": 201,
+   "ms": 24,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Ingreso ING-2026-00013 registrado en proceso: pendiente del destare del vehículo K2P-904",
+    "id": 13,
+    "codigo": "ING-2026-00013",
+    "estado": "EN_PROCESO",
+    "placa": "K2P-904",
+    "vehiculo": 8,
+    "tipo_vehiculo": "PROPIO",
+    "tipo_mineral": 1,
+    "tipo_mineral_codigo": "MOA",
+    "tipo_mineral_nombre": "Mineral óxido Pingüino",
+    "fecha_hora_pesaje": "2026-11-26T09:15:00-05:00",
+    "hora_inicio_registro": "2026-11-27T06:35:44.833617-05:00",
+    "hora_fin_registro": "2026-11-27T06:35:44.925213-05:00",
+    "peso_bruto_tn": "26.00",
+    "tara_tn": null,
+    "peso_neto_tn": null,
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": "",
+    "motivo_sin_respaldo_texto": "",
+    "imagen_url": "/api/v1/ingresos/13/imagen/",
+    "registrado_por": "supervisor.prueba",
+    "motivo_anulacion": null,
+    "anulado_por": null,
+    "reconocimiento": {
+     "id": 6,
+     "hubo_reconocimiento": false,
+     "motivo": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente"
+    },
+    "correccion_revertible": null
+   },
+   "bytes": 925,
+   "enviado": {
+    "borrador": ".eJyVjl1PgzA…",
+    "placa": "K2P-904",
+    "fecha": "2026-11-26",
+    "hora": "09:15",
+    "peso_bruto_tn": "26.00",
+    "tipo_mineral": 1
+   }
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/consulta/avisos/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 30,
+   "tipo": "application/json",
+   "json": {
+    "cantidad": 3,
+    "avisos": [
+     {
+      "tipo": "DESTARE",
+      "titulo": "ING-2026-00013 espera el destare",
+      "detalle": "Vehículo K2P-904, peso bruto 26.00 t",
+      "enlace": "/ingresos/destares",
+      "ingreso": 13
+     },
+     {
+      "tipo": "V4_JUSTIFICADA",
+      "titulo": "Advertencia V4 justificada en ING-2026-00004",
+      "detalle": "Peso neto 22.50 t sobre la capacidad",
+      "enlace": "/consulta/ingresos/4",
+      "ingreso": 4
+     },
+     {
+      "tipo": "LOTE",
+      "titulo": "Lote R12",
+      "detalle": "Sigue: Lote R12: falta ensacado",
+      "enlace": "/lotes/3",
+      "lote": 3
+     }
+    ],
+    "mensaje": null
+   },
+   "bytes": 480
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/destares/",
+   "rol": "SUPERVISOR",
+   "codigo": 201,
+   "ms": 28,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Destare registrado",
+    "vehiculo": {
+     "id": 8,
+     "placa": "K2P-904",
+     "tara_tn": "11.90",
+     "fecha_destare": "2026-11-27T11:35:44.988671Z"
+    },
+    "ingresos": [
+     {
+      "id": 13,
+      "codigo": "ING-2026-00013",
+      "peso_bruto_tn": "26.00",
+      "peso_neto_tn": "14.10",
+      "estado": "REGISTRADO"
+     }
+    ]
+   },
+   "bytes": 252,
+   "enviado": {
+    "vehiculo": 8,
+    "tara_tn": "11.90"
+   }
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/consulta/avisos/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 32,
+   "tipo": "application/json",
+   "json": {
+    "cantidad": 2,
+    "avisos": [
+     {
+      "tipo": "V4_JUSTIFICADA",
+      "titulo": "Advertencia V4 justificada en ING-2026-00004",
+      "detalle": "Peso neto 22.50 t sobre la capacidad",
+      "enlace": "/consulta/ingresos/4",
+      "ingreso": 4
+     },
+     {
+      "tipo": "LOTE",
+      "titulo": "Lote R12",
+      "detalle": "Sigue: Lote R12: falta ensacado",
+      "enlace": "/lotes/3",
+      "lote": 3
+     }
+    ],
+    "mensaje": null
+   },
+   "bytes": 324
+  }
+ ]
+}

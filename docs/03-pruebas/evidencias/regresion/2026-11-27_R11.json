@@ -1,0 +1,512 @@
+{
+ "caso": "R11",
+ "titulo": "Reversión de la última corrección y su reflejo en el lote y en el consolidado",
+ "estado": "Aprobado",
+ "parcial": null,
+ "resultado_obtenido": [
+  "ING-2026-00005: neto en el lote 14,54 → 15,04 → 14,54 t; total del mes 114,31 → 114,81 → 114,31 t"
+ ],
+ "verificaciones": [
+  {
+   "descripcion": "Reversión de la última corrección aceptada",
+   "cumple": true,
+   "detalle": "(200, 'Corrección revertida en el ingreso ING-2026-00005 | ING-2026-00005 | REGISTRADO | B5A-812 | EXTERNO | MOA | Mineral óxido Pingüino | 2026-11-26T06:20:00-05:00 | 2026-11-27T06:35:41.480571-05:00 | 2026-11-27T06:35:41.597786-05:00 | 27.14 | 12.60 | 14.54 |  |  | /api/v1/ingresos/5/imagen/ | supervisor.prueba | No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente')"
+  },
+  {
+   "descripcion": "El lote refleja la corrección y su reversión",
+   "cumple": true,
+   "detalle": "14.54 → 15.04 → 14.54"
+  },
+  {
+   "descripcion": "El consolidado refleja la corrección y su reversión",
+   "cumple": true,
+   "detalle": "114.31 → 114.81 → 114.31 (diferencia esperada 0.50)"
+  }
+ ],
+ "error": null,
+ "peticiones": [
+  {
+   "metodo": "POST",
+   "ruta": "/lotes/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 201,
+   "ms": 43,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Lote Lote R11 abierto",
+    "id": 2,
+    "codigo": "LOT-2026-00002",
+    "nombre": "Lote R11",
+    "estado": "ABIERTO",
+    "fecha_apertura": "2026-11-27",
+    "fecha_inicio_recorrido": null,
+    "ruta": "",
+    "destino": "",
+    "destino_texto": "",
+    "observacion_cierre": "",
+    "fecha_cierre": null,
+    "usuario_cierre": null,
+    "composicion": [
+     {
+      "tipo_mineral": {
+       "id": 1,
+       "codigo": "MOA",
+       "nombre": "Mineral óxido Pingüino"
+      },
+      "otro_mineral": false,
+      "autorizacion": null,
+      "ingresos": [],
+      "cantidad": 0,
+      "toneladas": "0.00"
+     }
+    ],
+    "total": {
+     "ingresos": 0,
+     "toneladas": "0.00"
+    },
+    "partes": [],
+    "recorrido": [],
+    "bigbags": [],
+    "siguientes": [],
+    "pendientes": [
+     "el lote sigue abierto"
+    ]
+   },
+   "bytes": 592,
+   "enviado": {
+    "nombre": "Lote R11",
+    "tipo_mineral": 1,
+    "fecha_apertura": "2026-11-27"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/lotes/2/ingresos/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 52,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": null,
+    "id": 2,
+    "codigo": "LOT-2026-00002",
+    "nombre": "Lote R11",
+    "estado": "ABIERTO",
+    "fecha_apertura": "2026-11-27",
+    "fecha_inicio_recorrido": null,
+    "ruta": "",
+    "destino": "",
+    "destino_texto": "",
+    "observacion_cierre": "",
+    "fecha_cierre": null,
+    "usuario_cierre": null,
+    "composicion": [
+     {
+      "tipo_mineral": {
+       "id": 1,
+       "codigo": "MOA",
+       "nombre": "Mineral óxido Pingüino"
+      },
+      "otro_mineral": false,
+      "autorizacion": null,
+      "ingresos": [
+       {
+        "id": 5,
+        "codigo": "ING-2026-00005",
+        "fecha_hora_pesaje": "2026-11-26T11:20:00Z",
+        "peso_neto_tn": "14.54",
+        "estado": "REGISTRADO",
+        "tardio": false,
+        "secado_propio": false,
+        "otro_mineral": false
+       }
+      ],
+      "cantidad": 1,
+      "toneladas": "14.54"
+     }
+    ],
+    "total": {
+     "ingresos": 1,
+     "toneladas": "14.54"
+    },
+    "partes": [],
+    "recorrido": [],
+    "bigbags": [],
+    "siguientes": [],
+    "pendientes": [
+     "el lote sigue abierto"
+    ]
+   },
+   "bytes": 755,
+   "enviado": {
+    "ingresos": [
+     5
+    ],
+    "autorizacion": ""
+   }
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/lotes/2/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 19,
+   "tipo": "application/json",
+   "json": {
+    "id": 2,
+    "codigo": "LOT-2026-00002",
+    "nombre": "Lote R11",
+    "estado": "ABIERTO",
+    "fecha_apertura": "2026-11-27",
+    "fecha_inicio_recorrido": null,
+    "ruta": "",
+    "destino": "",
+    "destino_texto": "",
+    "observacion_cierre": "",
+    "fecha_cierre": null,
+    "usuario_cierre": null,
+    "composicion": [
+     {
+      "tipo_mineral": {
+       "id": 1,
+       "codigo": "MOA",
+       "nombre": "Mineral óxido Pingüino"
+      },
+      "otro_mineral": false,
+      "autorizacion": null,
+      "ingresos": [
+       {
+        "id": 5,
+        "codigo": "ING-2026-00005",
+        "fecha_hora_pesaje": "2026-11-26T11:20:00Z",
+        "peso_neto_tn": "14.54",
+        "estado": "REGISTRADO",
+        "tardio": false,
+        "secado_propio": false,
+        "otro_mineral": false
+       }
+      ],
+      "cantidad": 1,
+      "toneladas": "14.54"
+     }
+    ],
+    "total": {
+     "ingresos": 1,
+     "toneladas": "14.54"
+    },
+    "partes": [],
+    "recorrido": [],
+    "bigbags": [],
+    "siguientes": [],
+    "pendientes": [
+     "el lote sigue abierto"
+    ]
+   },
+   "bytes": 740
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/consolidacion/mensual/?anio=2026&mes=11",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 12,
+   "tipo": "application/json",
+   "json": {
+    "anio": 2026,
+    "mes": 11,
+    "tipos_mineral": [
+     {
+      "tipo_mineral": 1,
+      "codigo": "MOA",
+      "nombre": "Mineral óxido Pingüino",
+      "ingresos": 8,
+      "toneladas": "114.31",
+      "participacion": "100.00"
+     }
+    ],
+    "total_toneladas": "114.31",
+    "total_ingresos": 8,
+    "en_proceso": {
+     "cantidad": 0,
+     "codigos": []
+    },
+    "anulados_excluidos": 1,
+    "mensaje": null,
+    "en_proceso_mensaje": null,
+    "al_corte": "Total al corte de hoy, 27/11/2026"
+   },
+   "bytes": 367
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/ingresos/5/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 20,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Ingreso ING-2026-00005 actualizado",
+    "id": 5,
+    "codigo": "ING-2026-00005",
+    "estado": "REGISTRADO",
+    "placa": "B5A-812",
+    "vehiculo": 3,
+    "tipo_vehiculo": "EXTERNO",
+    "tipo_mineral": 1,
+    "tipo_mineral_codigo": "MOA",
+    "tipo_mineral_nombre": "Mineral óxido Pingüino",
+    "fecha_hora_pesaje": "2026-11-26T06:20:00-05:00",
+    "hora_inicio_registro": "2026-11-27T06:35:41.480571-05:00",
+    "hora_fin_registro": "2026-11-27T06:35:41.597786-05:00",
+    "peso_bruto_tn": "27.64",
+    "tara_tn": "12.60",
+    "peso_neto_tn": "15.04",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": "",
+    "motivo_sin_respaldo_texto": "",
+    "imagen_url": "/api/v1/ingresos/5/imagen/",
+    "registrado_por": "supervisor.prueba",
+    "motivo_anulacion": null,
+    "anulado_por": null,
+    "reconocimiento": {
+     "id": 4,
+     "hubo_reconocimiento": false,
+     "motivo": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente"
+    },
+    "correccion_revertible": 83
+   },
+   "bytes": 873,
+   "enviado": {
+    "peso_bruto_tn": "27.64",
+    "motivo": "Segunda corrección"
+   }
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/lotes/2/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 33,
+   "tipo": "application/json",
+   "json": {
+    "id": 2,
+    "codigo": "LOT-2026-00002",
+    "nombre": "Lote R11",
+    "estado": "ABIERTO",
+    "fecha_apertura": "2026-11-27",
+    "fecha_inicio_recorrido": null,
+    "ruta": "",
+    "destino": "",
+    "destino_texto": "",
+    "observacion_cierre": "",
+    "fecha_cierre": null,
+    "usuario_cierre": null,
+    "composicion": [
+     {
+      "tipo_mineral": {
+       "id": 1,
+       "codigo": "MOA",
+       "nombre": "Mineral óxido Pingüino"
+      },
+      "otro_mineral": false,
+      "autorizacion": null,
+      "ingresos": [
+       {
+        "id": 5,
+        "codigo": "ING-2026-00005",
+        "fecha_hora_pesaje": "2026-11-26T11:20:00Z",
+        "peso_neto_tn": "15.04",
+        "estado": "REGISTRADO",
+        "tardio": false,
+        "secado_propio": false,
+        "otro_mineral": false
+       }
+      ],
+      "cantidad": 1,
+      "toneladas": "15.04"
+     }
+    ],
+    "total": {
+     "ingresos": 1,
+     "toneladas": "15.04"
+    },
+    "partes": [],
+    "recorrido": [],
+    "bigbags": [],
+    "siguientes": [],
+    "pendientes": [
+     "el lote sigue abierto"
+    ]
+   },
+   "bytes": 740
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/consolidacion/mensual/?anio=2026&mes=11",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 12,
+   "tipo": "application/json",
+   "json": {
+    "anio": 2026,
+    "mes": 11,
+    "tipos_mineral": [
+     {
+      "tipo_mineral": 1,
+      "codigo": "MOA",
+      "nombre": "Mineral óxido Pingüino",
+      "ingresos": 8,
+      "toneladas": "114.81",
+      "participacion": "100.00"
+     }
+    ],
+    "total_toneladas": "114.81",
+    "total_ingresos": 8,
+    "en_proceso": {
+     "cantidad": 0,
+     "codigos": []
+    },
+    "anulados_excluidos": 1,
+    "mensaje": null,
+    "en_proceso_mensaje": null,
+    "al_corte": "Total al corte de hoy, 27/11/2026"
+   },
+   "bytes": 367
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/5/revertir-correccion/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 42,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Corrección revertida en el ingreso ING-2026-00005",
+    "id": 5,
+    "codigo": "ING-2026-00005",
+    "estado": "REGISTRADO",
+    "placa": "B5A-812",
+    "vehiculo": 3,
+    "tipo_vehiculo": "EXTERNO",
+    "tipo_mineral": 1,
+    "tipo_mineral_codigo": "MOA",
+    "tipo_mineral_nombre": "Mineral óxido Pingüino",
+    "fecha_hora_pesaje": "2026-11-26T06:20:00-05:00",
+    "hora_inicio_registro": "2026-11-27T06:35:41.480571-05:00",
+    "hora_fin_registro": "2026-11-27T06:35:41.597786-05:00",
+    "peso_bruto_tn": "27.14",
+    "tara_tn": "12.60",
+    "peso_neto_tn": "14.54",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": "",
+    "motivo_sin_respaldo_texto": "",
+    "imagen_url": "/api/v1/ingresos/5/imagen/",
+    "registrado_por": "supervisor.prueba",
+    "motivo_anulacion": null,
+    "anulado_por": null,
+    "reconocimiento": {
+     "id": 4,
+     "hubo_reconocimiento": false,
+     "motivo": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente"
+    },
+    "correccion_revertible": 17
+   },
+   "bytes": 889,
+   "enviado": {
+    "motivo": "La segunda corrección fue un error"
+   }
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/lotes/2/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 41,
+   "tipo": "application/json",
+   "json": {
+    "id": 2,
+    "codigo": "LOT-2026-00002",
+    "nombre": "Lote R11",
+    "estado": "ABIERTO",
+    "fecha_apertura": "2026-11-27",
+    "fecha_inicio_recorrido": null,
+    "ruta": "",
+    "destino": "",
+    "destino_texto": "",
+    "observacion_cierre": "",
+    "fecha_cierre": null,
+    "usuario_cierre": null,
+    "composicion": [
+     {
+      "tipo_mineral": {
+       "id": 1,
+       "codigo": "MOA",
+       "nombre": "Mineral óxido Pingüino"
+      },
+      "otro_mineral": false,
+      "autorizacion": null,
+      "ingresos": [
+       {
+        "id": 5,
+        "codigo": "ING-2026-00005",
+        "fecha_hora_pesaje": "2026-11-26T11:20:00Z",
+        "peso_neto_tn": "14.54",
+        "estado": "REGISTRADO",
+        "tardio": false,
+        "secado_propio": false,
+        "otro_mineral": false
+       }
+      ],
+      "cantidad": 1,
+      "toneladas": "14.54"
+     }
+    ],
+    "total": {
+     "ingresos": 1,
+     "toneladas": "14.54"
+    },
+    "partes": [],
+    "recorrido": [],
+    "bigbags": [],
+    "siguientes": [],
+    "pendientes": [
+     "el lote sigue abierto"
+    ]
+   },
+   "bytes": 740
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/consolidacion/mensual/?anio=2026&mes=11",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 24,
+   "tipo": "application/json",
+   "json": {
+    "anio": 2026,
+    "mes": 11,
+    "tipos_mineral": [
+     {
+      "tipo_mineral": 1,
+      "codigo": "MOA",
+      "nombre": "Mineral óxido Pingüino",
+      "ingresos": 8,
+      "toneladas": "114.31",
+      "participacion": "100.00"
+     }
+    ],
+    "total_toneladas": "114.31",
+    "total_ingresos": 8,
+    "en_proceso": {
+     "cantidad": 0,
+     "codigos": []
+    },
+    "anulados_excluidos": 1,
+    "mensaje": null,
+    "en_proceso_mensaje": null,
+    "al_corte": "Total al corte de hoy, 27/11/2026"
+   },
+   "bytes": 367
+  }
+ ]
+}

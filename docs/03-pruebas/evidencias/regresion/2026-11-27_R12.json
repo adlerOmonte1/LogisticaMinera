@@ -1,0 +1,822 @@
+{
+ "caso": "R12",
+ "titulo": "Retiro de un ingreso antes del zarandeo y su rechazo después",
+ "estado": "Aprobado",
+ "parcial": null,
+ "resultado_obtenido": [
+  "LOT-2026-00003: retiro tras el secado aceptado; tras el zarandeo, rechazo «El mineral del ingreso ING-2026-00011 ya pasó por zarandeo o molienda»"
+ ],
+ "verificaciones": [
+  {
+   "descripcion": "Retiro tras el secado aceptado",
+   "cumple": true,
+   "detalle": "(200, 'Ingreso retirado del lote')"
+  },
+  {
+   "descripcion": "Retiro tras el zarandeo rechazado",
+   "cumple": true,
+   "detalle": "(409, 'El mineral del ingreso ING-2026-00011 ya pasó por zarandeo o molienda')"
+  }
+ ],
+ "error": null,
+ "peticiones": [
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 29,
+   "tipo": "application/json",
+   "json": {
+    "borrador": ".eJyrVipVsjL…",
+    "hora_inicio_registro": "2026-11-27T11:35:44.072440Z",
+    "sin_respaldo_fotografico": true,
+    "motivo_sin_respaldo": "TICKET_EXTRAVIADO",
+    "reconocimiento": null,
+    "propuesta": {
+     "placa": null,
+     "fecha": null,
+     "peso_bruto_tn": null,
+     "hora": "06:35",
+     "hora_es_propuesta": true
+    },
+    "vehiculo": null,
+    "aviso_placa": null,
+    "inconsistencias": [],
+    "puede_agregar_tipo_mineral": false,
+    "aviso_tipo_mineral": "Si no está en la lista, pida a un administrativo que lo registre"
+   },
+   "bytes": 628,
+   "enviado_formulario": {
+    "sin_foto": "true",
+    "motivo_sin_respaldo": "TICKET_EXTRAVIADO"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "rol": "SUPERVISOR",
+   "codigo": 201,
+   "ms": 20,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Ingreso registrado con el código ING-2026-00010",
+    "id": 10,
+    "codigo": "ING-2026-00010",
+    "estado": "REGISTRADO",
+    "placa": "F7T-615",
+    "vehiculo": 7,
+    "tipo_vehiculo": "EXTERNO",
+    "tipo_mineral": 1,
+    "tipo_mineral_codigo": "MOA",
+    "tipo_mineral_nombre": "Mineral óxido Pingüino",
+    "fecha_hora_pesaje": "2026-11-25T08:10:00-05:00",
+    "hora_inicio_registro": "2026-11-27T06:35:44.072440-05:00",
+    "hora_fin_registro": "2026-11-27T06:35:44.082748-05:00",
+    "peso_bruto_tn": "26.19",
+    "tara_tn": "12.80",
+    "peso_neto_tn": "13.39",
+    "sin_respaldo_fotografico": true,
+    "motivo_sin_respaldo": "TICKET_EXTRAVIADO",
+    "motivo_sin_respaldo_texto": "Ticket extraviado o dañado",
+    "imagen_url": null,
+    "registrado_por": "supervisor.prueba",
+    "motivo_anulacion": null,
+    "anulado_por": null,
+    "reconocimiento": {
+     "id": null,
+     "hubo_reconocimiento": false,
+     "motivo": "Registrado sin fotografía del ticket"
+    },
+    "correccion_revertible": null
+   },
+   "bytes": 860,
+   "enviado": {
+    "borrador": ".eJyrVipVsjL…",
+    "placa": "F7T-615",
+    "fecha": "2026-11-25",
+    "hora": "08:10",
+    "peso_bruto_tn": "26.19",
+    "tipo_mineral": 1
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 26,
+   "tipo": "application/json",
+   "json": {
+    "borrador": ".eJyrVipVsjL…",
+    "hora_inicio_registro": "2026-11-27T11:35:44.118585Z",
+    "sin_respaldo_fotografico": true,
+    "motivo_sin_respaldo": "TICKET_EXTRAVIADO",
+    "reconocimiento": null,
+    "propuesta": {
+     "placa": null,
+     "fecha": null,
+     "peso_bruto_tn": null,
+     "hora": "06:35",
+     "hora_es_propuesta": true
+    },
+    "vehiculo": null,
+    "aviso_placa": null,
+    "inconsistencias": [],
+    "puede_agregar_tipo_mineral": false,
+    "aviso_tipo_mineral": "Si no está en la lista, pida a un administrativo que lo registre"
+   },
+   "bytes": 628,
+   "enviado_formulario": {
+    "sin_foto": "true",
+    "motivo_sin_respaldo": "TICKET_EXTRAVIADO"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "rol": "SUPERVISOR",
+   "codigo": 201,
+   "ms": 42,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Ingreso registrado con el código ING-2026-00011",
+    "id": 11,
+    "codigo": "ING-2026-00011",
+    "estado": "REGISTRADO",
+    "placa": "F7T-615",
+    "vehiculo": 7,
+    "tipo_vehiculo": "EXTERNO",
+    "tipo_mineral": 1,
+    "tipo_mineral_codigo": "MOA",
+    "tipo_mineral_nombre": "Mineral óxido Pingüino",
+    "fecha_hora_pesaje": "2026-11-25T08:20:00-05:00",
+    "hora_inicio_registro": "2026-11-27T06:35:44.118585-05:00",
+    "hora_fin_registro": "2026-11-27T06:35:44.150074-05:00",
+    "peso_bruto_tn": "26.20",
+    "tara_tn": "12.80",
+    "peso_neto_tn": "13.40",
+    "sin_respaldo_fotografico": true,
+    "motivo_sin_respaldo": "TICKET_EXTRAVIADO",
+    "motivo_sin_respaldo_texto": "Ticket extraviado o dañado",
+    "imagen_url": null,
+    "registrado_por": "supervisor.prueba",
+    "motivo_anulacion": null,
+    "anulado_por": null,
+    "reconocimiento": {
+     "id": null,
+     "hubo_reconocimiento": false,
+     "motivo": "Registrado sin fotografía del ticket"
+    },
+    "correccion_revertible": null
+   },
+   "bytes": 860,
+   "enviado": {
+    "borrador": ".eJyrVipVsjL…",
+    "placa": "F7T-615",
+    "fecha": "2026-11-25",
+    "hora": "08:20",
+    "peso_bruto_tn": "26.20",
+    "tipo_mineral": 1
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 10,
+   "tipo": "application/json",
+   "json": {
+    "borrador": ".eJyrVipVsjL…",
+    "hora_inicio_registro": "2026-11-27T11:35:44.170348Z",
+    "sin_respaldo_fotografico": true,
+    "motivo_sin_respaldo": "TICKET_EXTRAVIADO",
+    "reconocimiento": null,
+    "propuesta": {
+     "placa": null,
+     "fecha": null,
+     "peso_bruto_tn": null,
+     "hora": "06:35",
+     "hora_es_propuesta": true
+    },
+    "vehiculo": null,
+    "aviso_placa": null,
+    "inconsistencias": [],
+    "puede_agregar_tipo_mineral": false,
+    "aviso_tipo_mineral": "Si no está en la lista, pida a un administrativo que lo registre"
+   },
+   "bytes": 628,
+   "enviado_formulario": {
+    "sin_foto": "true",
+    "motivo_sin_respaldo": "TICKET_EXTRAVIADO"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "rol": "SUPERVISOR",
+   "codigo": 201,
+   "ms": 20,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Ingreso registrado con el código ING-2026-00012",
+    "id": 12,
+    "codigo": "ING-2026-00012",
+    "estado": "REGISTRADO",
+    "placa": "F7T-615",
+    "vehiculo": 7,
+    "tipo_vehiculo": "EXTERNO",
+    "tipo_mineral": 1,
+    "tipo_mineral_codigo": "MOA",
+    "tipo_mineral_nombre": "Mineral óxido Pingüino",
+    "fecha_hora_pesaje": "2026-11-25T08:30:00-05:00",
+    "hora_inicio_registro": "2026-11-27T06:35:44.170348-05:00",
+    "hora_fin_registro": "2026-11-27T06:35:44.180829-05:00",
+    "peso_bruto_tn": "26.21",
+    "tara_tn": "12.80",
+    "peso_neto_tn": "13.41",
+    "sin_respaldo_fotografico": true,
+    "motivo_sin_respaldo": "TICKET_EXTRAVIADO",
+    "motivo_sin_respaldo_texto": "Ticket extraviado o dañado",
+    "imagen_url": null,
+    "registrado_por": "supervisor.prueba",
+    "motivo_anulacion": null,
+    "anulado_por": null,
+    "reconocimiento": {
+     "id": null,
+     "hubo_reconocimiento": false,
+     "motivo": "Registrado sin fotografía del ticket"
+    },
+    "correccion_revertible": null
+   },
+   "bytes": 860,
+   "enviado": {
+    "borrador": ".eJyrVipVsjL…",
+    "placa": "F7T-615",
+    "fecha": "2026-11-25",
+    "hora": "08:30",
+    "peso_bruto_tn": "26.21",
+    "tipo_mineral": 1
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/lotes/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 201,
+   "ms": 24,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Lote Lote R12 abierto",
+    "id": 3,
+    "codigo": "LOT-2026-00003",
+    "nombre": "Lote R12",
+    "estado": "ABIERTO",
+    "fecha_apertura": "2026-11-27",
+    "fecha_inicio_recorrido": null,
+    "ruta": "",
+    "destino": "",
+    "destino_texto": "",
+    "observacion_cierre": "",
+    "fecha_cierre": null,
+    "usuario_cierre": null,
+    "composicion": [
+     {
+      "tipo_mineral": {
+       "id": 1,
+       "codigo": "MOA",
+       "nombre": "Mineral óxido Pingüino"
+      },
+      "otro_mineral": false,
+      "autorizacion": null,
+      "ingresos": [],
+      "cantidad": 0,
+      "toneladas": "0.00"
+     }
+    ],
+    "total": {
+     "ingresos": 0,
+     "toneladas": "0.00"
+    },
+    "partes": [],
+    "recorrido": [],
+    "bigbags": [],
+    "siguientes": [],
+    "pendientes": [
+     "el lote sigue abierto"
+    ]
+   },
+   "bytes": 592,
+   "enviado": {
+    "nombre": "Lote R12",
+    "tipo_mineral": 1,
+    "fecha_apertura": "2026-11-27"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/lotes/3/ingresos/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 47,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": null,
+    "id": 3,
+    "codigo": "LOT-2026-00003",
+    "nombre": "Lote R12",
+    "estado": "ABIERTO",
+    "fecha_apertura": "2026-11-27",
+    "fecha_inicio_recorrido": null,
+    "ruta": "",
+    "destino": "",
+    "destino_texto": "",
+    "observacion_cierre": "",
+    "fecha_cierre": null,
+    "usuario_cierre": null,
+    "composicion": [
+     {
+      "tipo_mineral": {
+       "id": 1,
+       "codigo": "MOA",
+       "nombre": "Mineral óxido Pingüino"
+      },
+      "otro_mineral": false,
+      "autorizacion": null,
+      "ingresos": [
+       {
+        "id": 10,
+        "codigo": "ING-2026-00010",
+        "fecha_hora_pesaje": "2026-11-25T13:10:00Z",
+        "peso_neto_tn": "13.39",
+        "estado": "REGISTRADO",
+        "tardio": false,
+        "secado_propio": false,
+        "otro_mineral": false
+       },
+       {
+        "id": 11,
+        "codigo": "ING-2026-00011",
+        "fecha_hora_pesaje": "2026-11-25T13:20:00Z",
+        "peso_neto_tn": "13.40",
+        "estado": "REGISTRADO",
+        "tardio": false,
+        "secado_propio": false,
+        "otro_mineral": false
+       },
+       {
+        "id": 12,
+        "codigo": "ING-2026-00012",
+        "fecha_hora_pesaje": "2026-11-25T13:30:00Z",
+        "peso_neto_tn": "13.41",
+        "estado": "REGISTRADO",
+        "tardio": false,
+        "secado_propio": false,
+        "otro_mineral": false
+       }
+      ],
+      "cantidad": 3,
+      "toneladas": "40.20"
+     }
+    ],
+    "total": {
+     "ingresos": 3,
+     "toneladas": "40.20"
+    },
+    "partes": [],
+    "recorrido": [],
+    "bigbags": [],
+    "siguientes": [],
+    "pendientes": [
+     "el lote sigue abierto"
+    ]
+   },
+   "bytes": 1120,
+   "enviado": {
+    "ingresos": [
+     10,
+     11,
+     12
+    ],
+    "autorizacion": ""
+   }
+  },
+  {
+   "metodo": "PATCH",
+   "ruta": "/lotes/3/iniciar-recorrido/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 45,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Recorrido del lote Lote R12 iniciado",
+    "id": 3,
+    "codigo": "LOT-2026-00003",
+    "nombre": "Lote R12",
+    "estado": "EN_RECORRIDO",
+    "fecha_apertura": "2026-11-27",
+    "fecha_inicio_recorrido": "2026-11-27T06:35:44.296128-05:00",
+    "ruta": "",
+    "destino": "",
+    "destino_texto": "",
+    "observacion_cierre": "",
+    "fecha_cierre": null,
+    "usuario_cierre": null,
+    "composicion": [
+     {
+      "tipo_mineral": {
+       "id": 1,
+       "codigo": "MOA",
+       "nombre": "Mineral óxido Pingüino"
+      },
+      "otro_mineral": false,
+      "autorizacion": null,
+      "ingresos": [
+       {
+        "id": 10,
+        "codigo": "ING-2026-00010",
+        "fecha_hora_pesaje": "2026-11-25T13:10:00Z",
+        "peso_neto_tn": "13.39",
+        "estado": "REGISTRADO",
+        "tardio": false,
+        "secado_propio": false,
+        "otro_mineral": false
+       },
+       {
+        "id": 11,
+        "codigo": "ING-2026-00011",
+        "fecha_hora_pesaje": "2026-11-25T13:20:00Z",
+        "peso_neto_tn": "13.40",
+        "estado": "REGISTRADO",
+        "tardio": false,
+        "secado_propio": false,
+        "otro_mineral": false
+       },
+       {
+        "id": 12,
+        "codigo": "ING-2026-00012",
+        "fecha_hora_pesaje": "2026-11-25T13:30:00Z",
+        "peso_neto_tn": "13.41",
+        "estado": "REGISTRADO",
+        "tardio": false,
+        "secado_propio": false,
+        "otro_mineral": false
+       }
+      ],
+      "cantidad": 3,
+      "toneladas": "40.20"
+     }
+    ],
+    "total": {
+     "ingresos": 3,
+     "toneladas": "40.20"
+    },
+    "partes": [],
+    "recorrido": [],
+    "bigbags": [],
+    "siguientes": [
+     {
+      "carga": "Lote R12",
+      "parte": null,
+      "ingreso": null,
+      "etapa": "SECADO",
+      "elegir_ruta": false
+     }
+    ],
+    "pendientes": [
+     "falta el secado del lote"
+    ]
+   },
+   "bytes": 1277,
+   "enviado": {}
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/lotes/3/etapas/",
+   "rol": "SUPERVISOR",
+   "codigo": 201,
+   "ms": 50,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Etapa Secado registrada para Lote R12",
+    "paso": {
+     "id": 6,
+     "etapa": "SECADO",
+     "carga": "Lote R12"
+    },
+    "id": 3,
+    "codigo": "LOT-2026-00003",
+    "nombre": "Lote R12",
+    "estado": "EN_RECORRIDO",
+    "fecha_apertura": "2026-11-27",
+    "fecha_inicio_recorrido": "2026-11-27T06:35:44.296128-05:00",
+    "ruta": "",
+    "destino": "",
+    "destino_texto": "",
+    "observacion_cierre": "",
+    "fecha_cierre": null,
+    "usuario_cierre": null,
+    "composicion": [
+     {
+      "tipo_mineral": {
+       "id": 1,
+       "codigo": "MOA",
+       "nombre": "Mineral óxido Pingüino"
+      },
+      "otro_mineral": false,
+      "autorizacion": null,
+      "ingresos": [
+       {
+        "id": 10,
+        "codigo": "ING-2026-00010",
+        "fecha_hora_pesaje": "2026-11-25T13:10:00Z",
+        "peso_neto_tn": "13.39",
+        "estado": "REGISTRADO",
+        "tardio": false,
+        "secado_propio": false,
+        "otro_mineral": false
+       },
+       {
+        "id": 11,
+        "codigo": "ING-2026-00011",
+        "fecha_hora_pesaje": "2026-11-25T13:20:00Z",
+        "peso_neto_tn": "13.40",
+        "estado": "REGISTRADO",
+        "tardio": false,
+        "secado_propio": false,
+        "otro_mineral": false
+       },
+       {
+        "id": 12,
+        "codigo": "ING-2026-00012",
+        "fecha_hora_pesaje": "2026-11-25T13:30:00Z",
+        "peso_neto_tn": "13.41",
+        "estado": "REGISTRADO",
+        "tardio": false,
+        "secado_propio": false,
+        "otro_mineral": false
+       }
+      ],
+      "cantidad": 3,
+      "toneladas": "40.20"
+     }
+    ],
+    "total": {
+     "ingresos": 3,
+     "toneladas": "40.20"
+    },
+    "partes": [],
+    "recorrido": [
+     {
+      "id": 6,
+      "etapa": "SECADO",
+      "etapa_texto": "Secado",
+      "carga": "Lote R12",
+      "parte": null,
+      "ingreso_tardio": null,
+      "fecha_hora": "2026-11-27T11:35:44.342896Z",
+      "usuario": "supervisor.prueba",
+      "horas_molienda": null,
+      "observacion": ""
+     }
+    ],
+    "bigbags": [],
+    "siguientes": [
+     {
+      "carga": "Lote R12",
+      "parte": null,
+      "ingreso": null,
+      "etapa": null,
+      "elegir_ruta": true
+     }
+    ],
+    "pendientes": [
+     "Lote R12: definir la ruta"
+    ]
+   },
+   "bytes": 1540,
+   "enviado": {
+    "etapa": "SECADO"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/lotes/3/ingresos/10/retirar/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 30,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Ingreso retirado del lote",
+    "id": 3,
+    "codigo": "LOT-2026-00003",
+    "nombre": "Lote R12",
+    "estado": "EN_RECORRIDO",
+    "fecha_apertura": "2026-11-27",
+    "fecha_inicio_recorrido": "2026-11-27T06:35:44.296128-05:00",
+    "ruta": "",
+    "destino": "",
+    "destino_texto": "",
+    "observacion_cierre": "",
+    "fecha_cierre": null,
+    "usuario_cierre": null,
+    "composicion": [
+     {
+      "tipo_mineral": {
+       "id": 1,
+       "codigo": "MOA",
+       "nombre": "Mineral óxido Pingüino"
+      },
+      "otro_mineral": false,
+      "autorizacion": null,
+      "ingresos": [
+       {
+        "id": 11,
+        "codigo": "ING-2026-00011",
+        "fecha_hora_pesaje": "2026-11-25T13:20:00Z",
+        "peso_neto_tn": "13.40",
+        "estado": "REGISTRADO",
+        "tardio": false,
+        "secado_propio": false,
+        "otro_mineral": false
+       },
+       {
+        "id": 12,
+        "codigo": "ING-2026-00012",
+        "fecha_hora_pesaje": "2026-11-25T13:30:00Z",
+        "peso_neto_tn": "13.41",
+        "estado": "REGISTRADO",
+        "tardio": false,
+        "secado_propio": false,
+        "otro_mineral": false
+       }
+      ],
+      "cantidad": 2,
+      "toneladas": "26.81"
+     }
+    ],
+    "total": {
+     "ingresos": 2,
+     "toneladas": "26.81"
+    },
+    "partes": [],
+    "recorrido": [
+     {
+      "id": 6,
+      "etapa": "SECADO",
+      "etapa_texto": "Secado",
+      "carga": "Lote R12",
+      "parte": null,
+      "ingreso_tardio": null,
+      "fecha_hora": "2026-11-27T11:35:44.342896Z",
+      "usuario": "supervisor.prueba",
+      "horas_molienda": null,
+      "observacion": ""
+     }
+    ],
+    "bigbags": [],
+    "siguientes": [
+     {
+      "carga": "Lote R12",
+      "parte": null,
+      "ingreso": null,
+      "etapa": null,
+      "elegir_ruta": true
+     }
+    ],
+    "pendientes": [
+     "Lote R12: definir la ruta"
+    ]
+   },
+   "bytes": 1294,
+   "enviado": {}
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/lotes/3/etapas/",
+   "rol": "SUPERVISOR",
+   "codigo": 201,
+   "ms": 46,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Etapa Zarandeo registrada para Lote R12",
+    "paso": {
+     "id": 7,
+     "etapa": "ZARANDEO",
+     "carga": "Lote R12"
+    },
+    "id": 3,
+    "codigo": "LOT-2026-00003",
+    "nombre": "Lote R12",
+    "estado": "EN_RECORRIDO",
+    "fecha_apertura": "2026-11-27",
+    "fecha_inicio_recorrido": "2026-11-27T06:35:44.296128-05:00",
+    "ruta": "ZARANDEO_ENSACADO",
+    "destino": "",
+    "destino_texto": "",
+    "observacion_cierre": "",
+    "fecha_cierre": null,
+    "usuario_cierre": null,
+    "composicion": [
+     {
+      "tipo_mineral": {
+       "id": 1,
+       "codigo": "MOA",
+       "nombre": "Mineral óxido Pingüino"
+      },
+      "otro_mineral": false,
+      "autorizacion": null,
+      "ingresos": [
+       {
+        "id": 11,
+        "codigo": "ING-2026-00011",
+        "fecha_hora_pesaje": "2026-11-25T13:20:00Z",
+        "peso_neto_tn": "13.40",
+        "estado": "REGISTRADO",
+        "tardio": false,
+        "secado_propio": false,
+        "otro_mineral": false
+       },
+       {
+        "id": 12,
+        "codigo": "ING-2026-00012",
+        "fecha_hora_pesaje": "2026-11-25T13:30:00Z",
+        "peso_neto_tn": "13.41",
+        "estado": "REGISTRADO",
+        "tardio": false,
+        "secado_propio": false,
+        "otro_mineral": false
+       }
+      ],
+      "cantidad": 2,
+      "toneladas": "26.81"
+     }
+    ],
+    "total": {
+     "ingresos": 2,
+     "toneladas": "26.81"
+    },
+    "partes": [],
+    "recorrido": [
+     {
+      "id": 6,
+      "etapa": "SECADO",
+      "etapa_texto": "Secado",
+      "carga": "Lote R12",
+      "parte": null,
+      "ingreso_tardio": null,
+      "fecha_hora": "2026-11-27T11:35:44.342896Z",
+      "usuario": "supervisor.prueba",
+      "horas_molienda": null,
+      "observacion": ""
+     },
+     {
+      "id": 7,
+      "etapa": "ZARANDEO",
+      "etapa_texto": "Zarandeo",
+      "carga": "Lote R12",
+      "parte": null,
+      "ingreso_tardio": null,
+      "fecha_hora": "2026-11-27T11:35:44.419750Z",
+      "usuario": "supervisor.prueba",
+      "horas_molienda": null,
+      "observacion": ""
+     }
+    ],
+    "bigbags": [],
+    "siguientes": [
+     {
+      "carga": "Lote R12",
+      "parte": null,
+      "ingreso": null,
+      "etapa": "ENSACADO",
+      "elegir_ruta": false
+     }
+    ],
+    "pendientes": [
+     "Lote R12: falta ensacado"
+    ]
+   },
+   "bytes": 1604,
+   "enviado": {
+    "ruta": "ZARANDEO_ENSACADO"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/lotes/3/ingresos/11/retirar/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 409,
+   "ms": 34,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "YA_TRANSFORMADO",
+    "mensaje": "El mineral del ingreso ING-2026-00011 ya pasó por zarandeo o molienda",
+    "detalles": {}
+   },
+   "bytes": 125,
+   "enviado": {}
+  }
+ ]
+}

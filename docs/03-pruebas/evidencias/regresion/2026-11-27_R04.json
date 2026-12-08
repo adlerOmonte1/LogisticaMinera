@@ -1,0 +1,233 @@
+{
+ "caso": "R04",
+ "titulo": "Confirmación con V4: exige justificación y no bloquea",
+ "estado": "Aprobado",
+ "parcial": null,
+ "resultado_obtenido": [
+  "Neto 50 % sobre la capacidad: pide justificación y registra ING-2026-00004 con ella"
+ ],
+ "verificaciones": [
+  {
+   "descripcion": "V4 sin justificación: exige justificación",
+   "cumple": true,
+   "detalle": "INCONSISTENCIAS | Debe indicar la justificación del peso fuera de rango | V4 | peso_bruto_tn | El peso neto está fuera del rango de carga del vehículo C9K-741 | V4 | Debe indicar la justificación del peso fuera de rango"
+  },
+  {
+   "descripcion": "V4 justificada: no bloquea",
+   "cumple": true,
+   "detalle": "201"
+  }
+ ],
+ "error": null,
+ "peticiones": [
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 118,
+   "tipo": "application/json",
+   "json": {
+    "borrador": ".eJyVjl1PgzA…",
+    "hora_inicio_registro": "2026-11-27T11:35:41.177407Z",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": null,
+    "reconocimiento": {
+     "exito": false,
+     "motor": "trocr-ticket",
+     "version_motor": "v1-35598224867a",
+     "umbral_confianza": 0.8,
+     "aviso": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente",
+     "campos": [
+      {
+       "nombre": "PLACA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "FECHA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "PESO_BRUTO",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      }
+     ]
+    },
+    "propuesta": {
+     "placa": null,
+     "fecha": null,
+     "peso_bruto_tn": null,
+     "hora": "06:35",
+     "hora_es_propuesta": true
+    },
+    "vehiculo": null,
+    "aviso_placa": null,
+    "inconsistencias": [],
+    "puede_agregar_tipo_mineral": false,
+    "aviso_tipo_mineral": "Si no está en la lista, pida a un administrativo que lo registre"
+   },
+   "bytes": 1259,
+   "archivos": {
+    "imagen": "ticket_legible.jpg"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "rol": "SUPERVISOR",
+   "codigo": 400,
+   "ms": 51,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "INCONSISTENCIAS",
+    "mensaje": "Debe indicar la justificación del peso fuera de rango",
+    "detalles": {
+     "inconsistencias": [
+      {
+       "regla": "V4",
+       "campo": "peso_bruto_tn",
+       "mensaje": "El peso neto está fuera del rango de carga del vehículo C9K-741",
+       "bloqueante": false,
+       "exige_justificacion": true
+      }
+     ],
+     "justificaciones_faltantes": [
+      {
+       "regla": "V4",
+       "mensaje": "Debe indicar la justificación del peso fuera de rango"
+      }
+     ]
+    }
+   },
+   "bytes": 403,
+   "enviado": {
+    "borrador": ".eJyVjl1PgzA…",
+    "placa": "C9K-741",
+    "fecha": "2026-11-26",
+    "hora": "06:10",
+    "peso_bruto_tn": "34.60",
+    "tipo_mineral": 1
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 112,
+   "tipo": "application/json",
+   "json": {
+    "borrador": ".eJyVjl1rgzA…",
+    "hora_inicio_registro": "2026-11-27T11:35:41.348110Z",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": null,
+    "reconocimiento": {
+     "exito": false,
+     "motor": "trocr-ticket",
+     "version_motor": "v1-35598224867a",
+     "umbral_confianza": 0.8,
+     "aviso": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente",
+     "campos": [
+      {
+       "nombre": "PLACA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "FECHA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "PESO_BRUTO",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      }
+     ]
+    },
+    "propuesta": {
+     "placa": null,
+     "fecha": null,
+     "peso_bruto_tn": null,
+     "hora": "06:35",
+     "hora_es_propuesta": true
+    },
+    "vehiculo": null,
+    "aviso_placa": null,
+    "inconsistencias": [],
+    "puede_agregar_tipo_mineral": false,
+    "aviso_tipo_mineral": "Si no está en la lista, pida a un administrativo que lo registre"
+   },
+   "bytes": 1257,
+   "archivos": {
+    "imagen": "ticket_legible.jpg"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "rol": "SUPERVISOR",
+   "codigo": 201,
+   "ms": 39,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Ingreso registrado con el código ING-2026-00004",
+    "id": 4,
+    "codigo": "ING-2026-00004",
+    "estado": "REGISTRADO",
+    "placa": "C9K-741",
+    "vehiculo": 4,
+    "tipo_vehiculo": "EXTERNO",
+    "tipo_mineral": 1,
+    "tipo_mineral_codigo": "MOA",
+    "tipo_mineral_nombre": "Mineral óxido Pingüino",
+    "fecha_hora_pesaje": "2026-11-26T06:10:00-05:00",
+    "hora_inicio_registro": "2026-11-27T06:35:41.348110-05:00",
+    "hora_fin_registro": "2026-11-27T06:35:41.457342-05:00",
+    "peso_bruto_tn": "34.60",
+    "tara_tn": "12.10",
+    "peso_neto_tn": "22.50",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": "",
+    "motivo_sin_respaldo_texto": "",
+    "imagen_url": "/api/v1/ingresos/4/imagen/",
+    "registrado_por": "supervisor.prueba",
+    "motivo_anulacion": null,
+    "anulado_por": null,
+    "reconocimiento": {
+     "id": 3,
+     "hubo_reconocimiento": false,
+     "motivo": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente"
+    },
+    "correccion_revertible": null
+   },
+   "bytes": 889,
+   "enviado": {
+    "borrador": ".eJyVjl1rgzA…",
+    "placa": "C9K-741",
+    "fecha": "2026-11-26",
+    "hora": "06:10",
+    "peso_bruto_tn": "34.60",
+    "tipo_mineral": 1,
+    "justificaciones": {
+     "V4": "Sobrecarga autorizada"
+    }
+   }
+  }
+ ]
+}

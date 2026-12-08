@@ -1,0 +1,1092 @@
+{
+ "caso": "CP03",
+ "titulo": "Detección de las cinco inconsistencias (RF03)",
+ "estado": "Aprobado",
+ "parcial": null,
+ "resultado_obtenido": [
+  "V1 y V4 rechazan sin justificación y registran con ella; V2, V3 y V5 bloquean; cada rechazo trae el mensaje literal de la regla"
+ ],
+ "verificaciones": [
+  {
+   "descripcion": "Ingreso original para V1 registrado",
+   "cumple": true,
+   "detalle": "201"
+  },
+  {
+   "descripcion": "V1 sin justificación: rechazo con el mensaje de la regla",
+   "cumple": true,
+   "detalle": "INCONSISTENCIAS | Debe indicar la justificación del posible duplicado | V1 | peso_bruto_tn | El ticket parece duplicado: ya existe el ingreso ING-2026-00003 con la misma placa, fecha y peso | V1 | Debe indicar la justificación del posible duplicado"
+  },
+  {
+   "descripcion": "V1 con justificación: se registra (no bloquea)",
+   "cumple": true,
+   "detalle": "201"
+  },
+  {
+   "descripcion": "V2 bloquea con su mensaje",
+   "cumple": true,
+   "detalle": "INCONSISTENCIAS | Debe corregir o justificar las inconsistencias señaladas | V2 | peso_bruto_tn | La tara no puede ser mayor o igual que el peso bruto"
+  },
+  {
+   "descripcion": "V2 no se puede justificar",
+   "cumple": true,
+   "detalle": "400"
+  },
+  {
+   "descripcion": "V3 bloquea con su mensaje",
+   "cumple": true,
+   "detalle": "INCONSISTENCIAS | Debe corregir o justificar las inconsistencias señaladas | V3 | placa | La placa no tiene un formato válido"
+  },
+  {
+   "descripcion": "V4 sin justificación: rechazo con el mensaje de la regla",
+   "cumple": true,
+   "detalle": "INCONSISTENCIAS | Debe indicar la justificación del peso fuera de rango | V4 | peso_bruto_tn | El peso neto está fuera del rango de carga del vehículo C9K-741 | V4 | Debe indicar la justificación del peso fuera de rango"
+  },
+  {
+   "descripcion": "V4 con justificación: se registra (no bloquea)",
+   "cumple": true,
+   "detalle": "201"
+  },
+  {
+   "descripcion": "V5 bloquea con su mensaje",
+   "cumple": true,
+   "detalle": "INCONSISTENCIAS | Debe corregir o justificar las inconsistencias señaladas | V5 | fecha | La fecha del ticket no puede ser posterior a la fecha de registro"
+  },
+  {
+   "descripcion": "Resultado de validación consultable (V1 justificado)",
+   "cumple": true,
+   "detalle": "200"
+  },
+  {
+   "descripcion": "Resultado de validación consultable (V4 justificado)",
+   "cumple": true,
+   "detalle": "200"
+  }
+ ],
+ "error": null,
+ "peticiones": [
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 91,
+   "tipo": "application/json",
+   "json": {
+    "borrador": ".eJyVjk1rg0A…",
+    "hora_inicio_registro": "2026-11-27T02:38:41.564727Z",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": null,
+    "reconocimiento": {
+     "exito": false,
+     "motor": "trocr-ticket",
+     "version_motor": "v1-35598224867a",
+     "umbral_confianza": 0.8,
+     "aviso": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente",
+     "campos": [
+      {
+       "nombre": "PLACA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "FECHA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "PESO_BRUTO",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      }
+     ]
+    },
+    "propuesta": {
+     "placa": null,
+     "fecha": null,
+     "peso_bruto_tn": null,
+     "hora": "21:38",
+     "hora_es_propuesta": true
+    },
+    "vehiculo": null,
+    "aviso_placa": null,
+    "inconsistencias": [],
+    "puede_agregar_tipo_mineral": false,
+    "aviso_tipo_mineral": "Si no está en la lista, pida a un administrativo que lo registre"
+   },
+   "bytes": 1257,
+   "archivos": {
+    "imagen": "ticket_legible.jpg"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "rol": "SUPERVISOR",
+   "codigo": 201,
+   "ms": 26,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Ingreso registrado con el código ING-2026-00003",
+    "id": 3,
+    "codigo": "ING-2026-00003",
+    "estado": "REGISTRADO",
+    "placa": "A7M-309",
+    "vehiculo": 2,
+    "tipo_vehiculo": "PROPIO",
+    "tipo_mineral": 1,
+    "tipo_mineral_codigo": "MOA",
+    "tipo_mineral_nombre": "Mineral óxido Pingüino",
+    "fecha_hora_pesaje": "2026-11-25T08:00:00-05:00",
+    "hora_inicio_registro": "2026-11-26T21:38:41.564727-05:00",
+    "hora_fin_registro": "2026-11-26T21:38:41.657604-05:00",
+    "peso_bruto_tn": "22.42",
+    "tara_tn": "11.20",
+    "peso_neto_tn": "11.22",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": "",
+    "motivo_sin_respaldo_texto": "",
+    "imagen_url": "/api/v1/ingresos/3/imagen/",
+    "registrado_por": "supervisor.prueba",
+    "motivo_anulacion": null,
+    "anulado_por": null,
+    "reconocimiento": {
+     "id": 3,
+     "hubo_reconocimiento": false,
+     "motivo": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente"
+    },
+    "correccion_revertible": null
+   },
+   "bytes": 888,
+   "enviado": {
+    "borrador": ".eJyVjk1rg0A…",
+    "placa": "A7M-309",
+    "fecha": "2026-11-25",
+    "hora": "08:00",
+    "peso_bruto_tn": "22.42",
+    "tipo_mineral": 1
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 118,
+   "tipo": "application/json",
+   "json": {
+    "borrador": ".eJyVjltLw0A…",
+    "hora_inicio_registro": "2026-11-27T02:38:41.699870Z",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": null,
+    "reconocimiento": {
+     "exito": false,
+     "motor": "trocr-ticket",
+     "version_motor": "v1-35598224867a",
+     "umbral_confianza": 0.8,
+     "aviso": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente",
+     "campos": [
+      {
+       "nombre": "PLACA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "FECHA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "PESO_BRUTO",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      }
+     ]
+    },
+    "propuesta": {
+     "placa": null,
+     "fecha": null,
+     "peso_bruto_tn": null,
+     "hora": "21:38",
+     "hora_es_propuesta": true
+    },
+    "vehiculo": null,
+    "aviso_placa": null,
+    "inconsistencias": [],
+    "puede_agregar_tipo_mineral": false,
+    "aviso_tipo_mineral": "Si no está en la lista, pida a un administrativo que lo registre"
+   },
+   "bytes": 1257,
+   "archivos": {
+    "imagen": "ticket_legible.jpg"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "rol": "SUPERVISOR",
+   "codigo": 400,
+   "ms": 23,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "INCONSISTENCIAS",
+    "mensaje": "Debe indicar la justificación del posible duplicado",
+    "detalles": {
+     "inconsistencias": [
+      {
+       "regla": "V1",
+       "campo": "peso_bruto_tn",
+       "mensaje": "El ticket parece duplicado: ya existe el ingreso ING-2026-00003 con la misma placa, fecha y peso",
+       "bloqueante": false,
+       "exige_justificacion": true
+      }
+     ],
+     "justificaciones_faltantes": [
+      {
+       "regla": "V1",
+       "mensaje": "Debe indicar la justificación del posible duplicado"
+      }
+     ]
+    }
+   },
+   "bytes": 430,
+   "enviado": {
+    "borrador": ".eJyVjltLw0A…",
+    "placa": "A7M-309",
+    "fecha": "2026-11-25",
+    "hora": "08:00",
+    "peso_bruto_tn": "22.42",
+    "tipo_mineral": 1
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 89,
+   "tipo": "application/json",
+   "json": {
+    "borrador": ".eJyVjktPg0A…",
+    "hora_inicio_registro": "2026-11-27T02:38:41.822094Z",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": null,
+    "reconocimiento": {
+     "exito": false,
+     "motor": "trocr-ticket",
+     "version_motor": "v1-35598224867a",
+     "umbral_confianza": 0.8,
+     "aviso": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente",
+     "campos": [
+      {
+       "nombre": "PLACA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "FECHA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "PESO_BRUTO",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      }
+     ]
+    },
+    "propuesta": {
+     "placa": null,
+     "fecha": null,
+     "peso_bruto_tn": null,
+     "hora": "21:38",
+     "hora_es_propuesta": true
+    },
+    "vehiculo": null,
+    "aviso_placa": null,
+    "inconsistencias": [],
+    "puede_agregar_tipo_mineral": false,
+    "aviso_tipo_mineral": "Si no está en la lista, pida a un administrativo que lo registre"
+   },
+   "bytes": 1257,
+   "archivos": {
+    "imagen": "ticket_legible.jpg"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "rol": "SUPERVISOR",
+   "codigo": 201,
+   "ms": 26,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Ingreso registrado con el código ING-2026-00004",
+    "id": 4,
+    "codigo": "ING-2026-00004",
+    "estado": "REGISTRADO",
+    "placa": "A7M-309",
+    "vehiculo": 2,
+    "tipo_vehiculo": "PROPIO",
+    "tipo_mineral": 1,
+    "tipo_mineral_codigo": "MOA",
+    "tipo_mineral_nombre": "Mineral óxido Pingüino",
+    "fecha_hora_pesaje": "2026-11-25T08:00:00-05:00",
+    "hora_inicio_registro": "2026-11-26T21:38:41.822094-05:00",
+    "hora_fin_registro": "2026-11-26T21:38:41.914872-05:00",
+    "peso_bruto_tn": "22.42",
+    "tara_tn": "11.20",
+    "peso_neto_tn": "11.22",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": "",
+    "motivo_sin_respaldo_texto": "",
+    "imagen_url": "/api/v1/ingresos/4/imagen/",
+    "registrado_por": "supervisor.prueba",
+    "motivo_anulacion": null,
+    "anulado_por": null,
+    "reconocimiento": {
+     "id": 4,
+     "hubo_reconocimiento": false,
+     "motivo": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente"
+    },
+    "correccion_revertible": null
+   },
+   "bytes": 888,
+   "enviado": {
+    "borrador": ".eJyVjktPg0A…",
+    "placa": "A7M-309",
+    "fecha": "2026-11-25",
+    "hora": "08:00",
+    "peso_bruto_tn": "22.42",
+    "tipo_mineral": 1,
+    "justificaciones": {
+     "V1": "Segundo viaje con el mismo peso"
+    }
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 111,
+   "tipo": "application/json",
+   "json": {
+    "borrador": ".eJyVjktrg0A…",
+    "hora_inicio_registro": "2026-11-27T02:38:41.950187Z",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": null,
+    "reconocimiento": {
+     "exito": false,
+     "motor": "trocr-ticket",
+     "version_motor": "v1-35598224867a",
+     "umbral_confianza": 0.8,
+     "aviso": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente",
+     "campos": [
+      {
+       "nombre": "PLACA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "FECHA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "PESO_BRUTO",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      }
+     ]
+    },
+    "propuesta": {
+     "placa": null,
+     "fecha": null,
+     "peso_bruto_tn": null,
+     "hora": "21:38",
+     "hora_es_propuesta": true
+    },
+    "vehiculo": null,
+    "aviso_placa": null,
+    "inconsistencias": [],
+    "puede_agregar_tipo_mineral": false,
+    "aviso_tipo_mineral": "Si no está en la lista, pida a un administrativo que lo registre"
+   },
+   "bytes": 1256,
+   "archivos": {
+    "imagen": "ticket_legible.jpg"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "rol": "SUPERVISOR",
+   "codigo": 400,
+   "ms": 38,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "INCONSISTENCIAS",
+    "mensaje": "Debe corregir o justificar las inconsistencias señaladas",
+    "detalles": {
+     "inconsistencias": [
+      {
+       "regla": "V2",
+       "campo": "peso_bruto_tn",
+       "mensaje": "La tara no puede ser mayor o igual que el peso bruto",
+       "bloqueante": true,
+       "exige_justificacion": false
+      }
+     ],
+     "justificaciones_faltantes": []
+    }
+   },
+   "bytes": 312,
+   "enviado": {
+    "borrador": ".eJyVjktrg0A…",
+    "placa": "B5A-812",
+    "fecha": "2026-11-25",
+    "hora": "09:00",
+    "peso_bruto_tn": "12.60",
+    "tipo_mineral": 1
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 89,
+   "tipo": "application/json",
+   "json": {
+    "borrador": ".eJyVjs1ugzA…",
+    "hora_inicio_registro": "2026-11-27T02:38:42.087184Z",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": null,
+    "reconocimiento": {
+     "exito": false,
+     "motor": "trocr-ticket",
+     "version_motor": "v1-35598224867a",
+     "umbral_confianza": 0.8,
+     "aviso": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente",
+     "campos": [
+      {
+       "nombre": "PLACA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "FECHA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "PESO_BRUTO",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      }
+     ]
+    },
+    "propuesta": {
+     "placa": null,
+     "fecha": null,
+     "peso_bruto_tn": null,
+     "hora": "21:38",
+     "hora_es_propuesta": true
+    },
+    "vehiculo": null,
+    "aviso_placa": null,
+    "inconsistencias": [],
+    "puede_agregar_tipo_mineral": false,
+    "aviso_tipo_mineral": "Si no está en la lista, pida a un administrativo que lo registre"
+   },
+   "bytes": 1259,
+   "archivos": {
+    "imagen": "ticket_legible.jpg"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "rol": "SUPERVISOR",
+   "codigo": 400,
+   "ms": 34,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "INCONSISTENCIAS",
+    "mensaje": "Debe corregir o justificar las inconsistencias señaladas",
+    "detalles": {
+     "inconsistencias": [
+      {
+       "regla": "V2",
+       "campo": "peso_bruto_tn",
+       "mensaje": "La tara no puede ser mayor o igual que el peso bruto",
+       "bloqueante": true,
+       "exige_justificacion": false
+      }
+     ],
+     "justificaciones_faltantes": []
+    }
+   },
+   "bytes": 312,
+   "enviado": {
+    "borrador": ".eJyVjs1ugzA…",
+    "placa": "B5A-812",
+    "fecha": "2026-11-25",
+    "hora": "09:00",
+    "peso_bruto_tn": "12.60",
+    "tipo_mineral": 1,
+    "justificaciones": {
+     "V2": "Intento de justificar"
+    }
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 108,
+   "tipo": "application/json",
+   "json": {
+    "borrador": ".eJyVjltPg0A…",
+    "hora_inicio_registro": "2026-11-27T02:38:42.228740Z",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": null,
+    "reconocimiento": {
+     "exito": false,
+     "motor": "trocr-ticket",
+     "version_motor": "v1-35598224867a",
+     "umbral_confianza": 0.8,
+     "aviso": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente",
+     "campos": [
+      {
+       "nombre": "PLACA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "FECHA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "PESO_BRUTO",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      }
+     ]
+    },
+    "propuesta": {
+     "placa": null,
+     "fecha": null,
+     "peso_bruto_tn": null,
+     "hora": "21:38",
+     "hora_es_propuesta": true
+    },
+    "vehiculo": null,
+    "aviso_placa": null,
+    "inconsistencias": [],
+    "puede_agregar_tipo_mineral": false,
+    "aviso_tipo_mineral": "Si no está en la lista, pida a un administrativo que lo registre"
+   },
+   "bytes": 1259,
+   "archivos": {
+    "imagen": "ticket_legible.jpg"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "rol": "SUPERVISOR",
+   "codigo": 400,
+   "ms": 32,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "INCONSISTENCIAS",
+    "mensaje": "Debe corregir o justificar las inconsistencias señaladas",
+    "detalles": {
+     "inconsistencias": [
+      {
+       "regla": "V3",
+       "campo": "placa",
+       "mensaje": "La placa no tiene un formato válido",
+       "bloqueante": true,
+       "exige_justificacion": false
+      }
+     ],
+     "justificaciones_faltantes": []
+    }
+   },
+   "bytes": 288,
+   "enviado": {
+    "borrador": ".eJyVjltPg0A…",
+    "placa": "V2KX-841",
+    "fecha": "2026-11-25",
+    "hora": "09:10",
+    "peso_bruto_tn": "24.43",
+    "tipo_mineral": 1
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 107,
+   "tipo": "application/json",
+   "json": {
+    "borrador": ".eJyVjktrg0A…",
+    "hora_inicio_registro": "2026-11-27T02:38:42.352490Z",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": null,
+    "reconocimiento": {
+     "exito": false,
+     "motor": "trocr-ticket",
+     "version_motor": "v1-35598224867a",
+     "umbral_confianza": 0.8,
+     "aviso": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente",
+     "campos": [
+      {
+       "nombre": "PLACA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "FECHA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "PESO_BRUTO",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      }
+     ]
+    },
+    "propuesta": {
+     "placa": null,
+     "fecha": null,
+     "peso_bruto_tn": null,
+     "hora": "21:38",
+     "hora_es_propuesta": true
+    },
+    "vehiculo": null,
+    "aviso_placa": null,
+    "inconsistencias": [],
+    "puede_agregar_tipo_mineral": false,
+    "aviso_tipo_mineral": "Si no está en la lista, pida a un administrativo que lo registre"
+   },
+   "bytes": 1257,
+   "archivos": {
+    "imagen": "ticket_legible.jpg"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "rol": "SUPERVISOR",
+   "codigo": 400,
+   "ms": 17,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "INCONSISTENCIAS",
+    "mensaje": "Debe indicar la justificación del peso fuera de rango",
+    "detalles": {
+     "inconsistencias": [
+      {
+       "regla": "V4",
+       "campo": "peso_bruto_tn",
+       "mensaje": "El peso neto está fuera del rango de carga del vehículo C9K-741",
+       "bloqueante": false,
+       "exige_justificacion": true
+      }
+     ],
+     "justificaciones_faltantes": [
+      {
+       "regla": "V4",
+       "mensaje": "Debe indicar la justificación del peso fuera de rango"
+      }
+     ]
+    }
+   },
+   "bytes": 403,
+   "enviado": {
+    "borrador": ".eJyVjktrg0A…",
+    "placa": "C9K-741",
+    "fecha": "2026-11-25",
+    "hora": "09:20",
+    "peso_bruto_tn": "30.10",
+    "tipo_mineral": 1
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 95,
+   "tipo": "application/json",
+   "json": {
+    "borrador": ".eJyVjl9rgzA…",
+    "hora_inicio_registro": "2026-11-27T02:38:42.476282Z",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": null,
+    "reconocimiento": {
+     "exito": false,
+     "motor": "trocr-ticket",
+     "version_motor": "v1-35598224867a",
+     "umbral_confianza": 0.8,
+     "aviso": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente",
+     "campos": [
+      {
+       "nombre": "PLACA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "FECHA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "PESO_BRUTO",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      }
+     ]
+    },
+    "propuesta": {
+     "placa": null,
+     "fecha": null,
+     "peso_bruto_tn": null,
+     "hora": "21:38",
+     "hora_es_propuesta": true
+    },
+    "vehiculo": null,
+    "aviso_placa": null,
+    "inconsistencias": [],
+    "puede_agregar_tipo_mineral": false,
+    "aviso_tipo_mineral": "Si no está en la lista, pida a un administrativo que lo registre"
+   },
+   "bytes": 1259,
+   "archivos": {
+    "imagen": "ticket_legible.jpg"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "rol": "SUPERVISOR",
+   "codigo": 201,
+   "ms": 41,
+   "tipo": "application/json",
+   "json": {
+    "mensaje": "Ingreso registrado con el código ING-2026-00005",
+    "id": 5,
+    "codigo": "ING-2026-00005",
+    "estado": "REGISTRADO",
+    "placa": "C9K-741",
+    "vehiculo": 4,
+    "tipo_vehiculo": "EXTERNO",
+    "tipo_mineral": 1,
+    "tipo_mineral_codigo": "MOA",
+    "tipo_mineral_nombre": "Mineral óxido Pingüino",
+    "fecha_hora_pesaje": "2026-11-25T09:20:00-05:00",
+    "hora_inicio_registro": "2026-11-26T21:38:42.476282-05:00",
+    "hora_fin_registro": "2026-11-26T21:38:42.588898-05:00",
+    "peso_bruto_tn": "30.10",
+    "tara_tn": "12.10",
+    "peso_neto_tn": "18.00",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": "",
+    "motivo_sin_respaldo_texto": "",
+    "imagen_url": "/api/v1/ingresos/5/imagen/",
+    "registrado_por": "supervisor.prueba",
+    "motivo_anulacion": null,
+    "anulado_por": null,
+    "reconocimiento": {
+     "id": 5,
+     "hubo_reconocimiento": false,
+     "motivo": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente"
+    },
+    "correccion_revertible": null
+   },
+   "bytes": 889,
+   "enviado": {
+    "borrador": ".eJyVjl9rgzA…",
+    "placa": "C9K-741",
+    "fecha": "2026-11-25",
+    "hora": "09:20",
+    "peso_bruto_tn": "30.10",
+    "tipo_mineral": 1,
+    "justificaciones": {
+     "V4": "Sobrecarga autorizada por jefatura"
+    }
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/borradores/",
+   "rol": "SUPERVISOR",
+   "codigo": 200,
+   "ms": 108,
+   "tipo": "application/json",
+   "json": {
+    "borrador": ".eJyVjktLw0A…",
+    "hora_inicio_registro": "2026-11-27T02:38:42.632088Z",
+    "sin_respaldo_fotografico": false,
+    "motivo_sin_respaldo": null,
+    "reconocimiento": {
+     "exito": false,
+     "motor": "trocr-ticket",
+     "version_motor": "v1-35598224867a",
+     "umbral_confianza": 0.8,
+     "aviso": "No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente",
+     "campos": [
+      {
+       "nombre": "PLACA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "FECHA",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      },
+      {
+       "nombre": "PESO_BRUTO",
+       "valor": null,
+       "confianza": null,
+       "dudoso": false,
+       "aviso": null
+      }
+     ]
+    },
+    "propuesta": {
+     "placa": null,
+     "fecha": null,
+     "peso_bruto_tn": null,
+     "hora": "21:38",
+     "hora_es_propuesta": true
+    },
+    "vehiculo": null,
+    "aviso_placa": null,
+    "inconsistencias": [],
+    "puede_agregar_tipo_mineral": false,
+    "aviso_tipo_mineral": "Si no está en la lista, pida a un administrativo que lo registre"
+   },
+   "bytes": 1257,
+   "archivos": {
+    "imagen": "ticket_legible.jpg"
+   }
+  },
+  {
+   "metodo": "POST",
+   "ruta": "/ingresos/",
+   "rol": "SUPERVISOR",
+   "codigo": 400,
+   "ms": 33,
+   "tipo": "application/json",
+   "json": {
+    "codigo": "INCONSISTENCIAS",
+    "mensaje": "Debe corregir o justificar las inconsistencias señaladas",
+    "detalles": {
+     "inconsistencias": [
+      {
+       "regla": "V5",
+       "campo": "fecha",
+       "mensaje": "La fecha del ticket no puede ser posterior a la fecha de registro",
+       "bloqueante": true,
+       "exige_justificacion": false
+      }
+     ],
+     "justificaciones_faltantes": []
+    }
+   },
+   "bytes": 317,
+   "enviado": {
+    "borrador": ".eJyVjktLw0A…",
+    "placa": "F7T-615",
+    "fecha": "2026-11-27",
+    "hora": "09:30",
+    "peso_bruto_tn": "26.14",
+    "tipo_mineral": 1
+   }
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/ingresos/4/validaciones/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 29,
+   "tipo": "application/json",
+   "json": [
+    {
+     "id": 16,
+     "regla": "V1",
+     "momento": "CONFIRMACION",
+     "cumple": false,
+     "detalle": "placa=A7M-309 fecha=2026-11-25 peso_bruto_tn=22.42 coincide con ING-2026-00003",
+     "resolucion": "JUSTIFICADA",
+     "justificacion": "Segundo viaje con el mismo peso",
+     "fecha_hora": "2026-11-26T21:38:41.914872-05:00"
+    },
+    {
+     "id": 17,
+     "regla": "V2",
+     "momento": "CONFIRMACION",
+     "cumple": true,
+     "detalle": "",
+     "resolucion": "NO_APLICA",
+     "justificacion": "",
+     "fecha_hora": "2026-11-26T21:38:41.914872-05:00"
+    },
+    {
+     "id": 18,
+     "regla": "V3",
+     "momento": "CONFIRMACION",
+     "cumple": true,
+     "detalle": "",
+     "resolucion": "NO_APLICA",
+     "justificacion": "",
+     "fecha_hora": "2026-11-26T21:38:41.914872-05:00"
+    },
+    {
+     "id": 19,
+     "regla": "V4",
+     "momento": "CONFIRMACION",
+     "cumple": true,
+     "detalle": "",
+     "resolucion": "NO_APLICA",
+     "justificacion": "",
+     "fecha_hora": "2026-11-26T21:38:41.914872-05:00"
+    },
+    {
+     "id": 20,
+     "regla": "V5",
+     "momento": "CONFIRMACION",
+     "cumple": true,
+     "detalle": "",
+     "resolucion": "NO_APLICA",
+     "justificacion": "",
+     "fecha_hora": "2026-11-26T21:38:41.914872-05:00"
+    }
+   ],
+   "bytes": 948
+  },
+  {
+   "metodo": "GET",
+   "ruta": "/ingresos/5/validaciones/",
+   "rol": "ADMINISTRATIVO",
+   "codigo": 200,
+   "ms": 31,
+   "tipo": "application/json",
+   "json": [
+    {
+     "id": 21,
+     "regla": "V1",
+     "momento": "CONFIRMACION",
+     "cumple": true,
+     "detalle": "",
+     "resolucion": "NO_APLICA",
+     "justificacion": "",
+     "fecha_hora": "2026-11-26T21:38:42.588898-05:00"
+    },
+    {
+     "id": 22,
+     "regla": "V2",
+     "momento": "CONFIRMACION",
+     "cumple": true,
+     "detalle": "",
+     "resolucion": "NO_APLICA",
+     "justificacion": "",
+     "fecha_hora": "2026-11-26T21:38:42.588898-05:00"
+    },
+    {
+     "id": 23,
+     "regla": "V3",
+     "momento": "CONFIRMACION",
+     "cumple": true,
+     "detalle": "",
+     "resolucion": "NO_APLICA",
+     "justificacion": "",
+     "fecha_hora": "2026-11-26T21:38:42.588898-05:00"
+    },
+    {
+     "id": 24,
+     "regla": "V4",
+     "momento": "CONFIRMACION",
+     "cumple": false,
+     "detalle": "peso_neto_tn=18.00 capacidad_tn=15.00",
+     "resolucion": "JUSTIFICADA",
+     "justificacion": "Sobrecarga autorizada por jefatura",
+     "fecha_hora": "2026-11-26T21:38:42.588898-05:00"
+    },
+    {
+     "id": 25,
+     "regla": "V5",
+     "momento": "CONFIRMACION",
+     "cumple": true,
+     "detalle": "",
+     "resolucion": "NO_APLICA",
+     "justificacion": "",
+     "fecha_hora": "2026-11-26T21:38:42.588898-05:00"
+    }
+   ],
+   "bytes": 910
+  }
+ ]
+}

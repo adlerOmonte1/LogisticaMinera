@@ -1,0 +1,165 @@
+{
+ "fecha": "2026-11-26",
+ "commit": "4ea05a1",
+ "base": "http://localhost:8000/api/v1",
+ "observaciones": {
+  "M09_busqueda_por_codigo_de_lote": {
+   "codigo_lote": "LOT-2026-00001",
+   "eventos_del_lote": 7,
+   "encontrados_por_codigo": 1,
+   "referencia_en_eventos_de_lote": [
+    "None"
+   ]
+  }
+ },
+ "casos": [
+  {
+   "caso": "CP01",
+   "titulo": "Registro de un ingreso con imagen del ticket (RF01)",
+   "estado": "Aprobado",
+   "parcial": null,
+   "verificaciones": 16,
+   "cumplidas": 16,
+   "resultado_obtenido": [
+    "(a) ING-2026-00001 quedó Registrado con la hora del pesaje en 06:50, inicio y fin del registro asignados por el servidor y peso neto de 12,61 t (24,41 − 11,80); la imagen se recuperó (77472 bytes)",
+    "(b) La placa nueva se rechazó con el aviso de alta; tras el alta, ING-2026-00002 quedó En proceso sin peso neto y, con el destare de 12,00 t, pasó a Registrado con 18,40 t"
+   ],
+   "evidencia": "docs/03-pruebas/evidencias/casos-de-prueba/2026-11-26_CP01.json"
+  },
+  {
+   "caso": "CP02",
+   "titulo": "Reconocimiento de la placa, la fecha y el peso bruto con su confianza (RF02)",
+   "estado": "No ejecutado (parcial)",
+   "parcial": "El motor configurado (trocr) no leyó el ticket sintético de postman/archivos; el conjunto de tickets reales del plan (§4.1) no está en el repositorio y D-12 sigue provisional. Los valores con su confianza y el resaltado de los dudosos no pudieron verificarse",
+   "verificaciones": 4,
+   "cumplidas": 4,
+   "resultado_obtenido": [
+    "El borrador presentó los tres campos con su confianza, la hora propuesta y ni tara ni neto. El motor trocr-ticket v1-35598224867a (umbral 0,80) terminó sin lectura: «No fue posible leer el ticket. Tome una nueva fotografía o ingrese los datos manualmente»; respuesta en 109 ms"
+   ],
+   "evidencia": "docs/03-pruebas/evidencias/casos-de-prueba/2026-11-26_CP02.json"
+  },
+  {
+   "caso": "CP03",
+   "titulo": "Detección de las cinco inconsistencias (RF03)",
+   "estado": "Aprobado",
+   "parcial": null,
+   "verificaciones": 11,
+   "cumplidas": 11,
+   "resultado_obtenido": [
+    "V1 y V4 rechazan sin justificación y registran con ella; V2, V3 y V5 bloquean; cada rechazo trae el mensaje literal de la regla"
+   ],
+   "evidencia": "docs/03-pruebas/evidencias/casos-de-prueba/2026-11-26_CP03.json"
+  },
+  {
+   "caso": "CP04",
+   "titulo": "Corrección manual de un dato reconocido (RF04)",
+   "estado": "No ejecutado (parcial)",
+   "parcial": "Sin un ticket que el motor lea no hay campo de baja confianza que corregir antes de confirmar (precondición del caso). Se verificó la separación entre valor reconocido y confirmado con los campos vacíos completados a mano",
+   "verificaciones": 2,
+   "cumplidas": 2,
+   "resultado_obtenido": [
+    "El reconocimiento guardó cada campo con su valor reconocido y su valor confirmado por separado: PLACA, reconocido sin valor y confirmado F7T-615; FECHA, reconocido sin valor y confirmado 2026-11-25; PESO_BRUTO, reconocido sin valor y confirmado 26,15"
+   ],
+   "evidencia": "docs/03-pruebas/evidencias/casos-de-prueba/2026-11-26_CP04.json"
+  },
+  {
+   "caso": "CP05",
+   "titulo": "Asignación del código único, sin duplicados (RF05)",
+   "estado": "Aprobado",
+   "parcial": null,
+   "verificaciones": 13,
+   "cumplidas": 13,
+   "resultado_obtenido": [
+    "Diez consecutivos: ING-2026-00007 a ING-2026-00016; simultáneos: ING-2026-00017 y ING-2026-00018; sin repeticiones ni saltos"
+   ],
+   "evidencia": "docs/03-pruebas/evidencias/casos-de-prueba/2026-11-26_CP05.json"
+  },
+  {
+   "caso": "CP06",
+   "titulo": "Registro del tipo de mineral y del tipo de vehículo (RF06)",
+   "estado": "Aprobado",
+   "parcial": null,
+   "verificaciones": 9,
+   "cumplidas": 9,
+   "resultado_obtenido": [
+    "ING-2026-00019: V2K-841, propio y tara 11,80 t tomados del catálogo; mineral MOB",
+    "ING-2026-00020: B5A-812, externo y tara 12,60 t tomados del catálogo; mineral MOA"
+   ],
+   "evidencia": "docs/03-pruebas/evidencias/casos-de-prueba/2026-11-26_CP06.json"
+  },
+  {
+   "caso": "CP07",
+   "titulo": "Vínculo del ingreso con las etapas de su ruta (RF07)",
+   "estado": "Aprobado",
+   "parcial": null,
+   "verificaciones": 14,
+   "cumplidas": 14,
+   "resultado_obtenido": [
+    "Lote A: secado, zarandeo y ensacado; molienda rechazada; trazabilidad 3 de 3. Lote B dividido 1/3 y 2/3; trazabilidad 4 de 4"
+   ],
+   "evidencia": "docs/03-pruebas/evidencias/casos-de-prueba/2026-11-26_CP07.json"
+  },
+  {
+   "caso": "CP08",
+   "titulo": "Consulta por placa y fecha con presentación del ticket (RF08)",
+   "estado": "Aprobado",
+   "parcial": null,
+   "verificaciones": 6,
+   "cumplidas": 6,
+   "resultado_obtenido": [
+    "ING-2026-00001 se encontró con la placa «V2K» y la fecha 2026-11-25; búsqueda, detalle e imagen en 54 ms por la API",
+    "ING-2026-00007: señalado sin respaldo fotográfico, motivo «Ticket extraviado o dañado»; ticket responde 400",
+    "Interfaz: búsqueda, ticket ampliado y marca sin respaldo; ver 2026-11-26_CP08_interfaz.md"
+   ],
+   "evidencia": "docs/03-pruebas/evidencias/casos-de-prueba/2026-11-26_CP08.json"
+  },
+  {
+   "caso": "CP09",
+   "titulo": "Total acumulado mensual y su exportación (RF09)",
+   "estado": "Aprobado",
+   "parcial": null,
+   "verificaciones": 9,
+   "cumplidas": 9,
+   "resultado_obtenido": [
+    "Consolidado en pantalla: MOA 289,30 t, MOB 12,78 t; archivo XLSX con las mismas cifras; anulado y En proceso fuera del total"
+   ],
+   "evidencia": "docs/03-pruebas/evidencias/casos-de-prueba/2026-11-26_CP09.json"
+  },
+  {
+   "caso": "CP10",
+   "titulo": "Gestión de usuarios y restricción por rol (RF10)",
+   "estado": "Aprobado",
+   "parcial": null,
+   "verificaciones": 9,
+   "cumplidas": 9,
+   "resultado_obtenido": [
+    "Tres intentos fuera de rol con 403 «Acción no autorizada»; 3 eventos ACCESO_RECHAZADO; alta de vehículo, destare y secado aceptados al Supervisor de planta"
+   ],
+   "evidencia": "docs/03-pruebas/evidencias/casos-de-prueba/2026-11-26_CP10.json"
+  },
+  {
+   "caso": "CP11",
+   "titulo": "Registro de un ingreso sin foto (excepción de RF01)",
+   "estado": "Aprobado",
+   "parcial": null,
+   "verificaciones": 7,
+   "cumplidas": 7,
+   "resultado_obtenido": [
+    "Sin motivo: 400 «Debe completar los campos obligatorios». Con motivo: ING-2026-00028 Registrado, sin imagen, «Ticket extraviado o dañado», validaciones registradas"
+   ],
+   "evidencia": "docs/03-pruebas/evidencias/casos-de-prueba/2026-11-26_CP11.json"
+  },
+  {
+   "caso": "CP12",
+   "titulo": "Cierre del lote con su destino (historia de RF07)",
+   "estado": "Aprobado",
+   "parcial": null,
+   "verificaciones": 6,
+   "cumplidas": 6,
+   "resultado_obtenido": [
+    "LOT-2026-00001: rechazos con sus mensajes literales; cerrado con destino venta; etapa posterior rechazada; cierre en auditoría"
+   ],
+   "evidencia": "docs/03-pruebas/evidencias/casos-de-prueba/2026-11-26_CP12.json"
+  }
+ ]
+}
